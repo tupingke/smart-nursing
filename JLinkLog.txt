@@ -1,0 +1,13 @@
+
+T4D5C 003:880 SEGGER J-Link V4.96d Log File (0001ms, 0002ms total)
+T4D5C 003:880 DLL Compiled: Jan 29 2015 11:45:37 (0001ms, 0002ms total)
+T4D5C 003:880 Logging started @ 2024-12-17 22:50 (0001ms, 0002ms total)
+T4D5C 003:881 JLINK_SetWarnOutHandler(...) (0000ms, 0002ms total)
+T4D5C 003:881 JLINK_OpenEx(...)
+  ***** Error: Can not connect to J-Link via USB.  returns "Can not connect to J-Link via USB." (0000ms, 0002ms total)
+
+  ***** API Error: API JLINK_GetHardwareVersion function called before JLINKARM_Open()
+T4D5C 003:882 
+  ***** Error: Can not connect to J-Link via USB.JLINK_Close() (0000ms, 0002ms total)
+T4D5C 006:450  (0000ms, 0002ms total)
+T4D5C 006:450 Closed (0000ms, 0002ms total)
