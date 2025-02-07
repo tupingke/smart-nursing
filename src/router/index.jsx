@@ -22,7 +22,7 @@ const routes = [
     },
     {
         path: '/young',
-        loader: () => ({ title: '首页', key: '/young' }),
+        loader: () => ({ title: '老人信息', key: '/young' }),
         element: <Layout />,
         children: [
             {
@@ -34,11 +34,11 @@ const routes = [
     },
     {
         path: '/family',
-        loader: () => ({ title: '家庭信息', key: '/family' }),
+        loader: () => ({ title: '老人家庭信息', key: '/family1' }),
         element: <Layout />,
         children: [
             {
-                loader: () => ({ title: '家庭信息', key: '/family' }),
+                loader: () => ({ title: '家庭信息详情', key: '/family' }),
                 index: true,
                 element: <Family />
             },

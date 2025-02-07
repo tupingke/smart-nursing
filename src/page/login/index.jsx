@@ -1,13 +1,14 @@
 import React from 'react'
 import { Button, Checkbox, Form, Input } from 'antd';
-import './index.scss'
+import './index.scss';
+import pageIcon from "@/assets/icons/page-icon.svg"
 
 const onFinish = (values) => {
     console.log('Success:', values);
-    if(values.remember){
-        sessionStorage.setItem('account',values.account);
-        sessionStorage.setItem('password',values.password);
-    }else{
+    if (values.remember) {
+        sessionStorage.setItem('account', values.account);
+        sessionStorage.setItem('password', values.password);
+    } else {
         sessionStorage.removeItem('account');
         sessionStorage.removeItem('password');
     }
@@ -16,7 +17,11 @@ const onFinish = (values) => {
 export default function Login() {
     return (
         <div className='my-login'>
-            <div className='text-[#175678] text-[60px] italic'>智慧养老院Young</div>
+            <div className='flex text-[#175678] text-[60px] italic justify-center items-center'>
+                <img src={pageIcon} alt="" className='w-[60px] h-[60px]' />
+                <span>智慧养老院</span>
+            </div>
+
             <div className='w-[600px] h-[300px] flex flex-col justify-center items-center bg-[#175678] rounded-lg'>
                 <Form className='w-full'
                     name="basic"
