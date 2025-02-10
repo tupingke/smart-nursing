@@ -4,7 +4,7 @@ import './index.scss';
 import pageIcon from "@/assets/icons/page-icon.svg"
 
 const onFinish = (values) => {
-    console.log('Success:', values);
+    location.href = '/#/young'
     if (values.remember) {
         sessionStorage.setItem('account', values.account);
         sessionStorage.setItem('password', values.password);
