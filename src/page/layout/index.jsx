@@ -27,9 +27,10 @@ export default function Layout() {
         </div>
         <div className="my-content">
           {
-            url === '/young' ? <div className='my-home'>
-              <Home />
-            </div> :
+            url === '/young' ?
+              <div className='my-home'>
+                <Home />
+              </div> :
               <div className='my-content-box'>
                 <Content />
               </div>

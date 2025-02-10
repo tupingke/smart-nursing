@@ -28,23 +28,21 @@
         .my-content {
             width: 100%;
             height: 100%;
+            padding: 24px;
             display: flex;
             justify-content: center;
             align-items: center;
             .my-content-box {
-                height: 96%;
+                width: 100%;
+                height: 100%;
                 padding: 12px;
-                width: 98%;
                 border-radius: 12px;
                 background-color: #fff;
             }
-        }
-        .my-home{
-            width: 100%;
-            height: 100%;
-            background-image: url(../../assets/images/nurseBg.png);
-            background-size: cover;
-            background-repeat: no-repeat;
+            .my-home{
+                width: 100%;
+                height: 100%;
+            }
         }
     }
 }
