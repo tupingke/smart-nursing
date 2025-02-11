@@ -1,8 +1,11 @@
 import { React, useState, useEffect } from 'react';
 import { Dropdown } from 'antd';
+import { useNavigate } from 'react-router-dom';
+import { ClockCircleOutlined } from '@ant-design/icons';
 
 export default function TopMenu() {
 
+  const navigate = useNavigate();
   const [dateTime, setDateTime] = useState({
     date: new Date().toLocaleDateString(),
     time: new Date().toLocaleTimeString(),
@@ -10,11 +13,11 @@ export default function TopMenu() {
 
   const dropDownItem = [
     { key: '/login', label: '退出登录' },
-    { key: '/', label: '个人中心' }
+    { key: '/staff/center', label: '个人中心' }
   ];
 
   const clickDownMenu = (e) => {
-    location.href = '/#' + e.key;
+    navigate(e.key);
   };
 
 
@@ -33,8 +36,8 @@ export default function TopMenu() {
   return (
     <div className='w-full h-full flex justify-between items-center p-6 text-[#fff]'>
       <div>
-        <div className='text-[#d1d0d0]'>
-          当前时间:{dateTime.date} {dateTime.time}
+        <div className='h-[30px] leading-[30px] text-[16px]' color="#012342">
+          当前时间：{dateTime.date} {dateTime.time}&nbsp;&nbsp;<ClockCircleOutlined />
         </div>
       </div>
       <div>

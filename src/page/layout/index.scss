@@ -32,17 +32,32 @@
             display: flex;
             justify-content: center;
             align-items: center;
+            overflow: auto;
             .my-content-box {
                 width: 100%;
                 height: 100%;
                 padding: 12px;
                 border-radius: 12px;
                 background-color: #fff;
+                overflow: auto;
             }
-            .my-home{
-                width: 100%;
-                height: 100%;
-            }
+        }
+        .my-home{
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+        }
+        .my-home::-webkit-scrollbar {
+            width: 6px; 
+        }
+        
+        .my-home::-webkit-scrollbar-thumb {
+            background-color: #ccc; 
+            border-radius: 3px; 
+        }
+        
+        .my-home::-webkit-scrollbar-track {
+            background-color: transparent;
         }
     }
 }

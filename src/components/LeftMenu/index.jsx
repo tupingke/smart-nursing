@@ -1,41 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import leftIcon from "@/assets/icons/left-icon0.svg";
-import { useMatches } from 'react-router-dom';
+import { useMatches ,useNavigate} from 'react-router-dom';
 import { Menu } from 'antd';
-import { AppstoreOutlined, HomeOutlined ,TeamOutlined} from '@ant-design/icons';
-
-const menuList = [
-  {
-    key: '/young',
-    label: '首页',
-    icon: <HomeOutlined />,
-  },
-  {
-    key: '/elder1',
-    label: '老人信息',
-    icon: <AppstoreOutlined />,
-    children: [
-      { key: '/elder', label: '老人信息', },
-      { key: '/elder/edit', label: '修改老人信息', }
-    ]
-  },
-  {
-    key: '/family1',
-    label: '老人家庭信息',
-    icon: <TeamOutlined />,
-    children: [
-      { key: '/family', label: '老人家庭信息', },
-      { key: '/family/edit', label: '修改家庭信息', }
-    ]
-  }
-];
+import { menuList } from './menu';
 
 export default function LeftMenu() {
 
-  const [openKey, setOpenKey] = useState(['/account1'])
-  const [selectKey, setSelectKey] = useState(['/home'])
+  const navigate = useNavigate();
+
+  const [openKey, setOpenKey] = useState(['/account1']);
+  const [selectKey, setSelectKey] = useState(['/home']);
   const toPage = (e) => {
-    location.href = '/#' + e.key;
+    navigate(e.key);
   };
 
   const openChage = (data) => {
@@ -51,7 +27,7 @@ export default function LeftMenu() {
   }, [matches])
 
   return (
-    <div>
+    <div className='mt-[24px]'>
       <div className='flex text-[#fff] text-[20px] justify-center items-center mb-[12px]'>
         <img src={leftIcon} alt="" className='w-[25px] h-[25px]' />
         <span>智慧养老院</span>

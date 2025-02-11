@@ -25,17 +25,17 @@ export default function Layout() {
         <div className="my-top">
           <TopMenu />
         </div>
-        <div className="my-content">
-          {
-            url === '/young' ?
-              <div className='my-home'>
-                <Home />
-              </div> :
+        {
+          url === '/young' ?
+            <div className='my-home'>
+              <Home />
+            </div> :
+            <div className="my-content">
               <div className='my-content-box'>
                 <Content />
               </div>
-          }
-        </div>
+            </div>
+        }
       </div>
     </div>
   )
