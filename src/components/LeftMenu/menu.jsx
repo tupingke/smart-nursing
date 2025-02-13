@@ -13,7 +13,7 @@ export const menuList = [
       children: [
         { key: '/elder', label: '老人信息', },
         { key: '/elder/requirements', label: '老人需求信息', },
-        { key: '/elder/edit', label: '修改老人信息', }
+        { key: '/elder/add', label: '添加老人信息', }
       ]
     },
     {
@@ -22,7 +22,7 @@ export const menuList = [
       icon: <TeamOutlined />,
       children: [
         { key: '/family', label: '老人家人信息', },
-        { key: '/family/edit', label: '修改家庭信息', }
+        { key: '/family/add', label: '添加用户信息', }
       ]
     },
     {
@@ -31,7 +31,7 @@ export const menuList = [
       icon: <FileDoneOutlined />,
       children: [
         { key: '/staff', label: '职工信息', },
-        { key: '/staff/edit', label: '修改职工信息', },
+        { key: '/staff/add', label: '添加职工信息', },
         { key: '/staff/center', label: '个人中心', }
       ]
     },

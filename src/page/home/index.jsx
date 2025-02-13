@@ -1,12 +1,12 @@
 import { React, useEffect, useState } from 'react';
-import { Button, List, Modal } from 'antd';
+import { Button, List, Modal, Card, Avatar } from 'antd';
 import people from "@/assets/icons/home-people.svg";
 import staff from "@/assets/icons/home-staff.svg";
 import line from "@/assets/icons/home-line.svg";
 import welcome from "@/assets/icons/home-wel.svg";
 import { useNavigate } from 'react-router-dom';
 import { SoundOutlined } from '@ant-design/icons';
-import HomeSlide from '@/page/components/HomeSlide';
+import {HomePhotoSlide} from '@/page/components/HomeSlide';
 
 export default function Home() {
 
@@ -84,7 +84,7 @@ export default function Home() {
 
     return (
         <div className='flex flex-col items-center'>
-            <HomeSlide/>
+            <HomePhotoSlide />
             <div className='w-full h-full p-6'>
                 <div className='w-full h-full flex justify-between flex-wrap'>
                     {topList.map((item, index) => {
@@ -105,7 +105,21 @@ export default function Home() {
                     })}
                 </div>
                 <div className='w-full flex justify-between mb-[24px]'>
-                    <div className='w-[45%]'>
+                <div className='w-[48%]'>
+                        <Card>
+                            <Card.Meta
+                                avatar={<Avatar src="https://api.dicebear.com/7.x/miniavs/svg?seed=1" />}
+                                title="Card title"
+                                description={
+                                    <>
+                                        <p>This is the description</p>
+                                        <p>This is the description</p>
+                                    </>
+                                }
+                            />
+                        </Card>
+                    </div>
+                    <div className='w-[48%]'>
                         <List
                             header={<div>最近公告<SoundOutlined className='ml-4' /></div>}
                             bordered

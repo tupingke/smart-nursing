@@ -10,7 +10,7 @@ const images = [
     photo3
 ];
 
-export default function HomeSlide() {
+function HomePhotoSlide() {
     const [currentIndex, setCurrentIndex] = useState(0);
 
     useEffect(() => {
@@ -66,3 +66,6 @@ export default function HomeSlide() {
         </div>
     );
 };
+
+
+export { HomePhotoSlide };

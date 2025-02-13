@@ -5,12 +5,12 @@ import Layout from '@/page/layout';
 import Error from '@/page/error';
 import Family from '@/page/family/account';
 import ElderData from '@/page/elderData/elder';
-import FamilyEdit from '@/page/family/edit';
+import AddFamily from '@/page/family/add';
 import Home from '@/page/home';
-import EditElder from '@/page/elderData/editElder';
+import AddElder from '@/page/elderData/add';
 import Staff from '@/page/staffs/staff';
 import Center from '@/page/staffs/center';
-import EditStaff from '@/page/staffs/edit';
+import AddStaff from '@/page/staffs/add';
 import ElderRequirements from '@/page/elderData/elderRequire';
 
 
@@ -32,9 +32,9 @@ const adminRoutes = [
                 element: <ElderRequirements />
             },
             {
-                path: '/elder/edit',
-                loader: () => ({ title: '修改老人信息', key: '/elder/edit' }),
-                element: <EditElder />
+                path: '/elder/add',
+                loader: () => ({ title: '添加老人信息', key: '/elder/add' }),
+                element: <AddElder />
             },
 
         ]
@@ -50,9 +50,9 @@ const adminRoutes = [
                 element: <Family />
             },
             {
-                path: '/family/edit',
-                loader: () => ({ title: '修改老人家庭信息', key: '/family/edit' }),
-                element: <FamilyEdit />
+                path: '/family/add',
+                loader: () => ({ title: '添加用户信息', key: '/family/add' }),
+                element: <AddFamily />
             },
         ]
     },
@@ -67,9 +67,9 @@ const adminRoutes = [
                 element: <Staff />
             },
             {
-                path: '/staff/edit',
-                loader: () => ({ title: '修改职工信息', key: '/staff/edit' }),
-                element: <EditStaff />
+                path: '/staff/add',
+                loader: () => ({ title: '添加职工信息', key: '/staff/add' }),
+                element: <AddStaff />
             },
             {
                 path: '/staff/center',
