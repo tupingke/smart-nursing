@@ -1,9 +1,7 @@
 package com.spring_boot_demo.pojo;
 
-import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.persistence.*;
 
-import java.util.Date;
 
 @Table(name="staffs")
 @Entity
@@ -122,6 +120,8 @@ public class Staffs {
 
     @PrePersist
     public void generatePassword() {
+        this.status = 0;
+        this.account = String.valueOf(System.currentTimeMillis());
         if (password == null || password.isEmpty()) {
             if (phone != null) {
                 String phoneStr = phone.toString();
@@ -130,7 +130,6 @@ public class Staffs {
                 }
             }
         }
-
     }
 
     @Override

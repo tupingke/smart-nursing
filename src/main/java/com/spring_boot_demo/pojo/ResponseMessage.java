@@ -15,6 +15,13 @@ public class ResponseMessage<T> {
     public static <T> ResponseMessage success(T data){
         return new ResponseMessage(HttpStatus.OK.value(), "success",data);
     }
+    public static <T> ResponseMessage success(){
+        return new ResponseMessage(HttpStatus.OK.value(), "success",null);
+    }
+
+    public static ResponseMessage error(String error) {
+        return new ResponseMessage(HttpStatus.OK.value(), "error",null);
+    }
 
     public Integer getCode() {
         return code;

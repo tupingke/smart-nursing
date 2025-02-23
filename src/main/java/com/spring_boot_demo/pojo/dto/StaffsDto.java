@@ -11,7 +11,6 @@ public class StaffsDto {
 
     @NotBlank(message="用户名不能为空")//去除空格
     private String name;
-    @NotBlank(message="账号不能为空")
     private String account;
     private String job;
 
