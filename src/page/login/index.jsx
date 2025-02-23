@@ -1,20 +1,35 @@
 import React from 'react'
-import { Button, Checkbox, Form, Input } from 'antd';
+import { Button, Form, Input, message } from 'antd';
 import './index.scss';
-import pageIcon from "@/assets/icons/page-icon.svg"
-
-const onFinish = (values) => {
-    location.href = '/#/young'
-    if (values.remember) {
-        sessionStorage.setItem('account', values.account);
-        sessionStorage.setItem('password', values.password);
-    } else {
-        sessionStorage.removeItem('account');
-        sessionStorage.removeItem('password');
-    }
-};
+import pageIcon from "@/assets/icons/page-icon.svg";
+import { login } from '@/api/login';
+import { useDispatch } from "react-redux";
+import { setLogin } from '@/store/feature/userSlice';
+import CryptoJS from 'crypto-js';
 
 export default function Login() {
+
+    const dispatch = useDispatch();
+    const onFinish = async (values) => {
+
+        const res = await login(values);
+        if (res.code === 200 && res.message === 'success') {
+            // dispatch(setLogin(res.data));
+
+            let str = res.data.authority + res.data.account;
+            const encrypted = CryptoJS.AES.encrypt(str, "authority");
+            const token = encrypted.toString();
+            localStorage.setItem('id', res.data.id);
+            localStorage.setItem('authority', token);
+
+            message.success('登录成功');
+            setTimeout(() => {
+                location.href = '/#/young'
+            }, 1000)
+        } else {
+            message.error('登录失败');
+        }
+    };
     return (
         <div className='my-login'>
             <div className='flex text-[#175678] text-[60px] italic justify-center items-center'>
@@ -33,9 +48,6 @@ export default function Login() {
                     }}
                     style={{
                         maxWidth: 600,
-                    }}
-                    initialValues={{
-                        remember: true,
                     }}
                     onFinish={onFinish}
                     autoComplete="off"
@@ -66,10 +78,6 @@ export default function Login() {
                         ]}
                     >
                         <Input.Password />
-                    </Form.Item>
-
-                    <Form.Item name="remember" valuePropName="checked" label={null} className='w-[500px]'>
-                        <Checkbox className='text-[#fff]'>记住我</Checkbox>
                     </Form.Item>
 
                     <Form.Item label={null} className='w-[500px]'>

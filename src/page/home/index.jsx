@@ -1,14 +1,17 @@
 import { React, useEffect, useState } from 'react';
-import { Button, List, Modal, Card, Avatar } from 'antd';
+import { Button, List, Form, Input, Modal } from 'antd';
 import people from "@/assets/icons/home-people.svg";
 import staff from "@/assets/icons/home-staff.svg";
 import line from "@/assets/icons/home-line.svg";
 import welcome from "@/assets/icons/home-wel.svg";
 import { useNavigate } from 'react-router-dom';
 import { SoundOutlined } from '@ant-design/icons';
-import {HomePhotoSlide} from '@/page/components/HomeSlide';
-
+import { HomePhotoSlide } from '@/page/components/HomeSlide';
+import { useAuthority } from '@/util/authority';
+const { TextArea } = Input;
 export default function Home() {
+    const authority = useAuthority();
+    const [form] = Form.useForm();
 
     const navigate = useNavigate();
     const [modal, contextHolder] = Modal.useModal();
@@ -16,34 +19,36 @@ export default function Home() {
     const [topList, setTopList] = useState([
         {
             icon: welcome,
-            title: '你好呀！小天才',
+            title: `你好呀！小天才`,
             count: '欢迎登录',
             url: "/staff/center"
         },
         {
             icon: staff,
             title: '员工数量(人)',
-            count: 25,
+            count: 2,
             url: "/staff"
         },
         {
             icon: line,
             title: '在线人数(人)',
-            count: 5,
+            count: 1,
             url: "/staff"
         },
         {
             icon: people,
             title: '老人数量(人)',
-            count: 25,
+            count: 1,
             url: "/elder"
         },
     ]);
 
+    // 页面跳转
     const toPage = (item) => {
         navigate(item);
     };
-    const messageData = [
+    // 活动内容
+    const [messageData, setMessageData] = useState([
         {
             date: "2024-12-21",
             title: "元旦放假通知",
@@ -62,8 +67,9 @@ export default function Home() {
             message: "2025年2月14日，金智秀2.14 solo2 快去多多支持一下吧！超级好听",
             publisher: "sooooo"
         },
-    ];
+    ]);
 
+    // 活动详情
     const showMessageModal = (item) => {
         console.log(item);
         modal.info({
@@ -73,15 +79,24 @@ export default function Home() {
         });
     };
 
-    const contentStyle = {
-        margin: 0,
-        height: '360px',
-        color: '#fff',
-        lineHeight: '160px',
-        textAlign: 'center',
-        background: '#364d79',
+    // 删除活动
+    const delActivity = (item) => {
+        console.log("young delActivity", item);
+        modal.confirm({
+            title: '删除',
+            content: ' 确定删除该条信息？',
+            onOk() {
+                console.log('OK');
+            },
+        });
     };
-
+    // 发布活动
+    const onFinish = (values) => {
+        console.log('发布活动:', values);
+        setTimeout(() => {
+            form.resetFields();
+        }, 500)
+    };
     return (
         <div className='flex flex-col items-center'>
             <HomePhotoSlide />
@@ -105,20 +120,6 @@ export default function Home() {
                     })}
                 </div>
                 <div className='w-full flex justify-between mb-[24px]'>
-                <div className='w-[48%]'>
-                        <Card>
-                            <Card.Meta
-                                avatar={<Avatar src="https://api.dicebear.com/7.x/miniavs/svg?seed=1" />}
-                                title="Card title"
-                                description={
-                                    <>
-                                        <p>This is the description</p>
-                                        <p>This is the description</p>
-                                    </>
-                                }
-                            />
-                        </Card>
-                    </div>
                     <div className='w-[48%]'>
                         <List
                             header={<div>最近公告<SoundOutlined className='ml-4' /></div>}
@@ -140,11 +141,62 @@ export default function Home() {
                                         </span>
                                     </div>
                                     <Button type="link" onClick={() => showMessageModal(item)}>详情</Button>
+                                    {authority &&
+                                        <Button type="link" danger onClick={() => delActivity(item)}>删除</Button>
+                                    }
                                     {contextHolder}
                                 </List.Item>
                             )}
                         />
                     </div>
+                    {authority &&
+                        <div className='w-[48%]'>
+                            <Form className='w-full'
+                                form={form}
+                                name="basic"
+                                labelCol={{
+                                    span: 4,
+                                }}
+                                wrapperCol={{
+                                    span: 16,
+                                }}
+                                onFinish={onFinish}
+                                autoComplete="off"
+                            >
+                                <Form.Item
+                                    label="活动名"
+                                    name="title"
+                                    className='w-[500px]'
+                                    rules={[
+                                        {
+                                            required: true,
+                                            message: '请输入活动名',
+                                        },
+                                    ]}
+                                >
+                                    <Input placeholder="输入活动名" allowClear />
+                                </Form.Item>
+                                <Form.Item
+                                    label="活动内容"
+                                    name="name"
+                                    className='w-[500px]'
+                                    rules={[
+                                        {
+                                            required: true,
+                                            message: '请输入活动内容',
+                                        },
+                                    ]}
+                                >
+                                    <TextArea placeholder="输入活动内容" allowClear />
+                                </Form.Item>
+                                <Form.Item label={null} className='w-[500px] mt-12'>
+                                    <Button className='w-[200px]' type="primary" htmlType="submit">
+                                        发布
+                                    </Button>
+                                </Form.Item>
+                            </Form>
+                        </div>
+                    }
                 </div>
             </div>
         </div>

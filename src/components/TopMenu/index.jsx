@@ -2,8 +2,12 @@ import { React, useState, useEffect } from 'react';
 import { Dropdown } from 'antd';
 import { useNavigate } from 'react-router-dom';
 import { ClockCircleOutlined } from '@ant-design/icons';
+import { useDispatch } from "react-redux";
+import { setLogout } from '@/store/feature/userSlice';
 
 export default function TopMenu() {
+
+  const dispatch = useDispatch();
 
   const navigate = useNavigate();
   const [dateTime, setDateTime] = useState({
@@ -13,11 +17,19 @@ export default function TopMenu() {
 
   const dropDownItem = [
     { key: '/login', label: '退出登录' },
-    { key: '/staff/center', label: '个人中心' }
+    { key: '/staff/center', label: '个人中心' },
   ];
 
   const clickDownMenu = (e) => {
-    navigate(e.key);
+    setTimeout(() => {
+      navigate(e.key);
+    }, 1000);
+    if (e.key == '/login') {
+      localStorage.clear();
+      setTimeout(() => {
+        dispatch(setLogout());
+      }, 1000);
+    }
   };
 
 

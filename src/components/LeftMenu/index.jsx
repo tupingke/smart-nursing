@@ -1,10 +1,22 @@
 import React, { useState, useEffect } from 'react';
 import leftIcon from "@/assets/icons/left-icon0.svg";
-import { useMatches ,useNavigate} from 'react-router-dom';
+import { useMatches, useNavigate } from 'react-router-dom';
 import { Menu } from 'antd';
-import { menuList } from './menu';
+import { adminMenuList, staffMenuList } from './menu';
+import { decryptToken } from '@/util/authority';
 
 export default function LeftMenu() {
+
+  let [menuList, setMenuList] = useState(staffMenuList);
+
+  useEffect(() => {
+    const storedToken = localStorage.getItem('authority');
+    const decryptedAuthority = decryptToken(storedToken, 'authority');
+
+    if (decryptedAuthority.includes('admin')) {
+      setMenuList(adminMenuList);
+    }
+  }, []);
 
   const navigate = useNavigate();
 

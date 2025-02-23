@@ -1,4 +1,5 @@
 import { createHashRouter, Navigate } from 'react-router-dom';
+import { ProtectedRouteAdmin, ProtectedRoute } from './ProtectedRoute';
 
 import Login from '@/page/login';
 import Layout from '@/page/layout';
@@ -12,8 +13,6 @@ import Staff from '@/page/staffs/staff';
 import Center from '@/page/staffs/center';
 import AddStaff from '@/page/staffs/add';
 import ElderRequirements from '@/page/elderData/elderRequire';
-
-
 
 const adminRoutes = [
     {
@@ -34,18 +33,17 @@ const adminRoutes = [
             {
                 path: '/elder/add',
                 loader: () => ({ title: '添加老人信息', key: '/elder/add' }),
-                element: <AddElder />
+                element: <ProtectedRouteAdmin><AddElder /></ProtectedRouteAdmin>
             },
-
         ]
     },
     {
         path: '/family',
-        loader: () => ({ title: '老人家人信息', key: '/family1' }),
-        element: <Layout />,
+        loader: () => ({ title: '用户信息', key: '/family1' }),
+        element: <ProtectedRouteAdmin><Layout /></ProtectedRouteAdmin>,
         children: [
             {
-                loader: () => ({ title: '老人家人信息', key: '/family' }),
+                loader: () => ({ title: '用户信息', key: '/family' }),
                 index: true,
                 element: <Family />
             },
@@ -64,12 +62,12 @@ const adminRoutes = [
             {
                 loader: () => ({ title: '职工信息', key: '/staff' }),
                 index: true,
-                element: <Staff />
+                element: <ProtectedRouteAdmin><Staff /></ProtectedRouteAdmin>
             },
             {
                 path: '/staff/add',
                 loader: () => ({ title: '添加职工信息', key: '/staff/add' }),
-                element: <AddStaff />
+                element: <ProtectedRouteAdmin><AddStaff /></ProtectedRouteAdmin>
             },
             {
                 path: '/staff/center',
@@ -96,7 +94,7 @@ export const routes = [
     {
         path: '/young',
         loader: () => ({ title: '首页', key: '/young' }),
-        element: <Layout />,
+        element: <ProtectedRoute><Layout /></ProtectedRoute>,
         children: [
             {
                 loader: () => ({ key: '/young' }),
