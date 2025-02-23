@@ -6,6 +6,7 @@ import { login } from '@/api/login';
 import { useDispatch } from "react-redux";
 import { setLogin } from '@/store/feature/userSlice';
 import CryptoJS from 'crypto-js';
+import IoTDeviceMonitor from '@/util/IoTDeviceMonitor';
 
 export default function Login() {
 
@@ -32,6 +33,7 @@ export default function Login() {
     };
     return (
         <div className='my-login'>
+            <IoTDeviceMonitor></IoTDeviceMonitor>
             <div className='flex text-[#175678] text-[60px] italic justify-center items-center'>
                 <img src={pageIcon} alt="" className='w-[60px] h-[60px]' />
                 <span>智慧养老院</span>
