@@ -46,6 +46,7 @@ public class StaffsService implements IStaffsService {
     public void delStaff(Integer id) {
          staffsRepository.deleteById(id);
     }
+
     @Override
     public Staffs login(Staffs staffs) {
         Staffs staffFromDb = staffsRepository.findByAccount(staffs.getAccount());
