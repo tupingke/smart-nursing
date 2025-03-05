@@ -1,6 +1,6 @@
 import React from 'react'
 
-export default function ElderData() {
+export default function ElderInformation() {
   return (
     <div>老人信息</div>
   )

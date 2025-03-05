@@ -10,10 +10,15 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@alicloud/darabonba-array": "^0.1.0",
+    "@alicloud/darabonba-env": "^1.0.0",
+    "@alicloud/darabonba-string": "^1.0.3",
     "@alicloud/iot20180120": "^5.1.0",
     "@alicloud/openapi-client": "^0.4.12",
+    "@alicloud/tea-console": "^1.0.0",
     "@alicloud/tea-typescript": "^1.8.0",
     "@alicloud/tea-util": "^1.4.10",
+    "@darabonba/number": "^1.2.0",
     "@reduxjs/toolkit": "^2.5.1",
     "antd": "^5.22.6",
     "axios": "^1.7.9",

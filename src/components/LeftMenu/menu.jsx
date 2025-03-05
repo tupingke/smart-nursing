@@ -11,18 +11,18 @@ export const adminMenuList = [
     label: '老人信息',
     icon: <AppstoreOutlined />,
     children: [
-      { key: '/elder', label: '老人信息', },
+      { key: '/elder', label: '老人基本信息', },
       { key: '/elder/requirements', label: '老人需求信息', },
       { key: '/elder/add', label: '添加老人信息', }
     ]
   },
   {
     key: '/family1',
-    label: '用户信息',
+    label: '家属信息',
     icon: <TeamOutlined />,
     children: [
-      { key: '/family', label: '用户信息', },
-      { key: '/family/add', label: '添加用户信息', }
+      { key: '/family', label: '家属信息', },
+      // { key: '/family/add', label: '添加用户信息', }
     ]
   },
   {

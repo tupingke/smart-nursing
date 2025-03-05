@@ -5,7 +5,7 @@ import Login from '@/page/login';
 import Layout from '@/page/layout';
 import Error from '@/page/error';
 import Family from '@/page/family/account';
-import ElderData from '@/page/elderData/elder';
+import ElderInformation from '@/page/elderData/elder';
 import AddFamily from '@/page/family/add';
 import Home from '@/page/home';
 import AddElder from '@/page/elderData/add';
@@ -13,6 +13,8 @@ import Staff from '@/page/staffs/staff';
 import Center from '@/page/staffs/center';
 import AddStaff from '@/page/staffs/add';
 import ElderRequirements from '@/page/elderData/elderRequire';
+import EditStaff from '@/page/staffs/edit';
+import ElderData from '@/page/elderData/data';
 
 const adminRoutes = [
     {
@@ -21,8 +23,13 @@ const adminRoutes = [
         element: <Layout />,
         children: [
             {
-                loader: () => ({ title: '老人信息', key: '/elder' }),
+                loader: () => ({ title: '老人基本信息', key: '/elder' }),
                 index: true,
+                element: <ElderInformation />
+            },
+            {
+                path: '/elder/data',
+                loader: () => ({ title: '老人状态信息', key: '/elder' }),
                 element: <ElderData />
             },
             {
@@ -39,19 +46,19 @@ const adminRoutes = [
     },
     {
         path: '/family',
-        loader: () => ({ title: '用户信息', key: '/family1' }),
+        loader: () => ({ title: '家属信息', key: '/family1' }),
         element: <ProtectedRouteAdmin><Layout /></ProtectedRouteAdmin>,
         children: [
             {
-                loader: () => ({ title: '用户信息', key: '/family' }),
+                loader: () => ({ title: '家属信息', key: '/family' }),
                 index: true,
                 element: <Family />
             },
-            {
-                path: '/family/add',
-                loader: () => ({ title: '添加用户信息', key: '/family/add' }),
-                element: <AddFamily />
-            },
+            // {
+            //     path: '/family/add',
+            //     loader: () => ({ title: '添加用户信息', key: '/family/add' }),
+            //     element: <AddFamily />
+            // },
         ]
     },
     {
@@ -68,6 +75,11 @@ const adminRoutes = [
                 path: '/staff/add',
                 loader: () => ({ title: '添加职工信息', key: '/staff/add' }),
                 element: <ProtectedRouteAdmin><AddStaff /></ProtectedRouteAdmin>
+            },
+            {
+                path: '/staff/edit',
+                loader: () => ({ title: '修改职工信息', key: '/staff/edit' }),
+                element: <ProtectedRouteAdmin><EditStaff /></ProtectedRouteAdmin>
             },
             {
                 path: '/staff/center',
