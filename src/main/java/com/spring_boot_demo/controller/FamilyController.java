@@ -2,7 +2,6 @@ package com.spring_boot_demo.controller;
 
 import com.spring_boot_demo.pojo.Family;
 import com.spring_boot_demo.pojo.ResponseMessage;
-import com.spring_boot_demo.pojo.Staffs;
 import com.spring_boot_demo.service.IFamilyService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
@@ -41,7 +40,7 @@ public class FamilyController {
     }
 
     @PutMapping
-    public ResponseMessage edit(@Validated @RequestBody Family family){
+    public ResponseMessage edit(@RequestBody Family family){
         Family familyNew = familyService.edit(family);
         return ResponseMessage.success(familyNew);
     }

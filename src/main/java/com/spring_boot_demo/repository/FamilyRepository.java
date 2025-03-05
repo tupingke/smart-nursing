@@ -5,6 +5,6 @@ import org.springframework.data.repository.CrudRepository;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public interface FamillyRepository extends CrudRepository<Family,Integer> {
+public interface FamilyRepository extends CrudRepository<Family,Integer> {
     Family findByAccount(String account);
 }

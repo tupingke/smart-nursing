@@ -1,7 +1,7 @@
 package com.spring_boot_demo.service;
 
 import com.spring_boot_demo.pojo.Family;
-import com.spring_boot_demo.repository.FamillyRepository;
+import com.spring_boot_demo.repository.FamilyRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import java.util.List;
@@ -10,7 +10,7 @@ import java.util.List;
 public class FamilyService implements IFamilyService{
 
     @Autowired
-    FamillyRepository familyRepository;
+    FamilyRepository familyRepository;
     @Override
     public Family login(Family family) {
         Family familyFromDb = familyRepository.findByAccount(family.getAccount());

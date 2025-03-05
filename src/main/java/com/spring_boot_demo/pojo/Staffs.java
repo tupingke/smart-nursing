@@ -1,8 +1,6 @@
 package com.spring_boot_demo.pojo;
 
 import jakarta.persistence.*;
-
-
 @Table(name="staffs")
 @Entity
 public class Staffs {
