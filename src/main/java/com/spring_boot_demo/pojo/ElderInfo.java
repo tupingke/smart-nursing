@@ -1,5 +1,7 @@
 package com.spring_boot_demo.pojo;
+import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.persistence.*;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import java.util.Date;
 
@@ -39,6 +41,8 @@ public class ElderInfo {
     private String room;
 
     @Column(name="enter_day")
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
+    @JsonFormat(pattern = "yyyy-MM-dd", timezone = "GMT+8")
     private Date enterDay;
 
     @Column(name="address")

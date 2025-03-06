@@ -1,5 +1,7 @@
 package com.spring_boot_demo.pojo;
+import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.persistence.*;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import java.util.Date;
 
@@ -16,6 +18,8 @@ public class Activities {
     public String activity;
 
     @Column(name="date")
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
+    @JsonFormat(pattern = "yyyy-MM-dd", timezone = "GMT+8")
     public Date date;
 
     @Column(name="publisher")
