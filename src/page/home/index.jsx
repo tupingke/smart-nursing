@@ -18,12 +18,14 @@ export default function Home() {
     const authority = useAuthority();
     const [addForm] = Form.useForm();
     const [editForm] = Form.useForm();
+    const [delId, setDelId] = useState();
     // 消息提示
     const [messageApi, messageApiHolder] = message.useMessage();
 
     const navigate = useNavigate();
     // 活动详情弹窗
     const [modal, contextHolder] = Modal.useModal();
+    const [isModalDel, setIsModalDel] = useState(false);
     const [isEditOpen, setIsEditOpen] = useState(false);
     // 卡片
     const [topList, setTopList] = useState([]);
@@ -81,7 +83,7 @@ export default function Home() {
     const getActivityData = async () => {
         try {
             const res = await getActivity();
-            if (res.code === 200) {
+            if (res.code === 200 && res.message == 'success') {
                 setMessageData(res.data);
             }
         } catch (error) {
@@ -111,7 +113,7 @@ export default function Home() {
         setIsEditOpen(false);
         try {
             const res = await putActivity(form);
-            if (res.code === 200) {
+            if (res.code === 200 && res.message == 'success') {
                 messageApi.open({
                     type: 'success',
                     content: '修改成功',
@@ -128,6 +130,9 @@ export default function Home() {
     const handleEditCancel = () => {
         setIsEditOpen(false);
     };
+    const handleDelCancel = () => {
+        setIsModalDel(false);
+    };
 
     // 页面跳转
     const toPage = (item) => {
@@ -141,17 +146,15 @@ export default function Home() {
             okText: '了解',
         });
     };
-    const delActivityData = async (id) => {
-        const res = await delActivity(id);
-        console.log("young delActivity res", res);
-        if (res.code === 200) {
+    const delActivityData = async () => {
+        const res = await delActivity(delId);
+        if (res.code === 200 && res.message == 'success') {
             messageApi.open({
                 type: 'success',
                 content: '删除成功',
-                onClose: () => {
-                    getActivityData();
-                }
             });
+            await getActivityData();
+            setIsModalDel(false);
         } else (
             messageApi.open({
                 type: 'error',
@@ -161,14 +164,8 @@ export default function Home() {
     }
     // 删除活动
     const delListItem = (item) => {
-        let id = item.id;
-        modal.confirm({
-            title: '删除',
-            content: ' 确定删除该条信息？',
-            onOk() {
-                delActivityData(id);
-            },
-        });
+        setIsModalDel(true);
+        setDelId(item.id)
     };
 
 
@@ -184,14 +181,12 @@ export default function Home() {
         }
         try {
             const res = await postActivity(form);
-            if (res.code === 200) {
+            if (res.code === 200 && res.message == 'success') {
                 messageApi.open({
                     type: 'success',
                     content: '发布成功',
-                    onClose: () => {
-                        getActivityData();
-                    }
-                })
+                });
+                await getActivityData();
             }
         } catch (error) {
             console.error(error);
@@ -257,6 +252,9 @@ export default function Home() {
                                 </List.Item>
                             )}
                         </VirtualList>
+                        <Modal width={400} title="删除公告" open={isModalDel} onOk={delActivityData} onCancel={handleDelCancel}>
+                            <span>确定删除公告？</span>
+                        </Modal>
 
                         <Modal title="编辑公告" open={isEditOpen} onOk={handleEditOk} onCancel={handleEditCancel}>
                             <Form className='w-full'

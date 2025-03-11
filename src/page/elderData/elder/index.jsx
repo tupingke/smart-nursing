@@ -19,8 +19,7 @@ export default function ElderInformation() {
     setLoading(true);
     try {
       const res = await getElderInfo();
-      console.log("老人数据：", res);
-      if (res.code === 200) {
+      if (res.code === 200 && res.message == 'success') {
         setElderInfo(res.data);
         setLoading(false);
       }

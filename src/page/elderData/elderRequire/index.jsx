@@ -17,7 +17,7 @@ export default function ElderRequirements() {
   const getElderRequirData = async () => {
     try {
       const res = await getElderRequir();
-      if (res.code === 200) {
+      if (res.code === 200 && res.message == 'success') {
         setData(res.data);
         setLoading(false);
       }

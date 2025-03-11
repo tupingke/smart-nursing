@@ -1,19 +1,53 @@
-import { React, useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import './index.scss';
 import LeftMenu from '@/components/LeftMenu';
 import TopMenu from '@/components/TopMenu';
 import Content from '@/components/Content';
 import { useMatches } from 'react-router-dom';
 import Home from '@/page/home';
-
+import { Alert } from 'antd';
 
 export default function Layout() {
-
   const [url, setUrl] = useState('/young');
   const matchs = useMatches();
+  const [message, setMessage] = useState('');  // 用来存储 WebSocket 消息
+  const [isAlertVisible, setAlertVisible] = useState(false);  // 控制 Alert 显示
+
+  // 连接 WebSocket
+  useEffect(() => {
+    const ws = new WebSocket('ws://localhost:8081/ws');  // 请替换为你的 WebSocket 地址
+
+    ws.onopen = () => {
+      console.log('WebSocket 连接成功');
+    };
+
+    ws.onmessage = (event) => {
+      console.log('收到服务器消息:', event.data);
+      // 更新 message 状态，页面上会自动渲染
+      setMessage(event.data);
+      setAlertVisible(true);  // 当有新消息时显示 Alert
+    };
+
+    ws.onclose = () => {
+      console.log('WebSocket 连接关闭');
+    };
+
+    ws.onerror = (error) => {
+      console.error('WebSocket 连接失败:', error);
+    };
+
+    // 在组件卸载时关闭 WebSocket
+    return () => {
+      if (ws) {
+        ws.close();
+      }
+    };
+  }, []);  // 空数组确保只在组件挂载时执行一次
 
   useEffect(() => {
-    setUrl(matchs[0].pathname);
+    if (matchs[0]) {
+      setUrl(matchs[0].pathname);
+    }
   }, [matchs]);
 
   return (
@@ -23,6 +57,18 @@ export default function Layout() {
       </div>
       <div className="my-right">
         <div className="my-top">
+          {/* WebSocket 消息通过 Alert 显示 */}
+          {isAlertVisible && (
+            <Alert
+              message="有新的消息"
+              className='w-[200px] h-[35px] fixed top-4 left-[50%]'
+              // description="有新的公告"
+              type="info"
+              showIcon
+              closable
+              onClose={() => setAlertVisible(false)}  // 关闭时隐藏 Alert
+            />
+          )}
           <TopMenu />
         </div>
         {
@@ -38,5 +84,5 @@ export default function Layout() {
         }
       </div>
     </div>
-  )
+  );
 }

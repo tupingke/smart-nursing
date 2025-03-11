@@ -16,7 +16,7 @@ export default function Staff() {
   const getStaffsData = async () => {
     try {
       const res = await getStaffs();
-      if (res.code === 200) {
+      if (res.code === 200 && res.message == 'success') {
         setData(res.data);
         setLoading(false);
       }
