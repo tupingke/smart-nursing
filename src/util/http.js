@@ -62,9 +62,9 @@ export const put = async (url, data) => {
   }
 };
 
-export const del = async (url, data) => {
+export const del = async (url) => {
   try {
-    const response = await instance.delete(url, { data });
+    const response = await instance.delete(url);
     return response;
   } catch (error) {
     return await Promise.reject(error);

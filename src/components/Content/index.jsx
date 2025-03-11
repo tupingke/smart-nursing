@@ -23,7 +23,7 @@ export default function Content() {
     }, [matches]);
 
     return (
-        <div>
+        <div className='w-full'>
             <Breadcrumb
                 separator=">"
                 items={breadcrumb}

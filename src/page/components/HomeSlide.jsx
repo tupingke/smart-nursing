@@ -30,15 +30,15 @@ function HomePhotoSlide() {
     };
 
     return (
-        <div className='w-full bg-[#0f0c29] flex items-center justify-between'>
-            <div onClick={handlePrev}
+        <div className='w-full p-6 flex items-center justify-between'>
+            {/* <div onClick={handlePrev}
                 className='w-[50px] h-[100px] 
                 flex justify-center items-center 
                 hover:bg-[#fff] hover:bg-opacity-15 rounded-md cursor-pointer'>
                 <LeftOutlined className='text-[50px] text-[#666666]' />
-            </div>
+            </div> */}
             <div
-                className='w-[90%] h-[400px] relative'
+                className='w-[100%] h-[400px] relative'
                 style={{ overflow: 'hidden' }}
             >
                 <div
@@ -57,12 +57,12 @@ function HomePhotoSlide() {
                     style={{ width: '100%', height: '100%' }}
                     className='w-full h-full object-contain relative z-10' />
             </div>
-            <div onClick={handleNext}
+            {/* <div onClick={handleNext}
                 className='w-[50px] h-[100px] 
                 flex justify-center items-center 
                 hover:bg-[#fff] hover:bg-opacity-15 rounded-md cursor-pointer'>
                 <RightOutlined className='text-[50px] text-[#666666]' />
-            </div>
+            </div> */}
         </div>
     );
 };

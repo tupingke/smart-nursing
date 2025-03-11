@@ -8,11 +8,12 @@
         height: 100%;
         display: flex;
         justify-content: center;
-        background-color: #001529;
+        background-color: #fff;
     }
 
     .my-right {
-        flex: 1;
+        // flex: 1;
+        width: calc(100% - 220px);
         display: flex;
         flex-direction: column;
         justify-content: start;
@@ -22,7 +23,8 @@
         .my-top {
             width: 100%;
             height: 65px;
-            background-color: #012342;
+            background-color: #fff;
+            border-left: 1px solid #f8f5f5;
         }
 
         .my-content {
@@ -48,7 +50,7 @@
             overflow: auto;
         }
         .my-home::-webkit-scrollbar {
-            width: 6px; 
+            width: 0px; 
         }
         
         .my-home::-webkit-scrollbar-thumb {
