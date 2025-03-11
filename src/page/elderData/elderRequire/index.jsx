@@ -2,9 +2,12 @@ import React, { useState, useEffect } from 'react';
 import { Table, Button } from 'antd';
 import { columns } from './components/columns';
 import { getElderRequir } from '@/api/elder/index';
+import { useNavigate } from 'react-router-dom';
 
 
 export default function ElderRequirements() {
+  const navigate = useNavigate();
+
   const [loading, setLoading] = useState(true);
   const [data, setData] = useState([]);
 
@@ -26,10 +29,15 @@ export default function ElderRequirements() {
     }
   }
 
+  // 页面跳转新增
+  const toAddMsg = () => {
+    navigate('/elder/add_msg')
+  }
+
   return (
     <div>
       <div className='w-full'>
-        <Button type="primary" className='mb-4'>新增老人需求</Button>
+        <Button type="primary" className='mb-4' onClick={toAddMsg}>新增老人需求</Button>
         <Table
           columns={columns}
           dataSource={data}
