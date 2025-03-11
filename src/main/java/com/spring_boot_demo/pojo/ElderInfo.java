@@ -70,6 +70,7 @@ public class ElderInfo {
 
     public void setName(String name) {
         this.name = name;
+        this.familyName = name + "家属";
     }
 
     public Integer getAge() {
