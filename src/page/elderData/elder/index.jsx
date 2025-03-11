@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Table, Tag, Button } from 'antd';
+import { Table, Button } from 'antd';
 import { adminColumns, staffColumns } from './components/columns';
 import { getElderInfo } from '@/api/elder/index';
 import { useAuthority } from '@/util/authority';
@@ -32,6 +32,7 @@ export default function ElderInformation() {
   return (
     <div>
       <div className='w-full'>
+        <Button type="primary" className='mb-6'>新增老人信息</Button>
         <Table
           columns={authority ? adminColumns : staffColumns}
           dataSource={elderInfo}

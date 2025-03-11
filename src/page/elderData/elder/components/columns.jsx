@@ -79,11 +79,13 @@ const staffColumns = [
     title: '姓名',
     dataIndex: 'name',
     key: 'name',
+    width:100,
   },
   {
     title: '年龄',
     dataIndex: 'age',
     key: 'age',
+    width:80,
   },
   {
     title: '房间号',
