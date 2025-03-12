@@ -3,10 +3,10 @@
 #define MAX_BRIGHTNESS 255
 
 #define USERNAME   "mqtt_stm32&k15zeWeY7Cm" //用户名
-#define PASSWORD   "12f02dc949cb5b6a176545be3d2f81a09b83f461bba568f2f121c0d22bbda2d3" //密码
-#define CLIENTID   "k15zeWeY7Cm.mqtt_stm32|securemode=2\\,signmethod=hmacsha256\\,timestamp=1737190116197|" //设备名称
+#define PASSWORD   "159312292301a6a3cf78052388b8228fb75f13c284b0c2224d4158be43ae25ca" //密码
+#define CLIENTID   "k15zeWeY7Cm.mqtt_stm32|securemode=2\\,signmethod=hmacsha256\\,timestamp=1740668532378|" //设备名称
 #define PRODUCTID  "k15zeWeY7Cm" //产品ID
-#define DOMAINNAME "k15zeWeY7Cm.iot-as-mqtt.cn-shanghai.aliyuncs.com" //域名
+#define DOMAINNAME "iot-06z00johgiehfhl.mqtt.iothub.aliyuncs.com" //域名
 #define DEVICENAME "mqtt_stm32"
 
 
@@ -65,24 +65,22 @@ int main(void)
 	un_min=0x3FFFF;
 	un_max=0;
 	
-	n_ir_buffer_length=500; //缓冲区长度为100，可存储以100sps运行的5秒样本
-	//读取前500个样本，并确定信号范围
+	n_ir_buffer_length=500; 
 	for(i=0;i<n_ir_buffer_length;i++)
 	{
-			while(MAX30102_INT==1);   //等待，直到中断引脚断言
+			while(MAX30102_INT==1);   
 			
 			max30102_FIFO_ReadBytes(REG_FIFO_DATA,temp);
 			aun_red_buffer[i] =  (long)((long)((long)temp[0]&0x03)<<16) | (long)temp[1]<<8 | (long)temp[2];    // 将值合并得到实际数字
 			aun_ir_buffer[i] = (long)((long)((long)temp[3] & 0x03)<<16) |(long)temp[4]<<8 | (long)temp[5];   	 // 将值合并得到实际数字
 					
 			if(un_min>aun_red_buffer[i])
-					un_min=aun_red_buffer[i];    //更新计算最小值
+					un_min=aun_red_buffer[i]; 
 			if(un_max<aun_red_buffer[i])
-					un_max=aun_red_buffer[i];    //更新计算最大值
+					un_max=aun_red_buffer[i]; 
 	}
 	un_prev_data=aun_red_buffer[i];
 	
-	//计算前500个样本（前5秒的样本）后的心率和血氧饱和度
 	maxim_heart_rate_and_oxygen_saturation(aun_ir_buffer, n_ir_buffer_length, aun_red_buffer, &n_sp02, &ch_spo2_valid, &n_heart_rate, &ch_hr_valid); 
 	
 	
@@ -104,32 +102,29 @@ int main(void)
             BEEP_Off();
         }
 		
-		//舍去前100组样本，并将后400组样本移到顶部，将100~500缓存数据移位到0~400
 			for(i=100;i<500;i++)
 			{
-					aun_red_buffer[i-100]=aun_red_buffer[i];	//将100-500缓存数据移位到0-400
-					aun_ir_buffer[i-100]=aun_ir_buffer[i];		//将100-500缓存数据移位到0-400
+					aun_red_buffer[i-100]=aun_red_buffer[i];
+					aun_ir_buffer[i-100]=aun_ir_buffer[i];
 					
-					//update the signal min and max
-					if(un_min>aun_red_buffer[i])			//寻找移位后0-400中的最小值
+					if(un_min>aun_red_buffer[i])	
 					un_min=aun_red_buffer[i];
-					if(un_max<aun_red_buffer[i])			//寻找移位后0-400中的最大值
+					if(un_max<aun_red_buffer[i])	
 					un_max=aun_red_buffer[i];
 			}
 			
-			//在计算心率前取100组样本，取的数据放在400-500缓存数组中
 			for(i=400;i<500;i++)
 			{
-					un_prev_data=aun_red_buffer[i-1];	//在计算心率前取100组样本，取的数据放在400-500缓存数组中
+					un_prev_data=aun_red_buffer[i-1];
 					while(MAX30102_INT==1);
-					max30102_FIFO_ReadBytes(REG_FIFO_DATA,temp);		//读取传感器数据，赋值到temp中
+					max30102_FIFO_ReadBytes(REG_FIFO_DATA,temp);	
 					aun_red_buffer[i] =  (long)((long)((long)temp[0]&0x03)<<16) | (long)temp[1]<<8 | (long)temp[2];    //将值合并得到实际数字，数组400-500为新读取数据
 					aun_ir_buffer[i] = (long)((long)((long)temp[3] & 0x03)<<16) |(long)temp[4]<<8 | (long)temp[5];   	//将值合并得到实际数字，数组400-500为新读取数据
-					if(aun_red_buffer[i]>un_prev_data)		//用新获取的一个数值与上一个数值对比
+					if(aun_red_buffer[i]>un_prev_data)	
 					{
 							f_temp=aun_red_buffer[i]-un_prev_data;
 							f_temp/=(un_max-un_min);
-							f_temp*=MAX_BRIGHTNESS;			//公式（心率曲线）=（新数值-旧数值）/（最大值-最小值）*255
+							f_temp*=MAX_BRIGHTNESS;		
 							n_brightness-=(int)f_temp;
 							if(n_brightness<0)
 									n_brightness=0;
@@ -138,7 +133,7 @@ int main(void)
 					{
 							f_temp=un_prev_data-aun_red_buffer[i];
 							f_temp/=(un_max-un_min);
-							f_temp*=MAX_BRIGHTNESS;			//公式（心率曲线）=（旧数值-新数值）/（最大值-最小值）*255
+							f_temp*=MAX_BRIGHTNESS;			
 							n_brightness+=(int)f_temp;
 							if(n_brightness>MAX_BRIGHTNESS)
 									n_brightness=MAX_BRIGHTNESS;

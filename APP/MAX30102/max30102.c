@@ -29,28 +29,23 @@ u8 max30102_Bus_Write(u8 Register_Address, u8 Word_Data)
 		goto cmd_fail;	/* EEPROM器件无应答 */
 	}
 
-	/* 第4步：发送字节地址 */
 	MAX30102_IIC_Send_Byte(Register_Address);
 	if (MAX30102_IIC_Wait_Ack() != 0)
 	{
-		goto cmd_fail;	/* EEPROM器件无应答 */
+		goto cmd_fail;
 	}
 	
-	/* 第5步：开始写入数据 */
 	MAX30102_IIC_Send_Byte(Word_Data);
 
-	/* 第6步：发送ACK */
 	if (MAX30102_IIC_Wait_Ack() != 0)
 	{
-		goto cmd_fail;	/* EEPROM器件无应答 */
+		goto cmd_fail;
 	}
 
-	/* 发送I2C总线停止信号 */
 	MAX30102_IIC_Stop();
-	return 1;	/* 执行成功 */
+	return 1;
 
-cmd_fail: /* 命令执行失败后，切记发送停止信号，避免影响I2C总线上其他设备 */
-	/* 发送I2C总线停止信号 */
+cmd_fail:
 	MAX30102_IIC_Stop();
 	return 0;
 }
@@ -61,51 +56,41 @@ u8 max30102_Bus_Read(u8 Register_Address)
 {
 	u8  data;
 
-
-	/* 第1步：发起I2C总线启动信号 */
 	MAX30102_IIC_Start();
 
-	/* 第2步：发起控制字节，高7bit是地址，bit0是读写控制位，0表示写，1表示读 */
-	MAX30102_IIC_Send_Byte(max30102_WR_address | I2C_WR);	/* 此处是写指令 */
+	MAX30102_IIC_Send_Byte(max30102_WR_address | I2C_WR);
 
-	/* 第3步：发送ACK */
 	if (MAX30102_IIC_Wait_Ack() != 0)
 	{
-		goto cmd_fail;	/* EEPROM器件无应答 */
+		goto cmd_fail;
 	}
 
-	/* 第4步：发送字节地址， */
 	MAX30102_IIC_Send_Byte((uint8_t)Register_Address);
 	if (MAX30102_IIC_Wait_Ack() != 0)
 	{
-		goto cmd_fail;	/* EEPROM器件无应答 */
+		goto cmd_fail;
 	}
 	
 
-	/* 第6步：重新启动I2C总线。下面开始读取数据 */
 	MAX30102_IIC_Start();
 
-	/* 第7步：发起控制字节，高7bit是地址，bit0是读写控制位，0表示写，1表示读 */
-	MAX30102_IIC_Send_Byte(max30102_WR_address | I2C_RD);	/* 此处是读指令 */
+	MAX30102_IIC_Send_Byte(max30102_WR_address | I2C_RD);
 
-	/* 第8步：发送ACK */
 	if (MAX30102_IIC_Wait_Ack() != 0)
 	{
-		goto cmd_fail;	/* EEPROM器件无应答 */
+		goto cmd_fail;
 	}
 
-	/* 第9步：读取数据 */
 	{
-		data = MAX30102_IIC_Read_Byte(0);	/* 读1个字节 */
+		data = MAX30102_IIC_Read_Byte(0);
 
-		MAX30102_IIC_NAck();	/* 最后1个字节读完后，CPU产生NACK信号(驱动SDA = 1) */
+		MAX30102_IIC_NAck();
 	}
-	/* 发送I2C总线停止信号 */
-	MAX30102_IIC_Stop();
-	return data;	/* 执行成功 返回data值 */
 
-cmd_fail: /* 命令执行失败后，切记发送停止信号，避免影响I2C总线上其他设备 */
-	/* 发送I2C总线停止信号 */
+	MAX30102_IIC_Stop();
+	return data;	
+
+cmd_fail:
 	MAX30102_IIC_Stop();
 	return 0;
 }
@@ -116,39 +101,32 @@ void max30102_FIFO_ReadWords(u8 Register_Address,u16 Word_Data[][2],u8 count)
 	u8 i=0;
 	u8 no = count;
 	u8 data1, data2;
-	/* 第1步：发起I2C总线启动信号 */
+	
 	MAX30102_IIC_Start();
 
-	/* 第2步：发起控制字节，高7bit是地址，bit0是读写控制位，0表示写，1表示读 */
-	MAX30102_IIC_Send_Byte(max30102_WR_address | I2C_WR);	/* 此处是写指令 */
+	MAX30102_IIC_Send_Byte(max30102_WR_address | I2C_WR);
 
-	/* 第3步：发送ACK */
 	if (MAX30102_IIC_Wait_Ack() != 0)
 	{
-		goto cmd_fail;	/* EEPROM器件无应答 */
+		goto cmd_fail;
 	}
 
-	/* 第4步：发送字节地址， */
 	MAX30102_IIC_Send_Byte((uint8_t)Register_Address);
 	if (MAX30102_IIC_Wait_Ack() != 0)
 	{
-		goto cmd_fail;	/* EEPROM器件无应答 */
+		goto cmd_fail;
 	}
 	
 
-	/* 第6步：重新启动I2C总线。下面开始读取数据 */
 	MAX30102_IIC_Start();
 
-	/* 第7步：发起控制字节，高7bit是地址，bit0是读写控制位，0表示写，1表示读 */
-	MAX30102_IIC_Send_Byte(max30102_WR_address | I2C_RD);	/* 此处是读指令 */
+	MAX30102_IIC_Send_Byte(max30102_WR_address | I2C_RD);
 
-	/* 第8步：发送ACK */
 	if (MAX30102_IIC_Wait_Ack() != 0)
 	{
-		goto cmd_fail;	/* EEPROM器件无应答 */
+		goto cmd_fail;	
 	}
 
-	/* 第9步：读取数据 */
 	while (no)
 	{
 		data1 = MAX30102_IIC_Read_Byte(0);	
@@ -162,7 +140,7 @@ void max30102_FIFO_ReadWords(u8 Register_Address,u16 Word_Data[][2],u8 count)
 		MAX30102_IIC_Ack();
 		data2 = MAX30102_IIC_Read_Byte(0);
 		if(1==no)
-			MAX30102_IIC_NAck();	/* 最后1个字节读完后，CPU产生NACK信号(驱动SDA = 1) */
+			MAX30102_IIC_NAck();	
 		else
 			MAX30102_IIC_Ack();
 		Word_Data[i][1] = (((u16)data1 << 8) | data2); 
@@ -170,11 +148,11 @@ void max30102_FIFO_ReadWords(u8 Register_Address,u16 Word_Data[][2],u8 count)
 		no--;	
 		i++;
 	}
-	/* 发送I2C总线停止信号 */
+	
 	MAX30102_IIC_Stop();
 
-cmd_fail: /* 命令执行失败后，切记发送停止信号，避免影响I2C总线上其他设备 */
-	/* 发送I2C总线停止信号 */
+cmd_fail: 
+
 	MAX30102_IIC_Stop();
 }
 
@@ -272,9 +250,6 @@ void MAX30102_Init(void)
 
 //	max30102_Bus_Write(REG_LED1_PA, 0x47); 
 //	max30102_Bus_Write(REG_LED2_PA, 0x47); 
-	
-	
-	
 	max30102_Bus_Write(REG_INTR_ENABLE_1,0xc0);	// INTR setting
 	max30102_Bus_Write(REG_INTR_ENABLE_2,0x00);
 	max30102_Bus_Write(REG_FIFO_WR_PTR,0x00);  	//FIFO_WR_PTR[4:0]
