@@ -9,4 +9,5 @@ import java.util.List;
 @Repository
 public interface DeviceRepository extends CrudRepository<Device,Integer> {
     List<Device> findByAccount(String account);
+    List<Device> findByAccountIn(String[] accounts);
 }

@@ -31,4 +31,9 @@ public class DeviceService implements IDeviceService{
     public Device edit(Device device) {
         return deviceRepository.save(device);
     }
+
+    @Override
+    public List<Device> getDeviceByAccounts(String[] accounts) {
+        return deviceRepository.findByAccountIn(accounts);
+    }
 }

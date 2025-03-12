@@ -12,4 +12,6 @@ public interface IDeviceService {
     Device add(Device device);
 
     Device edit(Device device);
+
+    List<Device> getDeviceByAccounts(String[] accounts);
 }
