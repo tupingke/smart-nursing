@@ -38,4 +38,4 @@ const columns = [
     },
 ];
 
-export { columns }
+export { columns };

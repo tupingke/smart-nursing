@@ -1,7 +1,55 @@
-import React from 'react'
+import React, { useState, useEffect } from 'react';
+import { Table, Modal, Button } from 'antd';
+import { getFamily } from '@/api/family';
+import { columns } from '../components/columns';
 
 export default function Family() {
+  const [loading, setLoading] = useState(true);
+  const [data, setData] = useState([]);
+  const [isShowModal, setIsShowModal] = useState(false);
+
+  // 初始化数据
+  useEffect(() => {
+    getFamilyData();
+  }, []);
+
+  // 获取家属信息
+  const getFamilyData = async () => {
+    try {
+      const res = await getFamily();
+      if (res.code === 200 && res.message === 'success') {
+        setData(res.data);
+        setLoading(false);
+      }
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
   return (
-    <div>用户信息</div>
-  )
+    <div>
+      <Modal
+        width={300}
+        title="密码已重置"
+        open={isShowModal}
+        onCancel={() => setIsShowModal(false)}
+        footer={null}
+      >
+        <div
+          className='h-[40px] flex justify-center items-center'>
+          密码已重置为用户电话后六位
+        </div>
+      </Modal>
+
+      <Table
+        columns={columns(setIsShowModal)}
+        dataSource={data}
+        loading={loading}
+        scroll={{
+          x: 900,
+        }}
+        rowKey="key"
+      />
+    </div>
+  );
 }

@@ -6,7 +6,6 @@ import Layout from '@/page/layout';
 import Error from '@/page/error';
 import Family from '@/page/family/account';
 import ElderInformation from '@/page/elderData/elder';
-import AddFamily from '@/page/family/add';
 import Home from '@/page/home';
 import AddElder from '@/page/elderData/add';
 import Staff from '@/page/staffs/staff';
@@ -60,11 +59,6 @@ const adminRoutes = [
                 index: true,
                 element: <Family />
             },
-            // {
-            //     path: '/family/add',
-            //     loader: () => ({ title: '添加用户信息', key: '/family/add' }),
-            //     element: <AddFamily />
-            // },
         ]
     },
     {
