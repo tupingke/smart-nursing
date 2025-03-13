@@ -25,17 +25,6 @@ const columns = [
         key: 'requirement',
         width: 300,
     },
-    {
-        title: '操作',
-        key: 'action',
-        fixed: 'right',
-        render: (_, record) => (
-            <span>
-                <Button variant="link" color="danger">删除</Button>
-            </span>
-        ),
-        width: 80,
-    },
 ];
 
 export { columns };

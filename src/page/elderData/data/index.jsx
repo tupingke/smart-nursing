@@ -14,7 +14,7 @@ export default function ElderData() {
       </div>
       <div className='mt-[20px]'>
         数据
-        </div>
+      </div>
     </div>
   )
 }

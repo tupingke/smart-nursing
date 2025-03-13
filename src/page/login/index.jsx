@@ -4,7 +4,6 @@ import './index.scss';
 import pageIcon from "@/assets/icons/page-icon.svg";
 import { login } from '@/api/login';
 import { useDispatch } from "react-redux";
-import { setLogin } from '@/store/feature/userSlice';
 import CryptoJS from 'crypto-js';
 import bgImg from "@/assets/images/loginImg.png"
 
@@ -24,6 +23,7 @@ export default function Login() {
             localStorage.setItem('authority', token);
             localStorage.setItem('account', res.data.account);
             localStorage.setItem('name', res.data.name);
+            localStorage.setItem('user', JSON.stringify(res.data));
 
             message.success('登录成功');
             setTimeout(() => {
@@ -35,23 +35,19 @@ export default function Login() {
     };
     return (
         <div className="my-login-page w-full h-full flex justify-center items-center">
-            <div className="login-box bg-[#fff] opacity-80 w-[65%] h-[65%] flex border border-[#fff] rounded-lg">
+            <div
+                className="login-box bg-[#fff] opacity-80 w-[65%] h-[65%] flex border border-[#fff] rounded-lg overflow-hidden">
                 <div className='my-login w-[50%] flex flex-col justify-center items-center'>
-                    <div className='flex text-[#175678] text-[36px] italic justify-center items-center'>
-                        <img src={pageIcon} alt="" className='w-[36px] h-[36px]' />
+                    <div
+                        className='flex text-[#175678] text-[2.25rem] italic justify-center items-center'>
+                        <img src={pageIcon} alt="" className='w-[2.25rem] h-[2.25rem]' />
                         <span>欢迎使用智慧养老院</span>
                     </div>
-                    <div className='w-[600px] h-[300px] flex flex-col justify-center items-center rounded-lg'>
+                    <div className='w-full h-[300px] overflow-hidden flex flex-col justify-center items-center rounded-lg'>
                         <Form className='w-full'
                             name="basic"
                             labelCol={{
-                                span: 8,
-                            }}
-                            wrapperCol={{
-                                span: 16,
-                            }}
-                            style={{
-                                maxWidth: 600,
+                                span: 6,
                             }}
                             onFinish={onFinish}
                             autoComplete="off"
@@ -59,7 +55,7 @@ export default function Login() {
                             <Form.Item
                                 label="账号"
                                 name="account"
-                                className='w-[500px]'
+                                className='w-[85%]'
                                 rules={[
                                     {
                                         required: true,
@@ -73,7 +69,7 @@ export default function Login() {
                             <Form.Item
                                 label="密码"
                                 name="password"
-                                className='w-[500px]'
+                                className='w-[85%]'
                                 rules={[
                                     {
                                         required: true,
@@ -84,7 +80,7 @@ export default function Login() {
                                 <Input.Password />
                             </Form.Item>
 
-                            <Form.Item label={null} className='w-[500px]'>
+                            <Form.Item label={null} className='w-[85%]'>
                                 <Button className='w-[100%]' type="primary" htmlType="submit">
                                     登录
                                 </Button>

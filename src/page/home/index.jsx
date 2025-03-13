@@ -19,6 +19,7 @@ export default function Home() {
     const [addForm] = Form.useForm();
     const [editForm] = Form.useForm();
     const [delId, setDelId] = useState();
+
     // 消息提示
     const [messageApi, messageApiHolder] = message.useMessage();
 
@@ -63,13 +64,13 @@ export default function Home() {
                     },
                     {
                         icon: line,
-                        title: '在线人数(人)',
+                        title: '员工在线人数(人)',
                         count: staffLine,
                         url: "/staff"
                     },
                     {
                         icon: people,
-                        title: '老人数量(人)',
+                        title: '老人总数量(人)',
                         count: elderCount,
                         url: "/elder"
                     },
@@ -135,7 +136,9 @@ export default function Home() {
 
     // 页面跳转
     const toPage = (item) => {
-        navigate(item);
+        if (authority || item=='/staff/center') {
+            navigate(item);
+        }
     };
     // 活动详情
     const showMessageModal = (item) => {

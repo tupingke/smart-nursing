@@ -46,10 +46,6 @@ export default function TopMenu() {
 
 
   useEffect(() => {
-    if (localStorage.getItem('name')) {
-      let avater = localStorage.getItem('name').split('')[0]
-      setAvater(avater);
-    }
     const intervalId = setInterval(() => {
       const now = new Date();
       setDateTime({
@@ -57,7 +53,10 @@ export default function TopMenu() {
         time: now.toLocaleTimeString(),
       });
     }, 1000);
-
+    if (localStorage.getItem('name')) {
+      let avater = localStorage.getItem('name').split('')[0]
+      setAvater(avater);
+    }
     return () => clearInterval(intervalId);
   }, []);
 
@@ -79,8 +78,8 @@ export default function TopMenu() {
           placement="bottomLeft"
           arrow
         >
-          <div className='w-[50px] h-[50px] flex justify-center items-center rounded-full bg-[yellow]'>
-            <span className='text-[#000] text-[24px]'>{avater}</span>
+          <div className='w-[50px] h-[50px] flex justify-center items-center rounded-full bg-[#184784]'>
+            <span className='text-[#fff] text-[24px]'>{avater}</span>
           </div>
         </Dropdown>
       </div>

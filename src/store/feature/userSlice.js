@@ -7,7 +7,8 @@ export const userSlice = createSlice({
             id:'',
             account:'',
             name:'',
-            authority:''
+            authority:'',
+            elderAccounts:''
         },
     },
     reducers: {

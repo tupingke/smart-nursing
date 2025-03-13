@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Table, Button } from 'antd';
 import { adminColumns, staffColumns } from './components/columns';
-import { getElderInfo } from '@/api/elder/index';
+import { getElderInfo, getElderInfoByAccounts } from '@/api/elder/index';
 import { useAuthority } from '@/util/authority';
 import { useNavigate } from 'react-router-dom';
 
@@ -10,6 +10,7 @@ export default function ElderInformation() {
   const authority = useAuthority();
   const [loading, setLoading] = useState(true);
   const [elderInfo, setElderInfo] = useState([]);
+  // 表格列
   const adminColumn = [
     ...adminColumns,
     {
@@ -18,7 +19,7 @@ export default function ElderInformation() {
       fixed: 'right',
       render: (_, record) => (
         <span>
-          <Button type="link" onClick={()=>toDataInfo(record)}>数据详情</Button>
+          <Button type="link" onClick={() => toDataInfo(record)}>数据详情</Button>
           <Button type="link">编辑</Button>
           <Button variant="link" color="danger">删除</Button>
         </span>
@@ -33,8 +34,12 @@ export default function ElderInformation() {
   }
   // 初始化
   useEffect(() => {
-    getElderInfoData();
-  }, []);
+    if (authority) {
+      getElderInfoData();
+    } else {
+      getStaffElderInfoData();
+    }
+  }, [authority]);
 
 
   // 获取老人数据
@@ -51,10 +56,32 @@ export default function ElderInformation() {
     }
   }
 
+  // 获取老人数据
+  const getStaffElderInfoData = async () => {
+    let accounts = JSON.parse(localStorage.getItem('user')).careElder || "";
+    setLoading(true);
+    try {
+      const res = await getElderInfoByAccounts({ accounts: [accounts] });
+      if (res.code === 200 && res.message == 'success') {
+        setElderInfo(res.data);
+        setLoading(false);
+      }
+    } catch (error) {
+      console.error(error);
+    }
+  }
+
   return (
     <div>
       <div className='w-full'>
-        <Button type="primary" className='mb-6'>新增老人信息</Button>
+        {
+          authority && <Button
+            type="primary"
+            className='mb-6'
+            onClick={() => navigate('/elder/add')}>
+            新增老人信息
+          </Button>
+        }
         <Table
           columns={authority ? adminColumn : staffColumns}
           dataSource={elderInfo}

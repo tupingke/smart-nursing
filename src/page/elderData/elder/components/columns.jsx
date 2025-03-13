@@ -1,6 +1,3 @@
-import { Button, Modal } from 'antd';
-
-import React from 'react'
 const adminColumns = [
   {
     title: '姓名',
@@ -15,34 +12,22 @@ const adminColumns = [
     width: 60,
   },
   {
-    title: '疾病',
-    dataIndex: 'illness',
-    key: 'illness',
-    width: 200,
-  },
-  {
     title: '房间号',
     dataIndex: 'room',
     key: 'room',
     width: 100,
   },
   {
+    title: '生日',
+    dataIndex: 'birth',
+    key: 'birth',
+    width: 120,
+  },
+  {
     title: '入院时间',
     dataIndex: 'enterDay',
     key: 'enterDay',
     width: 120,
-  },
-  {
-    title: '护士名',
-    dataIndex: 'nurse',
-    key: 'nurse',
-    width: 100,
-  },
-  {
-    title: '护士电话',
-    dataIndex: 'nursePhone',
-    key: 'nursePhone',
-    width: 150,
   },
   {
     title: '家属名',
@@ -60,6 +45,12 @@ const adminColumns = [
     title: '家庭地址',
     dataIndex: 'address',
     key: 'address',
+    width: 200,
+  },
+  {
+    title: '附加信息',
+    dataIndex: 'illness',
+    key: 'illness',
     width: 280,
   },
 ];
@@ -83,9 +74,9 @@ const staffColumns = [
     width: 100,
   },
   {
-    title: '入院时间',
-    dataIndex: 'enterDay',
-    key: 'enterDay',
+    title: '生日',
+    dataIndex: 'birth',
+    key: 'birth',
     width: 120,
   },
   {

@@ -6,8 +6,9 @@ import Content from '@/components/Content';
 import { useMatches } from 'react-router-dom';
 import Home from '@/page/home';
 import { Alert } from 'antd';
-
+import { logout } from '@/api/login';
 export default function Layout() {
+
   const [url, setUrl] = useState('/young');
   const matchs = useMatches();
   const [message, setMessage] = useState('');  // 用来存储 WebSocket 消息
@@ -44,10 +45,21 @@ export default function Layout() {
     };
   }, []);  // 空数组确保只在组件挂载时执行一次
 
+  const handLogout = async () => {
+    const res = await logout({ account: localStorage.getItem('account') });
+  }
+
   useEffect(() => {
     if (matchs[0]) {
       setUrl(matchs[0].pathname);
     }
+
+    window.addEventListener('beforeunload', handLogout);
+
+    // 清除事件监听器
+    return () => {
+      window.removeEventListener('beforeunload', handLogout);
+    };
   }, [matchs]);
 
   return (

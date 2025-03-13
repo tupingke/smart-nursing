@@ -1,11 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { Form, Button, Input, Select, message } from 'antd';
 import { LeftCircleTwoTone } from '@ant-design/icons';
-import { getFamily } from "@/api/family/index"
-import { postElderRequir } from "@/api/elder/index"
+import { getFamily, getStaffFamily } from "@/api/family/index";
+import { postElderRequir } from "@/api/elder/index";
+import { useAuthority } from '@/util/authority';
 
 const { TextArea } = Input;
 export default function EddRequire() {
+    const authority = useAuthority();
     // 消息提示
     const [messageApi, messageApiHolder] = message.useMessage();
     const [form] = Form.useForm();
@@ -16,13 +18,35 @@ export default function EddRequire() {
         try {
             const res = await getFamily();
             if (res.code === 200 && res.message == 'success') {
-                let data = res.data.map((item) => {
-                    return {
-                        label: `${item.associatedOld}——${item.account}`,
-                        value: `${item.associatedOld},${item.account}`,
-                    };
-                });
-                setOptions(data);
+                if (res.data.length > 0) {
+                    let data = res.data.map((item) => {
+                        return {
+                            label: `${item.associatedOld}——${item.account}`,
+                            value: `${item.associatedOld},${item.account}`,
+                        };
+                    });
+                    setOptions(data);
+                }
+            }
+        } catch (error) {
+            console.error(error);
+        }
+    };
+    // 获取用户列表
+    const getStaffFamilyList = async () => {
+        let accounts = JSON.parse(localStorage.getItem('user')).careElder || "";
+        try {
+            const res = await getStaffFamily({ accounts: accounts });
+            if (res.code === 200 && res.message == 'success') {
+                if (res.data.length > 0) {
+                    let data = res.data.map((item) => {
+                        return {
+                            label: `${item.associatedOld}——${item.account}`,
+                            value: `${item.associatedOld},${item.account}`,
+                        };
+                    });
+                    setOptions(data);
+                }
             }
         } catch (error) {
             console.error(error);
@@ -31,8 +55,12 @@ export default function EddRequire() {
 
     // 初始化
     useEffect(() => {
-        getFamilyList();
-    }, []);
+        if (authority) {
+            getFamilyList();
+        } else {
+            getStaffFamilyList();
+        }
+    }, [authority]);
 
     // 提交
     const onFinish = async (values) => {

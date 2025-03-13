@@ -5,6 +5,7 @@ export default function Center() {
   const [form] = Form.useForm();
   // 修改密码
   const [isPswModalOpen, setPswIsModalOpen] = useState(false);
+  const [avater, setAvater] = useState('空');
   const showPswModal = () => {
     setPswIsModalOpen(true);
   };
@@ -27,11 +28,31 @@ export default function Center() {
       span: 6,
     },
   };
+
+  useEffect(() => {
+    if (localStorage.getItem('name')) {
+      let avater = localStorage.getItem('name').split('')[0]
+      setAvater(avater);
+    }
+    const intervalId = setInterval(() => {
+      const now = new Date();
+      setDateTime({
+        date: now.toLocaleDateString(),
+        time: now.toLocaleTimeString(),
+      });
+    }, 1000);
+
+    return () => clearInterval(intervalId);
+  }, []);
+
   return (
     <>
       <div>
-        <span>头像：</span>
-        <Avatar src="https://api.dicebear.com/7.x/miniavs/svg?seed=1" className="w-[60px] h-[60px] ml-4" />
+        <div className="flex items-center">
+          <span>头像：</span>
+          <div className='w-[50px] h-[50px] flex justify-center items-center rounded-full bg-[#184784]'>
+            <span className='text-[#fff] text-[24px]'>{avater}</span>
+          </div></div>
         <Divider />
         <span>账号：4444</span>
         <Divider />
