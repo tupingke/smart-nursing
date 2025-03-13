@@ -25,12 +25,6 @@ public class ElderInfo {
     @Column(name="illness")
     private String illness;
 
-    @Column(name="nurse")
-    private String nurse;
-
-    @Column(name="nurse_phone")
-    private Long nursePhone;
-
     @Column(name="family_name")
     private String familyName;
 
@@ -44,6 +38,19 @@ public class ElderInfo {
     @DateTimeFormat(pattern = "yyyy-MM-dd")
     @JsonFormat(pattern = "yyyy-MM-dd", timezone = "GMT+8")
     private Date enterDay;
+
+    @Column(name="birth")
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
+    @JsonFormat(pattern = "yyyy-MM-dd", timezone = "GMT+8")
+    private Date birth;
+
+    public Date getBirth() {
+        return birth;
+    }
+
+    public void setBirth(Date birth) {
+        this.birth = birth;
+    }
 
     @Column(name="address")
     private String address;
@@ -87,22 +94,6 @@ public class ElderInfo {
 
     public void setIllness(String illness) {
         this.illness = illness;
-    }
-
-    public String getNurse() {
-        return nurse;
-    }
-
-    public void setNurse(String nurse) {
-        this.nurse = nurse;
-    }
-
-    public Long getNursePhone() {
-        return nursePhone;
-    }
-
-    public void setNursePhone(Long nursePhone) {
-        this.nursePhone = nursePhone;
     }
 
     public String getFamilyName() {
@@ -153,12 +144,11 @@ public class ElderInfo {
                 ", name='" + name + '\'' +
                 ", age=" + age +
                 ", illness='" + illness + '\'' +
-                ", nurse='" + nurse + '\'' +
-                ", nursePhone=" + nursePhone +
                 ", familyName='" + familyName + '\'' +
                 ", familyPhone=" + familyPhone +
                 ", room='" + room + '\'' +
                 ", enterDay=" + enterDay +
+                ", birth=" + birth +
                 ", address='" + address + '\'' +
                 '}';
     }

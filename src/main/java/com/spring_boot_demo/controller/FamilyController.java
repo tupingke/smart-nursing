@@ -2,6 +2,7 @@ package com.spring_boot_demo.controller;
 
 import com.spring_boot_demo.pojo.Family;
 import com.spring_boot_demo.pojo.ResponseMessage;
+import com.spring_boot_demo.pojo.dto.AccountRequest;
 import com.spring_boot_demo.service.IFamilyService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
@@ -31,6 +32,13 @@ public class FamilyController {
             return ResponseMessage.error("账号不存在");
         }
         return ResponseMessage.success("退出登录成功");
+    }
+    
+    @PostMapping("/find")
+    public ResponseMessage getByAccounts(@RequestBody AccountRequest accountRequest){
+        String[] accounts = accountRequest.getAccounts();
+        List<Family> familyList = familyService.getByAccounts(accounts);
+        return ResponseMessage.success(familyList);
     }
 
     @GetMapping
