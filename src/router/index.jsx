@@ -15,6 +15,7 @@ import ElderRequirements from '@/page/elderData/elderRequire';
 import EditStaff from '@/page/staffs/edit';
 import ElderData from '@/page/elderData/data';
 import EddRequire from '@/page/elderData/elderRequire/addRequire';
+import ElderStatistics from '@/page/elderData/statistics';
 
 const adminRoutes = [
     {
@@ -31,6 +32,11 @@ const adminRoutes = [
                 path: '/elder/data',
                 loader: () => ({ title: '老人状态信息', key: '/elder' }),
                 element: <ElderData />
+            },
+            {
+                path: '/elder/statistics',
+                loader: () => ({ title: '老人状态统计', key: '/elder' }),
+                element: <ElderStatistics />
             },
             {
                 path: '/elder/requirements',

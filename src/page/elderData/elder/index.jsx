@@ -3,16 +3,39 @@ import { Table, Button } from 'antd';
 import { adminColumns, staffColumns } from './components/columns';
 import { getElderInfo } from '@/api/elder/index';
 import { useAuthority } from '@/util/authority';
-
+import { useNavigate } from 'react-router-dom';
 
 export default function ElderInformation() {
+  const navigate = useNavigate();
   const authority = useAuthority();
   const [loading, setLoading] = useState(true);
   const [elderInfo, setElderInfo] = useState([]);
+  const adminColumn = [
+    ...adminColumns,
+    {
+      title: '操作',
+      key: 'action',
+      fixed: 'right',
+      render: (_, record) => (
+        <span>
+          <Button type="link" onClick={()=>toDataInfo(record)}>数据详情</Button>
+          <Button type="link">编辑</Button>
+          <Button variant="link" color="danger">删除</Button>
+        </span>
+      ),
+      width: 240,
+    },
+  ];
+
+  // 跳转页面
+  const toDataInfo = (record) => {
+    navigate(`/elder/data?account=${record.account}&name=${record.name}`);
+  }
   // 初始化
   useEffect(() => {
     getElderInfoData();
   }, []);
+
 
   // 获取老人数据
   const getElderInfoData = async () => {
@@ -33,7 +56,7 @@ export default function ElderInformation() {
       <div className='w-full'>
         <Button type="primary" className='mb-6'>新增老人信息</Button>
         <Table
-          columns={authority ? adminColumns : staffColumns}
+          columns={authority ? adminColumn : staffColumns}
           dataSource={elderInfo}
           loading={loading}
           scroll={{

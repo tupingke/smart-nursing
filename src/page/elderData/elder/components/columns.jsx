@@ -1,4 +1,4 @@
-import {Button ,Modal} from 'antd';
+import { Button, Modal } from 'antd';
 
 import React from 'react'
 const adminColumns = [
@@ -62,19 +62,6 @@ const adminColumns = [
     key: 'address',
     width: 280,
   },
-  {
-    title: '操作',
-    key: 'action',
-    fixed: 'right',
-    render: (_, record) => (
-      <span>
-        <Button type="link">数据详情</Button>
-        <Button type="link">编辑</Button>
-        <Button variant="link" color="danger">删除</Button>
-      </span>
-    ),
-    width: 240,
-  },
 ];
 const staffColumns = [
   {
@@ -120,11 +107,4 @@ const staffColumns = [
     width: 280,
   },
 ];
-export default function columns() {
-  return (
-    <div>columns</div>
-  )
-}
-
-
-export { adminColumns, staffColumns }
+export { adminColumns, staffColumns };

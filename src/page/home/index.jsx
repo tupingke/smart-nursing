@@ -109,7 +109,6 @@ export default function Home() {
             publisher: eidtData.publisher,
             date: eidtData.date
         }
-        console.log('编辑活动:', form);
         setIsEditOpen(false);
         try {
             const res = await putActivity(form);
