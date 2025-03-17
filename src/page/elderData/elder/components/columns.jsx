@@ -7,8 +7,8 @@ const adminColumns = [
   },
   {
     title: '年龄',
-    dataIndex: 'age',
-    key: 'age',
+    dataIndex: 'gender',
+    key: 'gender',
     width: 60,
   },
   {
@@ -62,9 +62,9 @@ const staffColumns = [
     width: 100,
   },
   {
-    title: '年龄',
-    dataIndex: 'age',
-    key: 'age',
+    title: '性别',
+    dataIndex: 'gender',
+    key: 'gender',
     width: 80,
   },
   {

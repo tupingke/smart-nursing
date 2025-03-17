@@ -24,9 +24,10 @@ export default function Layout() {
 
     ws.onmessage = (event) => {
       console.log('收到服务器消息:', event.data);
-      // 更新 message 状态，页面上会自动渲染
       setMessage(event.data);
-      setAlertVisible(true);  // 当有新消息时显示 Alert
+      if (event.data.includes('New Message')) {
+        setAlertVisible(true);
+      }
     };
 
     ws.onclose = () => {

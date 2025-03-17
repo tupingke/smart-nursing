@@ -4,6 +4,12 @@ import { get, post, put, del } from '../../util/http';
 export const getElderInfo = () => {
     return get(`/sys/elder`, null);
 };
+
+// 获取个人信息
+export const getElderInfoByAccount = data => {
+    return post(`/sys/elder/find/account`, data);
+};
+
 // 获取老人基本信息【员工】
 export const getElderInfoByAccounts = data => {
     return post(`/sys/elder/find/accounts`, data);
@@ -28,4 +34,14 @@ export const postElderRequir = (data) => {
 // 删除老人需求
 export const delElderRequir = (id) => {
     return del(`/sys/elder_msg/${id}`);
+}
+
+// 新增老人信息
+export const postElderInfo = (data) => {
+    return post(`/sys/elder`, data);
+}
+
+// 修改老人信息
+export const putElderRequir = (data) => {
+    return put(`/sys/elder`, data);
 }

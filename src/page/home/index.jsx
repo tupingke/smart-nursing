@@ -136,7 +136,7 @@ export default function Home() {
 
     // 页面跳转
     const toPage = (item) => {
-        if (authority || item=='/staff/center') {
+        if (authority || item == '/staff/center') {
             navigate(item);
         }
     };
@@ -155,8 +155,8 @@ export default function Home() {
                 type: 'success',
                 content: '删除成功',
             });
-            await getActivityData();
             setIsModalDel(false);
+            getActivityData();
         } else (
             messageApi.open({
                 type: 'error',
@@ -250,10 +250,10 @@ export default function Home() {
                                             </>
                                         )}
                                     </div>
-                                    {contextHolder}
                                 </List.Item>
                             )}
                         </VirtualList>
+                        {contextHolder}
                         <Modal width={400} title="删除公告" open={isModalDel} onOk={delActivityData} onCancel={handleDelCancel}>
                             <span>确定删除公告？</span>
                         </Modal>

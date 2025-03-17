@@ -36,12 +36,12 @@ export default function Login() {
     return (
         <div className="my-login-page w-full h-full flex justify-center items-center">
             <div
-                className="login-box bg-[#fff] opacity-80 w-[65%] h-[65%] flex border border-[#fff] rounded-lg overflow-hidden">
+                className="login-box bg-[#fff] opacity-80 w-[70%] h-[70%] flex border border-[#fff] rounded-lg overflow-hidden">
                 <div className='my-login w-[50%] flex flex-col justify-center items-center'>
                     <div
                         className='flex text-[#175678] text-[2.25rem] italic justify-center items-center'>
                         <img src={pageIcon} alt="" className='w-[2.25rem] h-[2.25rem]' />
-                        <span>欢迎使用智慧养老院</span>
+                        <span>欢迎使用智慧养老院监测系统</span>
                     </div>
                     <div className='w-full h-[300px] overflow-hidden flex flex-col justify-center items-center rounded-lg'>
                         <Form className='w-full'

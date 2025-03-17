@@ -1,26 +1,151 @@
-import React from 'react'
-import { Button, Form, Input, message, InputNumber } from 'antd';
+import React, { useState, useEffect } from 'react'
+import { Button, Form, Input, message, InputNumber, DatePicker, Select, Radio } from 'antd';
+import { LeftCircleTwoTone } from '@ant-design/icons';
+import { getRooms } from '@/api/room/index';
+import { postElderInfo, putElderRequir, getElderInfoByAccount } from '@/api/elder/index';
+import { useLocation } from 'react-router-dom';
+import dayjs from 'dayjs';
 
 const { TextArea } = Input;
 
 export default function AddElder() {
+  const location = useLocation();
+
   const [form] = Form.useForm();
+  const [subForm, setSubForm] = useState({});
   // 消息提示
   const [messageApi, messageApiHolder] = message.useMessage();
+  // 房间列表
+  const [roomList, setRoomList] = useState([]);
 
+  // 获取房间列表
+  const getRoomsList = async () => {
+    try {
+      const res = await getRooms();
+      if (res.code === 200 && res.message == 'success') {
+        let data = res.data.map((item) => {
+          return {
+            label: `${item.room} 总床位：${item.bedNum}剩余床位：${item.emptyNum}`,
+            value: item.room,
+          };
+        });
+        setRoomList(data);
+      }
+    } catch (error) {
+      console.error(error);
+    }
+  };
+  // 获取个人信息
+  const getElderInfo = async (account) => {
+    try {
+      const res = await getElderInfoByAccount({ account: account });
+      if (res.code === 200 && res.message == 'success') {
+        const elderData = res.data[0];
+        setSubForm(elderData);
+
+        form.setFieldsValue({
+          address: elderData.address,
+          gender: elderData.gender,
+          birth: elderData.birth ? dayjs(elderData.birth) : null,
+          enterDay: elderData.enterDay ? dayjs(elderData.enterDay) : null,
+          familyName: elderData.familyName,
+          familyPhone: elderData.familyPhone,
+          name: elderData.name,
+          room: elderData.room,
+        });
+      }
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  useEffect(() => {
+    form.setFieldsValue({ gender: '男', });
+    const account = new URLSearchParams(location.search).get('account');
+    if (account) {
+      getElderInfo(account);
+    }
+    getRoomsList();
+  }, []);
+  // 日期格式
+  function formatDate(date) {
+    const newDate = new Date(date);
+    const year = newDate.getFullYear();
+    const month = String(newDate.getMonth() + 1).padStart(2, '0');
+    const day = String(newDate.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  }
   // 表单提交
   const onFinish = (values) => {
-    console.log('Success:', values);
+    // 手机号验证
+    const phonePattern = /^[1][3,4,5,6,7,8,9][0-9]{9}$/;
+    if (!phonePattern.test(values.familyPhone)) {
+      message.error('手机号格式不正确，请输入有效的手机号');
+      return;
+    }
+
+    const formattedEnterDay = formatDate(values.enterDay);
+    const formattedBirth = formatDate(values.birth);
+
+    values.enterDay = formattedEnterDay;
+    values.birth = formattedBirth;
+    if (subForm?.id) {
+      let newForm = {
+        ...values,
+        id: subForm.id,
+        account: subForm.account,
+      };
+      editElder(newForm);
+    } else {
+      addElder(values);
+    }
   };
+
+  // 新增老人
+  const addElder = async (form) => {
+    try {
+      const res = await postElderInfo(form);
+      if (res.code == 200 && res.message == 'success') {
+        message.success('操作成功');
+        getRoomsList();
+        form.resetFields();
+      }
+    } catch (error) {
+      console.error(error);
+    }
+  }
+
+  // 修改老人
+  const editElder = async (form) => {
+    try {
+      const res = await putElderRequir(form);
+      if (res.code == 200 && res.message == 'success') {
+        message.success('操作成功');
+        getRoomsList();
+        form.resetFields();
+      }
+    } catch (error) {
+      console.error(error);
+    }
+  }
 
   return (
     <div className='px-6'>
       {messageApiHolder}
+      <div
+        className='flex justify-start items-center cursor-pointer mb-8'
+        onClick={() => { window.history.back() }}>
+        <LeftCircleTwoTone className='text-[18px] mr-2' />
+        <span className='text-[#8dbeff] text-[16px] border-b border-[#8dbeff]'>返回</span>
+      </div>
       <Form className='w-full'
         name="basic"
         onFinish={onFinish}
         autoComplete="off"
         form={form}
+        labelCol={{
+          span: 6,
+        }}
       >
         <Form.Item
           label="老人姓名"
@@ -36,30 +161,56 @@ export default function AddElder() {
           <Input placeholder='输入老人姓名' />
         </Form.Item>
         <Form.Item
-          label="老人年龄"
-          name="age"
+          label="老人生日"
+          name="birth"
           className='w-[350px]'
           rules={[
             {
               required: true,
-              message: '请输入老人年龄',
+              message: '请选择老人生日',
             },
           ]}
         >
-          <InputNumber min={1} max={150} className='w-[150px]' placeholder='输入老人年龄' />
+          <DatePicker placeholder="请选择老人生日" />
         </Form.Item>
         <Form.Item
-          label="老人家属"
-          name="familyName"
+          label="老人性别"
+          name="gender"
           className='w-[350px]'
           rules={[
             {
               required: true,
-              message: '请填写老人家属',
+              message: '请选择老人性别',
             },
           ]}
         >
-          <Input placeholder='请填写老人家属' />
+          <Radio.Group
+            name="gender"
+            defaultValue={'男'}
+            options={[
+              {
+                value: '男',
+                label: '男',
+              },
+              {
+                value: '女',
+                label: '女',
+              },
+            ]}
+          />
+        </Form.Item>
+        <Form.Item
+          label="入住时间"
+          name="enterDay"
+          className='w-[350px]'
+          rules={[
+            {
+              required: true,
+              message: '请选择老人入住时间',
+            },
+          ]}
+        >
+          <DatePicker placeholder='请选择入住时间' />
         </Form.Item>
         <Form.Item
           label="家属电话"
@@ -74,32 +225,43 @@ export default function AddElder() {
         >
           <InputNumber className='w-[350px]' placeholder='请填写家属电话' />
         </Form.Item>
-        <Form.Item
-          label="家庭住址"
-          name="address"
-          className='w-[350px]'
-          rules={[
-            {
-              required: true,
-              message: '请填写家庭住址',
-            },
-          ]}
-        >
-          <TextArea placeholder='请填写家庭住址' />
-        </Form.Item>
-        <Form.Item
-          label="附加信息"
-          name="illness"
-          className='w-[350px]'
-          rules={[
-            {
-              required: true,
-              message: '请输入附加信息',
-            },
-          ]}
-        >
-          <TextArea placeholder='请输入附加信息如：忌口、疾病等' />
-        </Form.Item>
+        <div>
+          <Form.Item
+            label="老人家属"
+            name="familyName"
+            className='w-[350px]'
+          >
+            <Input placeholder='请填写家属姓名' />
+          </Form.Item>
+          <Form.Item
+            label="房间"
+            name="room"
+            className='w-[350px]'>
+            <Select
+              allowClear
+              style={{
+                width: 260,
+              }}
+              // onChange={handleChange}
+              placeholder="请选择老人入住房间"
+              options={roomList}
+            />
+          </Form.Item>
+          <Form.Item
+            label="家庭住址"
+            name="address"
+            className='w-[350px]'
+          >
+            <TextArea placeholder='请填写家庭住址' />
+          </Form.Item>
+          <Form.Item
+            label="附加信息"
+            name="illness"
+            className='w-[350px]'
+          >
+            <TextArea placeholder='请输入附加信息如：忌口、疾病等' />
+          </Form.Item>
+        </div>
 
         <Form.Item label={null} className='w-[500px]'>
           <div className="flex gap-6">

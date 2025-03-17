@@ -32,7 +32,7 @@ export const adminMenuList = [
     icon: <FileDoneOutlined />,
     children: [
       { key: '/staff', label: '职工信息', },
-      { key: '/staff/add', label: '添加职工信息', },
+      // { key: '/staff/add', label: '添加职工信息', },
       { key: '/staff/center', label: '个人中心', }
     ]
   },

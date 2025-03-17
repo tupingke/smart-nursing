@@ -19,14 +19,18 @@ export default function ElderInformation() {
       fixed: 'right',
       render: (_, record) => (
         <span>
-          <Button type="link" onClick={() => toDataInfo(record)}>数据详情</Button>
-          <Button type="link">编辑</Button>
+          {/* <Button type="link" onClick={() => toDataInfo(record)}>数据详情</Button> */}
+          <Button type="link" onClick={() => toEditElder(record)}>编辑</Button>
           <Button variant="link" color="danger">删除</Button>
         </span>
       ),
       width: 240,
     },
   ];
+
+  const toEditElder = (record) => {
+    navigate(`/elder/add?account=${record.account}&name=${record.name}`);
+  }
 
   // 跳转页面
   const toDataInfo = (record) => {
@@ -56,9 +60,9 @@ export default function ElderInformation() {
     }
   }
 
-  // 获取老人数据
+  // 获取老人数据【员工】
   const getStaffElderInfoData = async () => {
-    let accounts = JSON.parse(localStorage.getItem('user')).careElder || "";
+    let accounts = JSON.parse(localStorage.getItem('user')).careElder.trim() || "";
     setLoading(true);
     try {
       const res = await getElderInfoByAccounts({ accounts: [accounts] });
