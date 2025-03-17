@@ -13,8 +13,6 @@ export default function AddElder() {
 
   const [form] = Form.useForm();
   const [subForm, setSubForm] = useState({});
-  // 消息提示
-  const [messageApi, messageApiHolder] = message.useMessage();
   // 房间列表
   const [roomList, setRoomList] = useState([]);
 
@@ -125,13 +123,12 @@ export default function AddElder() {
         form.resetFields();
       }
     } catch (error) {
-      console.error(error);
+      message.error('操作失败');
     }
   }
 
   return (
     <div className='px-6'>
-      {messageApiHolder}
       <div
         className='flex justify-start items-center cursor-pointer mb-8'
         onClick={() => { window.history.back() }}>

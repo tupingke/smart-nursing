@@ -19,7 +19,7 @@ export default function ElderInformation() {
       fixed: 'right',
       render: (_, record) => (
         <span>
-          {/* <Button type="link" onClick={() => toDataInfo(record)}>数据详情</Button> */}
+          <Button type="link" onClick={() => toDataInfo(record)}>查看实时数据</Button>
           <Button type="link" onClick={() => toEditElder(record)}>编辑</Button>
           <Button variant="link" color="danger">删除</Button>
         </span>

@@ -16,6 +16,7 @@ import EditStaff from '@/page/staffs/edit';
 import ElderData from '@/page/elderData/data';
 import EddRequire from '@/page/elderData/elderRequire/addRequire';
 import ElderStatistics from '@/page/elderData/statistics';
+import AddDevice from '@/page/elderData/device';
 
 const adminRoutes = [
     {
@@ -30,7 +31,7 @@ const adminRoutes = [
             },
             {
                 path: '/elder/data',
-                loader: () => ({ title: '老人状态信息', key: '/elder' }),
+                loader: () => ({ title: '实时数据', key: '/elder' }),
                 element: <ElderData />
             },
             {
@@ -45,13 +46,18 @@ const adminRoutes = [
             },
             {
                 path: '/elder/add_msg',
-                loader: () => ({ title: '添加老人需求信息', key: '/elder/add_msg' }),
+                loader: () => ({ title: '添加/编辑老人需求信息', key: '/elder/add_msg' }),
                 element: <EddRequire />
             },
             {
                 path: '/elder/add',
-                loader: () => ({ title: '添加老人信息', key: '/elder/add' }),
+                loader: () => ({ title: '添加/编辑老人信息', key: '/elder/add' }),
                 element: <ProtectedRouteAdmin><AddElder /></ProtectedRouteAdmin>
+            },
+            {
+                path: '/elder/add_device',
+                loader: () => ({ title: '设备绑定', key: '/elder/add_device' }),
+                element: <ProtectedRouteAdmin><AddDevice /></ProtectedRouteAdmin>
             },
         ]
     },
@@ -79,14 +85,14 @@ const adminRoutes = [
             },
             {
                 path: '/staff/add',
-                loader: () => ({ title: '添加职工信息', key: '/staff/add' }),
+                loader: () => ({ title: '添加/编辑职工信息', key: '/staff/add' }),
                 element: <ProtectedRouteAdmin><AddStaff /></ProtectedRouteAdmin>
             },
-            {
-                path: '/staff/edit',
-                loader: () => ({ title: '修改职工信息', key: '/staff/edit' }),
-                element: <ProtectedRouteAdmin><EditStaff /></ProtectedRouteAdmin>
-            },
+            // {
+            //     path: '/staff/edit',
+            //     loader: () => ({ title: '修改职工信息', key: '/staff/edit' }),
+            //     element: <ProtectedRouteAdmin><EditStaff /></ProtectedRouteAdmin>
+            // },
             {
                 path: '/staff/center',
                 loader: () => ({ title: '个人中心', key: '/staff/center' }),
