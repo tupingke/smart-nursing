@@ -45,3 +45,12 @@ export const postElderInfo = (data) => {
 export const putElderRequir = (data) => {
     return put(`/sys/elder`, data);
 }
+
+// 获取设备信息
+export const getDeviceInfo = () => {
+    return get(`/sys/device`, null);
+};
+// 获取设备信息【数组】
+export const getDeviceDetail = (data) => {
+    return post(`/sys/device/find-by-account`, data);
+};

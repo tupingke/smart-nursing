@@ -16,7 +16,8 @@ import EditStaff from '@/page/staffs/edit';
 import ElderData from '@/page/elderData/data';
 import EddRequire from '@/page/elderData/elderRequire/addRequire';
 import ElderStatistics from '@/page/elderData/statistics';
-import AddDevice from '@/page/elderData/device';
+import AddDevice from '@/page/elderData/device/addDevice';
+import Device from '@/page/elderData/device';
 
 const adminRoutes = [
     {
@@ -55,8 +56,13 @@ const adminRoutes = [
                 element: <ProtectedRouteAdmin><AddElder /></ProtectedRouteAdmin>
             },
             {
-                path: '/elder/add_device',
-                loader: () => ({ title: '设备绑定', key: '/elder/add_device' }),
+                path: '/elder/device',
+                loader: () => ({ title: '设备绑定', key: '/elder/device' }),
+                element: <ProtectedRouteAdmin><Device /></ProtectedRouteAdmin>
+            },
+            {
+                path: '/elder/addDevice',
+                loader: () => ({ title: '新增/编辑设备绑定', key: '/elder/addDevice' }),
                 element: <ProtectedRouteAdmin><AddDevice /></ProtectedRouteAdmin>
             },
         ]

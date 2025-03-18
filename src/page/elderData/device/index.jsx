@@ -1,161 +1,70 @@
-import React, { useState, useEffect } from 'react'
-import { Button, Form, Input, message, Select } from 'antd';
-import { LeftCircleTwoTone } from '@ant-design/icons';
-import { getRooms } from '@/api/room/index';
-import { getElderInfo } from '@/api/elder/index';
+import React, { useState, useEffect } from 'react';
+import { Table, Button ,message} from 'antd';
+import { columns } from './components/colmuns';
+import { getDeviceInfo } from '@/api/elder/index';
+import { useNavigate } from 'react-router-dom';
 
-export default function AddDevice() {
-    const [form] = Form.useForm();
-    const [subForm, setSubForm] = useState({});
-    //老人列表
-    const [elderList, setElderList] = useState([]);
-    // 消息提示
-    const [messageApi, messageApiHolder] = message.useMessage();
+export default function Device() {
+    const navigate = useNavigate();
+    const [loading, setLoading] = useState(true);
+    const [deivceInfo, setDeivceInfo] = useState([]);
+    const column = [
+        ...columns,
+        {
+            title: '操作',
+            key: 'action',
+            fixed: 'right',
+            render: (_, record) => (
+                <span>
+                    <Button type="link" onClick={() => toEditDeivce(record)}>编辑</Button>
+                    <Button variant="link" color="danger">删除</Button>
+                </span>
+            ),
+            width: 240,
+        },
+    ];
 
-    const getElderList = async () => {
+    // 编辑
+    const toEditDeivce = (record) => {
+        navigate(`/elder/addDevice?account=${record.account}&name=${record.elderName}`);
+    };
+    // 获取设备数据列表
+    const getList = async () => {
+        setLoading(true);
         try {
-            const res = await getElderInfo();
+            const res = await getDeviceInfo();
             if (res.code == 200 && res.message == 'success') {
-                let data = res.data.map((item) => {
-                    return {
-                        label: item.name,
-                        value: item.account,
-                    };
-                });
-                setElderList(data);
+                setDeivceInfo(res.data);
+                setLoading(false);
             }
         } catch (error) {
-            message.error('获取老人列表失败');
+            message.error('获取设备列表失败');
         }
     };
-
-    // 选择框
-    const handleChange = (value, option) => {
-        let form = {
-            ...subForm,
-            account: value,
-            username: option.label,
-        }
-        setSubForm(form);
-    };
-
-    const onFinish = (values) => {
-        console.log('选择的老人', subForm);
-        console.log('表单提交', values);
-    }
 
     useEffect(() => {
-        getElderList();
+        getList();
     }, []);
 
     return (
         <div>
-            <Form className='w-full mt-8'
-                name="basic"
-                onFinish={onFinish}
-                autoComplete="off"
-                form={form}
-                labelCol={{
-                    span: 9,
-                }}>
-                <Form.Item
-                    label="选择老人"
-                    name="elder"
-                    className='w-[350px]'
-                    rules={[
-                        {
-                            required: true,
-                            message: '请选择老人',
-                        },
-                    ]}
-                >
-                    <Select
-                        allowClear
-                        style={{
-                            width: 350,
-                        }}
-                        onChange={handleChange}
-                        placeholder="请选择老人"
-                        options={elderList}
-                    />
-                </Form.Item>
-                <Form.Item
-                    label="设备名"
-                    name="deviceName"
-                    className='w-[350px]'
-                    rules={[
-                        {
-                            required: true,
-                            message: '请填写完整',
-                        },
-                    ]}
-                >
-                    <Input allowClear style={{ width: 350, }} placeholder='请填写...' />
-                </Form.Item>
-                <Form.Item
-                    label="设备clientId"
-                    name="clientId"
-                    className='w-[350px]'
-                    rules={[
-                        {
-                            required: true,
-                            message: '请填写完整',
-                        },
-                    ]}
-                >
-                    <Input.Password allowClear style={{ width: 350, }} placeholder='请填写...' />
-                </Form.Item>
-                <Form.Item
-                    label="用户名username"
-                    name="username"
-                    className='w-[350px]'
-                    rules={[
-                        {
-                            required: true,
-                            message: '请填写完整',
-                        },
-                    ]}
-                >
-                    <Input.Password allowClear style={{ width: 350, }} placeholder='请填写...' />
-                </Form.Item>
-                <Form.Item
-                    label="设备密码"
-                    name="passwd"
-                    className='w-[350px]'
-                    rules={[
-                        {
-                            required: true,
-                            message: '请填写完整',
-                        },
-                    ]}
-                >
-                    <Input.Password allowClear style={{ width: 350, }} placeholder='请填写...' />
-                </Form.Item>
-                <Form.Item
-                    label="设备密钥"
-                    name="deviceKey"
-                    className='w-[350px]'
-                    rules={[
-                        {
-                            required: true,
-                            message: '请填写完整',
-                        },
-                    ]}
-                >
-                    <Input.Password allowClear style={{ width: 350, }} placeholder='请填写...' />
-                </Form.Item>
-
-                <Form.Item label={null} className='w-[500px]'>
-                    <div className="flex gap-6">
-                        <Button className='w-[100px]' type="primary" htmlType="submit">
-                            提交
-                        </Button>
-                        <Button className='w-[100px]' onClick={() => form.resetFields()}>
-                            重置
-                        </Button>
-                    </div>
-                </Form.Item>
-            </Form>
+            <div className='w-full'>
+                <Button
+                    type="primary"
+                    className='mb-6'
+                    onClick={() => navigate('/elder/add_device')}>
+                    新增设备绑定
+                </Button>
+                <Table
+                    columns={column}
+                    dataSource={deivceInfo}
+                    loading={loading}
+                    scroll={{
+                        x: 900,
+                    }}
+                    rowKey={(record) => record.key}
+                />
+            </div>
         </div>
     )
 }

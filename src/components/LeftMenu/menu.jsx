@@ -14,7 +14,7 @@ export const adminMenuList = [
       { key: '/elder', label: '老人基本信息', },
       { key: '/elder/statistics', label: '老人状态统计', },
       { key: '/elder/requirements', label: '老人需求信息', },
-      { key: '/elder/add_device', label: '设备绑定', },
+      { key: '/elder/device', label: '设备绑定', },
       // { key: '/elder/add', label: '添加老人信息', }
     ]
   },
