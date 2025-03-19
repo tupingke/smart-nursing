@@ -12,7 +12,6 @@ import Staff from '@/page/staffs/staff';
 import Center from '@/page/staffs/center';
 import AddStaff from '@/page/staffs/add';
 import ElderRequirements from '@/page/elderData/elderRequire';
-import EditStaff from '@/page/staffs/edit';
 import ElderData from '@/page/elderData/data';
 import EddRequire from '@/page/elderData/elderRequire/addRequire';
 import ElderStatistics from '@/page/elderData/statistics';
@@ -32,7 +31,7 @@ const adminRoutes = [
             },
             {
                 path: '/elder/data',
-                loader: () => ({ title: '实时数据', key: '/elder' }),
+                loader: () => ({ title: '老人数据', key: '/elder' }),
                 element: <ElderData />
             },
             {
@@ -94,11 +93,6 @@ const adminRoutes = [
                 loader: () => ({ title: '添加/编辑职工信息', key: '/staff/add' }),
                 element: <ProtectedRouteAdmin><AddStaff /></ProtectedRouteAdmin>
             },
-            // {
-            //     path: '/staff/edit',
-            //     loader: () => ({ title: '修改职工信息', key: '/staff/edit' }),
-            //     element: <ProtectedRouteAdmin><EditStaff /></ProtectedRouteAdmin>
-            // },
             {
                 path: '/staff/center',
                 loader: () => ({ title: '个人中心', key: '/staff/center' }),

@@ -5,7 +5,7 @@ const columns = [
         title: '姓名',
         dataIndex: 'elder',
         key: 'elder',
-        width: 100,
+        width: 150,
     },
     {
         title: '账号',

@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { Button, Form, Input, message } from 'antd';
 import './index.scss';
 import pageIcon from "@/assets/icons/page-icon.svg";
@@ -6,29 +6,47 @@ import { login } from '@/api/login';
 import { useDispatch } from "react-redux";
 import CryptoJS from 'crypto-js';
 import bgImg from "@/assets/images/loginImg.png"
+import { getStaffInfo, putStaffInfo } from "@/api/staffs";
 
 export default function Login() {
 
     const dispatch = useDispatch();
+
+    const getStaffInfoById = async (id) => {
+        let res = await getStaffInfo(id);
+        if (res.code === 200 && res.message == 'success') {
+            let data = {
+                ...res.data,
+                status: 1
+            }
+            editUser(data);
+        }
+    };
+
+    const editUser = async (user) => {
+        let res = await putStaffInfo(user);
+        if (res.code === 200 && res.message === 'success') {
+            message.success('登录成功');
+            setTimeout(() => {
+                location.href = '/#/young'
+            }, 1000)
+        } else {
+            message.error("登录失败")
+        }
+    };
     const onFinish = async (values) => {
 
         const res = await login(values);
         if (res.code === 200 && res.message === 'success') {
-            // dispatch(setLogin(res.data));
-
             let str = res.data.authority + res.data.account;
             const encrypted = CryptoJS.AES.encrypt(str, "authority");
             const token = encrypted.toString();
+            getStaffInfoById(res.data.id);
             localStorage.setItem('id', res.data.id);
             localStorage.setItem('authority', token);
             localStorage.setItem('account', res.data.account);
             localStorage.setItem('name', res.data.name);
             localStorage.setItem('user', JSON.stringify(res.data));
-
-            message.success('登录成功');
-            setTimeout(() => {
-                location.href = '/#/young'
-            }, 1000)
         } else {
             message.error('登录失败');
         }

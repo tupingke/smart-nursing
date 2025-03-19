@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Table, Button,message } from 'antd';
+import { Table, Button, message } from 'antd';
 import { adminColumns, staffColumns } from './components/columns';
-import { getElderInfo, getElderInfoByAccounts } from '@/api/elder/index';
+import { getElderInfo, getElderInfoByAccounts, delElder } from '@/api/elder/index';
 import { useAuthority } from '@/util/authority';
 import { useNavigate } from 'react-router-dom';
 
@@ -19,9 +19,9 @@ export default function ElderInformation() {
       fixed: 'right',
       render: (_, record) => (
         <span>
-          <Button type="link" onClick={() => toDataInfo(record)}>查看实时数据</Button>
+          <Button type="link" onClick={() => toDataInfo(record)}>查看数据</Button>
           <Button type="link" onClick={() => toEditElder(record)}>编辑</Button>
-          <Button variant="link" color="danger">删除</Button>
+          <Button variant="link" color="danger" onClick={() => delData(record)}>删除</Button>
         </span>
       ),
       width: 240,
@@ -73,6 +73,11 @@ export default function ElderInformation() {
     } catch (error) {
       console.error(error);
     }
+  }
+
+  // 删除老人信息
+  const delData = async (record) => {
+    console.log(record);
   }
 
   return (

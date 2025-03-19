@@ -65,18 +65,6 @@ const staffColumns = [
             }
         }
     },
-    {
-        title: '操作',
-        key: 'action',
-        fixed: 'right',
-        render: (_, record) => (
-            <span>
-                <Button type="link">编辑</Button>
-                <Button variant="link" color="danger">删除</Button>
-            </span>
-        ),
-        width: 200,
-    },
 ];
 
 export { staffColumns }

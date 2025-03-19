@@ -54,3 +54,13 @@ export const getDeviceInfo = () => {
 export const getDeviceDetail = (data) => {
     return post(`/sys/device/find-by-account`, data);
 };
+
+// 获取老人数据信息
+export const getElderData = () => {
+    return get(`/elder/data`, null);
+};
+
+// 删除老人信息
+export const delElder = (id) => {
+    return del(`/sys/elder/${id}`);
+}

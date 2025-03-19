@@ -10,7 +10,8 @@ export default function AddDevice() {
     const [subForm, setSubForm] = useState({});
     //老人列表
     const [elderList, setElderList] = useState([]);
-
+    // 数据
+    const [data, setData] = useState([]);
     // 获取老人列表
     const getElderList = async () => {
         try {
@@ -35,7 +36,20 @@ export default function AddDevice() {
             const res = await getDeviceDetail({ account: account });
             if (res.code == 200 && res.message == 'success') {
                 console.log('设备详情', res.data);
-                // setSubForm(res.data);
+                let elder = {
+                    account: res.data.account,
+                    elderName: res.data.elderName,
+                }
+                setData(res.data);
+                form.setFieldsValue({
+                    elder: res.data.account,
+                    deviceName: res.data.deviceName,
+                    clientId: res.data.clientId,
+                    username: res.data.username,
+                    passwd: res.data.passwd,
+                    deviceKey: res.data.deviceKey,
+                })
+                setSubForm(elder);
             }
         } catch (error) {
             message.error('获取设备详情失败');
@@ -44,9 +58,8 @@ export default function AddDevice() {
     // 选择框
     const handleChange = (value, option) => {
         let form = {
-            ...subForm,
             account: value,
-            username: option.label,
+            elderName: option.label,
         }
         setSubForm(form);
     };

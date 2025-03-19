@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Table, Button ,message} from 'antd';
+import { Table, Button, message } from 'antd';
 import { columns } from './components/colmuns';
 import { getDeviceInfo } from '@/api/elder/index';
 import { useNavigate } from 'react-router-dom';
@@ -17,7 +17,7 @@ export default function Device() {
             render: (_, record) => (
                 <span>
                     <Button type="link" onClick={() => toEditDeivce(record)}>编辑</Button>
-                    <Button variant="link" color="danger">删除</Button>
+                    <Button variant="link" color="danger" onClick={() => delData(record)}>删除</Button>
                 </span>
             ),
             width: 240,
@@ -28,6 +28,7 @@ export default function Device() {
     const toEditDeivce = (record) => {
         navigate(`/elder/addDevice?account=${record.account}&name=${record.elderName}`);
     };
+
     // 获取设备数据列表
     const getList = async () => {
         setLoading(true);
@@ -42,6 +43,11 @@ export default function Device() {
         }
     };
 
+    // 删除
+    const delData=(record)=>{
+        console.log(record);
+    }
+
     useEffect(() => {
         getList();
     }, []);
@@ -52,7 +58,7 @@ export default function Device() {
                 <Button
                     type="primary"
                     className='mb-6'
-                    onClick={() => navigate('/elder/add_device')}>
+                    onClick={() => navigate('/elder/addDevice')}>
                     新增设备绑定
                 </Button>
                 <Table
