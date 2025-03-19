@@ -31,6 +31,17 @@ public class Device {
     @Column(name="device_key")
     private String deviceKey;
 
+    @Column(name="elder_name")
+    private String elderName;
+
+    public String getElderName() {
+        return elderName;
+    }
+
+    public void setElderName(String elderName) {
+        this.elderName = elderName;
+    }
+
     public Integer getId() {
         return id;
     }
@@ -106,6 +117,7 @@ public class Device {
                 ", url='" + url + '\'' +
                 ", deviceName='" + deviceName + '\'' +
                 ", deviceKey='" + deviceKey + '\'' +
+                ", elderName='" + elderName + '\'' +
                 '}';
     }
 }

@@ -19,8 +19,8 @@ public class ElderInfo {
     @Column(name="name")
     private String name;
 
-    @Column(name="age")
-    private Integer age;
+    @Column(name="gender")
+    private String gender;
 
     @Column(name="illness")
     private String illness;
@@ -35,12 +35,12 @@ public class ElderInfo {
     private String room;
 
     @Column(name="enter_day")
-    @DateTimeFormat(pattern = "yyyy-MM-dd")
+//    @DateTimeFormat(pattern = "yyyy-MM-dd")
     @JsonFormat(pattern = "yyyy-MM-dd", timezone = "GMT+8")
     private Date enterDay;
 
     @Column(name="birth")
-    @DateTimeFormat(pattern = "yyyy-MM-dd")
+//    @DateTimeFormat(pattern = "yyyy-MM-dd")
     @JsonFormat(pattern = "yyyy-MM-dd", timezone = "GMT+8")
     private Date birth;
 
@@ -80,12 +80,12 @@ public class ElderInfo {
         this.familyName = name + "家属";
     }
 
-    public Integer getAge() {
-        return age;
+    public String getGender() {
+        return gender;
     }
 
-    public void setAge(Integer age) {
-        this.age = age;
+    public void setGender(String gender) {
+        this.gender = gender;
     }
 
     public String getIllness() {
@@ -142,7 +142,7 @@ public class ElderInfo {
                 "id=" + id +
                 ", account='" + account + '\'' +
                 ", name='" + name + '\'' +
-                ", age=" + age +
+                ", gender=" + gender +
                 ", illness='" + illness + '\'' +
                 ", familyName='" + familyName + '\'' +
                 ", familyPhone=" + familyPhone +

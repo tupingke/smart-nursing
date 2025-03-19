@@ -30,7 +30,7 @@ public class Staffs {
     private Long phone;
 
     @Column(name="enter_date")
-    @DateTimeFormat(pattern = "yyyy-MM-dd")
+//    @DateTimeFormat(pattern = "yyyy-MM-dd")
     @JsonFormat(pattern = "yyyy-MM-dd", timezone = "GMT+8")
     public Date enterDate;
 

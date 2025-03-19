@@ -18,7 +18,7 @@ public class Activities {
     public String activity;
 
     @Column(name="date")
-    @DateTimeFormat(pattern = "yyyy-MM-dd")
+//    @DateTimeFormat(pattern = "yyyy-MM-dd")
     @JsonFormat(pattern = "yyyy-MM-dd", timezone = "GMT+8")
     public Date date;
 
