@@ -1,11 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { Table, Button, message } from 'antd';
 import { columns } from './components/columns';
-import { useNavigate } from 'react-router-dom';
 import { getElderData } from '@/api/elder';
 
 export default function ElderStatistics() {
-  const navigate = useNavigate();
   // 数据
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -14,7 +12,7 @@ export default function ElderStatistics() {
     {
       title: '操作',
       key: 'action',
-      width:100,
+      width: 100,
       fixed: 'right',
       render: (_, record) => (
         <span>
@@ -48,8 +46,19 @@ export default function ElderStatistics() {
     // navigate(`/elder/data?account=${record.account}&name=${record.name}`);
   };
 
+  // 刷新获取数据
+  const refreshData = () => {
+    console.log('刷新获取数据');
+  };
+
   return (
     <div>
+      <Button
+        type="primary"
+        className='mb-6'
+        onClick={refreshData}>
+        刷新获取数据
+      </Button>
       <Table
         columns={column}
         dataSource={data}
@@ -57,7 +66,7 @@ export default function ElderStatistics() {
         scroll={{
           x: 900,
         }}
-        rowKey="key"
+        rowKey={(record) => record.key}
       />
     </div>
   )

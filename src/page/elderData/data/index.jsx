@@ -7,7 +7,7 @@ export default function ElderData() {
     <div>
       {messageApiHolder}
       <div
-        className='flex justify-start items-center cursor-pointer'
+        className='w-[60px] flex justify-start items-center cursor-pointer'
         onClick={() => { window.history.back() }}>
         <LeftCircleTwoTone className='text-[18px] mr-2' />
         <span className='text-[#8dbeff] text-[16px] border-b border-[#8dbeff]'>返回</span>

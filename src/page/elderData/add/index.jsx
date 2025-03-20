@@ -3,6 +3,7 @@ import { Button, Form, Input, message, InputNumber, DatePicker, Select, Radio } 
 import { LeftCircleTwoTone } from '@ant-design/icons';
 import { getRooms } from '@/api/room/index';
 import { postElderInfo, putElderRequir, getElderInfoByAccount } from '@/api/elder/index';
+import { putFamily, getStaffFamily } from '@/api/family';
 import { useLocation } from 'react-router-dom';
 import dayjs from 'dayjs';
 
@@ -11,10 +12,12 @@ const { TextArea } = Input;
 export default function AddElder() {
   const location = useLocation();
 
-  const [form] = Form.useForm();
+  const [antdForm] = Form.useForm();
   const [subForm, setSubForm] = useState({});
   // 房间列表
   const [roomList, setRoomList] = useState([]);
+  // 家属
+  const [familyList, setFamilyList] = useState([]);
 
   // 获取房间列表
   const getRoomsList = async () => {
@@ -33,6 +36,18 @@ export default function AddElder() {
       console.error(error);
     }
   };
+  // 获取家属信息
+  const getFamilyInfo = async (account) => {
+    try {
+      const res = await getStaffFamily({ accounts: [account] });
+      if (res.code === 200 && res.message == 'success') {
+        const familyData = res.data[0];
+        setFamilyList(familyData)
+      }
+    } catch (error) {
+      console.error(error);
+    }
+  };
   // 获取个人信息
   const getElderInfo = async (account) => {
     try {
@@ -40,8 +55,8 @@ export default function AddElder() {
       if (res.code === 200 && res.message == 'success') {
         const elderData = res.data[0];
         setSubForm(elderData);
-
-        form.setFieldsValue({
+        getFamilyInfo(elderData.account);
+        antdForm.setFieldsValue({
           address: elderData.address,
           gender: elderData.gender,
           birth: elderData.birth ? dayjs(elderData.birth) : null,
@@ -58,7 +73,7 @@ export default function AddElder() {
   };
 
   useEffect(() => {
-    form.setFieldsValue({ gender: '男', });
+    antdForm.setFieldsValue({ gender: '男', });
     const account = new URLSearchParams(location.search).get('account');
     if (account) {
       getElderInfo(account);
@@ -104,9 +119,11 @@ export default function AddElder() {
     try {
       const res = await postElderInfo(form);
       if (res.code == 200 && res.message == 'success') {
-        message.success('操作成功');
+        message.success('新增成功');
         getRoomsList();
-        form.resetFields();
+        setTimeout(() => {
+          window.history.back();
+        }, 1000);
       }
     } catch (error) {
       console.error(error);
@@ -115,14 +132,21 @@ export default function AddElder() {
 
   // 修改老人
   const editElder = async (form) => {
-    try {
-      const res = await putElderRequir(form);
-      if (res.code == 200 && res.message == 'success') {
-        message.success('操作成功');
-        getRoomsList();
-        form.resetFields();
-      }
-    } catch (error) {
+    let elderRoom = form.room;
+    let familyForm = {
+      ...familyList,
+      elderRoom: elderRoom,
+    };
+    const res = await putElderRequir(form);
+    if (res.code == 200 && res.message == 'success') {
+      await putFamily(familyForm);
+      message.success('修改成功');
+      setTimeout(() => {
+        window.history.back();
+      }, 1000);
+      getRoomsList();
+
+    } else {
       message.error('操作失败');
     }
   }
@@ -130,7 +154,7 @@ export default function AddElder() {
   return (
     <div className='px-6'>
       <div
-        className='flex justify-start items-center cursor-pointer mb-8'
+        className='w-[60px] flex justify-start items-center cursor-pointer mb-8'
         onClick={() => { window.history.back() }}>
         <LeftCircleTwoTone className='text-[18px] mr-2' />
         <span className='text-[#8dbeff] text-[16px] border-b border-[#8dbeff]'>返回</span>
@@ -139,7 +163,7 @@ export default function AddElder() {
         name="basic"
         onFinish={onFinish}
         autoComplete="off"
-        form={form}
+        form={antdForm}
         labelCol={{
           span: 6,
         }}
@@ -265,7 +289,7 @@ export default function AddElder() {
             <Button className='w-[100px]' type="primary" htmlType="submit">
               提交
             </Button>
-            <Button className='w-[100px]' onClick={() => form.resetFields()}>
+            <Button className='w-[100px]' onClick={() => antdForm.resetFields()}>
               重置
             </Button>
           </div>

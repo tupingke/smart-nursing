@@ -10,6 +10,7 @@ export default function ElderInformation() {
   const authority = useAuthority();
   const [loading, setLoading] = useState(true);
   const [elderInfo, setElderInfo] = useState([]);
+
   // 表格列
   const adminColumn = [
     ...adminColumns,
@@ -21,7 +22,7 @@ export default function ElderInformation() {
         <span>
           <Button type="link" onClick={() => toDataInfo(record)}>查看数据</Button>
           <Button type="link" onClick={() => toEditElder(record)}>编辑</Button>
-          <Button variant="link" color="danger" onClick={() => delData(record)}>删除</Button>
+          <Button variant="link" color="danger" onClick={() => deleteData(record)}>删除</Button>
         </span>
       ),
       width: 240,
@@ -36,6 +37,7 @@ export default function ElderInformation() {
   const toDataInfo = (record) => {
     navigate(`/elder/data?account=${record.account}&name=${record.name}`);
   }
+
   // 初始化
   useEffect(() => {
     if (authority) {
@@ -43,7 +45,20 @@ export default function ElderInformation() {
     } else {
       getStaffElderInfoData();
     }
+  }, []);
+
+  // 初始化
+  useEffect(() => {
+    getData();
   }, [authority]);
+
+  const getData = () => {
+    if (authority) {
+      getElderInfoData();
+    } else {
+      getStaffElderInfoData();
+    }
+  }
 
 
   // 获取老人数据
@@ -76,8 +91,17 @@ export default function ElderInformation() {
   }
 
   // 删除老人信息
-  const delData = async (record) => {
+  const deleteData = async (record) => {
     console.log(record);
+    // try {
+    //   const res = await delElder(record.id);
+    //   if (res.code === 200 && res.message == 'success') {
+    //     message.success('删除成功');
+    //     getData();
+    //   }
+    // } catch (error) {
+    //   console.error(error);
+    // }
   }
 
   return (

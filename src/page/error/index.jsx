@@ -8,7 +8,7 @@ export default function Error() {
         <div className='errorPageNum'>404</div>
         <div className='errorPageInfo'>PAGE NOT FOUND</div>
         <br />
-        <button onClick={() => location.href='/'}>返回登录</button>
+        <button onClick={() => window.history.back()}>返回</button>
       </div>
     </>
   )

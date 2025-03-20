@@ -12,7 +12,7 @@ export default function AddStaff() {
   const authority = useAuthority();
   // 消息提示
   const [messageApi, messageApiHolder] = message.useMessage();
-  const [form] = Form.useForm();
+  const [antdForm] = Form.useForm();
   const [options, setOptions] = useState([]);
   const [formData, setFormData] = useState({});
   // 获取用户列表
@@ -73,22 +73,7 @@ export default function AddStaff() {
       requirement: values.requirement,
       date
     }
-    try {
-      const res = await postElderRequir(form);
-      if (res.code === 200 && res.message == 'success') {
-        messageApi.open({
-          type: 'success',
-          content: '提交成功',
-        });
-      } else {
-        messageApi.open({
-          type: 'error',
-          content: '提交失败',
-        });
-      }
-    } catch (error) {
-      console.error(error);
-    }
+    console.log("新增员工",form);
 
   };
 
@@ -105,15 +90,15 @@ export default function AddStaff() {
     <div className=''>
       {messageApiHolder}
       <div
-        className='flex justify-start items-center cursor-pointer'
+        className='w-[60px] flex justify-start items-center cursor-pointer'
         onClick={() => { window.history.back() }}>
         <LeftCircleTwoTone className='text-[18px] mr-2' />
         <span className='text-[#8dbeff] text-[16px] border-b border-[#8dbeff]'>返回</span>
       </div>
       <div className='p-4'>
         <Form className='w-full'
-          form={form}
-          name="form"
+          form={antdForm}
+          name="antdForm"
           wrapperCol={{
             span: 16,
           }}
@@ -160,7 +145,7 @@ export default function AddStaff() {
               <Button className='w-[150px]' type="primary" htmlType="submit">
                 提交
               </Button>
-              <Button className='w-[150px]' onClick={() => form.resetFields()}>
+              <Button className='w-[150px]' onClick={() => antdForm.resetFields()}>
                 重置
               </Button>
             </div>

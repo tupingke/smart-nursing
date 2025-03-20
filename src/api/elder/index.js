@@ -64,3 +64,12 @@ export const getElderData = () => {
 export const delElder = (id) => {
     return del(`/sys/elder/${id}`);
 }
+
+// 绑定设备
+export const bindDevice = (data) => {
+    return post(`/sys/device`, data);
+};
+// 修改设备绑定
+export const putDevice = (data) => {
+    return put(`/sys/device`, data);
+};

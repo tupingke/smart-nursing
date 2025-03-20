@@ -1,32 +1,41 @@
 import React, { useState, useEffect } from 'react'
 import { Button, Form, Input, message, Select } from 'antd';
 import { LeftCircleTwoTone } from '@ant-design/icons';
-import { getElderInfo, getDeviceDetail } from '@/api/elder/index';
+import { getElderInfo, getDeviceDetail, getDeviceInfo, putDevice } from '@/api/elder/index';
 import { useLocation } from 'react-router-dom';
 
 export default function AddDevice() {
     const location = useLocation();
-    const [form] = Form.useForm();
+    const [antdForm] = Form.useForm();
     const [subForm, setSubForm] = useState({});
     //老人列表
     const [elderList, setElderList] = useState([]);
-    // 数据
+    // 编辑数据
     const [data, setData] = useState([]);
-    // 获取老人列表
-    const getElderList = async () => {
-        try {
-            const res = await getElderInfo();
-            if (res.code == 200 && res.message == 'success') {
-                let data = res.data.map((item) => {
-                    return {
-                        label: item.name,
-                        value: item.account,
-                    };
-                });
-                setElderList(data);
-            }
-        } catch (error) {
-            message.error('获取老人列表失败');
+    // 获取设备列表
+    const getDeviceInfoList = async () => {
+        const res1 = await getDeviceInfo();
+        const res2 = await getElderInfo();
+        let data1 = {};
+        let data2 = {};
+        if (res1.code == 200 && res1.message == 'success' &&
+            res2.code == 200 && res2.message == 'success') {
+            data1 = res1.data.map((item) => {
+                return {
+                    label: item.elderName,
+                    value: item.account,
+                };
+            });
+            data2 = res2.data.map((item) => {
+                return {
+                    label: item.name,
+                    value: item.account,
+                };
+            });
+            let elderValues = data1.map(item => item.value);
+            let list = data2.filter(item => !elderValues.includes(item.value));
+            console.log('list', list);
+            setElderList(list);
         }
     };
 
@@ -35,20 +44,20 @@ export default function AddDevice() {
         try {
             const res = await getDeviceDetail({ account: account });
             if (res.code == 200 && res.message == 'success') {
-                console.log('设备详情', res.data);
                 let elder = {
-                    account: res.data.account,
-                    elderName: res.data.elderName,
+                    account: res.data[0].account,
+                    elderName: res.data[0].elderName,
                 }
-                setData(res.data);
-                form.setFieldsValue({
-                    elder: res.data.account,
-                    deviceName: res.data.deviceName,
-                    clientId: res.data.clientId,
-                    username: res.data.username,
-                    passwd: res.data.passwd,
-                    deviceKey: res.data.deviceKey,
-                })
+                setData(res.data[0]);
+                antdForm.setFieldsValue({
+                    elder: res.data[0].elderName,
+                    url: res.data[0].url,
+                    deviceName: res.data[0].deviceName,
+                    clientId: res.data[0].clientId,
+                    username: res.data[0].username,
+                    passwd: res.data[0].passwd,
+                    deviceKey: res.data[0].deviceKey,
+                });
                 setSubForm(elder);
             }
         } catch (error) {
@@ -64,15 +73,37 @@ export default function AddDevice() {
         setSubForm(form);
     };
 
-    const onFinish = (values) => {
-        console.log('选择的老人', subForm);
-        console.log('表单提交', values);
+    const onFinish = async (values) => {
+        let form = {
+            ...subForm,
+            url: values.url,
+            deviceName: values.deviceName,
+            clientId: values.clientId,
+            username: values.username,
+            passwd: values.passwd,
+            deviceKey: values.deviceKey,
+        }
+        if (data.length === 0) {
+            console.log('表单提交', form);
+        } else {
+            let newForm = {
+                ...form,
+                id: data.id,
+            }
+            const res = await putDevice(newForm);
+            if (res.code == 200 && res.message == 'success') {
+                message.success('修改成功');
+                setTimeout(() => {
+                    window.history.back();
+                }, 1000);
+            }
+        }
     }
 
     useEffect(() => {
-        getElderList();
+        antdForm.setFieldValue('url', 'iot-06z00johgiehfhl.mqtt.iothub.aliyuncs.com');
         const account = new URLSearchParams(location.search).get('account');
-        console.log('account', account);
+        getDeviceInfoList();
         if (account) {
             getDeviceDetailList(account);
         }
@@ -81,7 +112,7 @@ export default function AddDevice() {
     return (
         <div>
             <div
-                className='flex justify-start items-center cursor-pointer mb-8'
+                className='w-[60px] flex justify-start items-center cursor-pointer mb-8'
                 onClick={() => { window.history.back() }}>
                 <LeftCircleTwoTone className='text-[18px] mr-2' />
                 <span className='text-[#8dbeff] text-[16px] border-b border-[#8dbeff]'>返回</span>
@@ -90,7 +121,7 @@ export default function AddDevice() {
                 name="basic"
                 onFinish={onFinish}
                 autoComplete="off"
-                form={form}
+                form={antdForm}
                 labelCol={{
                     span: 9,
                 }}>
@@ -127,6 +158,23 @@ export default function AddDevice() {
                     ]}
                 >
                     <Input allowClear style={{ width: 350, }} placeholder='请填写...' />
+                </Form.Item>
+                <Form.Item
+                    label="设备URL"
+                    name="url"
+                    className='w-[350px]'
+                    rules={[
+                        {
+                            required: true,
+                            message: '请填写完整',
+                        },
+                    ]}
+                >
+                    <Input.Password
+                        allowClear
+                        style={{ width: 350, }}
+                        placeholder='请填写...'
+                    />
                 </Form.Item>
                 <Form.Item
                     label="设备clientId"
@@ -186,7 +234,7 @@ export default function AddDevice() {
                         <Button className='w-[100px]' type="primary" htmlType="submit">
                             提交
                         </Button>
-                        <Button className='w-[100px]' onClick={() => form.resetFields()}>
+                        <Button className='w-[100px]' onClick={() => antdForm.resetFields()}>
                             重置
                         </Button>
                     </div>

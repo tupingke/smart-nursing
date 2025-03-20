@@ -8,6 +8,9 @@ import zhCN from 'antd/locale/zh_CN';
 import { Provider } from 'react-redux';
 import store from "@/store/index";
 import 'tailwindcss/tailwind.css';
+import dayjs from 'dayjs';
+import 'dayjs/locale/zh-cn';
+dayjs.locale('zh-cn');
 
 createRoot(document.getElementById('root')).render(
   // <StrictMode>

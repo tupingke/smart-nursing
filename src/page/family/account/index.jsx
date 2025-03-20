@@ -48,7 +48,7 @@ export default function Family() {
         scroll={{
           x: 900,
         }}
-        rowKey="key"
+        rowKey={(record) => record.key}
       />
     </div>
   );
