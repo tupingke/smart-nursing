@@ -136,6 +136,13 @@ public class ElderInfo {
         this.address = address;
     }
 
+    @PrePersist
+    public void prePersist() {
+        if (account == null) {
+            account = String.valueOf(System.currentTimeMillis());
+        }
+    }
+
     @Override
     public String toString() {
         return "ElderInfo{" +
