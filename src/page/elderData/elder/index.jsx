@@ -67,7 +67,13 @@ export default function ElderInformation() {
     try {
       const res = await getElderInfo();
       if (res.code === 200 && res.message == 'success') {
-        setElderInfo(res.data);
+        let data = res.data.map(item => {
+          return {
+            ...item,
+            key: item.id
+          }
+        })
+        setElderInfo(data);
         setLoading(false);
       }
     } catch (error) {

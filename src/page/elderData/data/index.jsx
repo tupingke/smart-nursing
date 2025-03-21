@@ -2,10 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { Form, Button, Input, Select, message } from 'antd';
 import { LeftCircleTwoTone } from '@ant-design/icons';
 export default function ElderData() {
-  const [messageApi, messageApiHolder] = message.useMessage();
   return (
     <div>
-      {messageApiHolder}
       <div
         className='w-[60px] flex justify-start items-center cursor-pointer'
         onClick={() => { window.history.back() }}>

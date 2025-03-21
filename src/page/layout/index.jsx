@@ -7,12 +7,14 @@ import { useMatches } from 'react-router-dom';
 import Home from '@/page/home';
 import { Alert } from 'antd';
 import { logout } from '@/api/login';
+
 export default function Layout() {
 
   const [url, setUrl] = useState('/young');
   const matchs = useMatches();
   const [message, setMessage] = useState('');  // 用来存储 WebSocket 消息
   const [isAlertVisible, setAlertVisible] = useState(false);  // 控制 Alert 显示
+  const [status, setStatus] = useState(1);
 
   // 连接 WebSocket
   useEffect(() => {
@@ -48,18 +50,32 @@ export default function Layout() {
 
   const handLogout = async () => {
     const res = await logout({ account: localStorage.getItem('account') });
-  }
+  };
+
+  useEffect(() => {
+    setStatus(1);
+  }, []);
 
   useEffect(() => {
     if (matchs[0]) {
       setUrl(matchs[0].pathname);
     }
 
-    window.addEventListener('beforeunload', handLogout);
+    const handleBeforeUnload = (event) => {
+      const message = "确定离开页面吗？你未保存的更改将丢失。";
+      event.returnValue = message;
+      return message;
+    };
 
-    // 清除事件监听器
+    const handleUnload = () => {
+      handLogout();
+    };
+    window.addEventListener('beforeunload', handleBeforeUnload);
+    window.addEventListener('unload', handleUnload);
+
     return () => {
-      window.removeEventListener('beforeunload', handLogout);
+      window.removeEventListener('beforeunload', handleBeforeUnload);
+      window.removeEventListener('unload', handleUnload);
     };
   }, [matchs]);
 

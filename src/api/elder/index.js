@@ -42,7 +42,7 @@ export const postElderInfo = (data) => {
 }
 
 // 修改老人信息
-export const putElderRequir = (data) => {
+export const putElderInfo = (data) => {
     return put(`/sys/elder`, data);
 }
 

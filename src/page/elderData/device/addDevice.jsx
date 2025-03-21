@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { Button, Form, Input, message, Select } from 'antd';
 import { LeftCircleTwoTone } from '@ant-design/icons';
-import { getElderInfo, getDeviceDetail, getDeviceInfo, putDevice } from '@/api/elder/index';
+import { getElderInfo, getDeviceDetail, getDeviceInfo, putDevice, bindDevice } from '@/api/elder/index';
 import { useLocation } from 'react-router-dom';
 
 export default function AddDevice() {
@@ -84,7 +84,13 @@ export default function AddDevice() {
             deviceKey: values.deviceKey,
         }
         if (data.length === 0) {
-            console.log('表单提交', form);
+            const res = await bindDevice(form);
+            if (res.code === 200 && res.message == 'success') {
+                message.success('添加成功');
+                setTimeout(() => {
+                    window.history.back();
+                }, 1000);
+            }
         } else {
             let newForm = {
                 ...form,

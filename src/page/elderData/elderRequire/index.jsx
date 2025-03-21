@@ -47,7 +47,13 @@ export default function ElderRequirements() {
     try {
       const res = await getElderRequir();
       if (res.code === 200 && res.message == 'success') {
-        setData(res.data);
+        let data = res.data.map(item => {
+          return {
+            ...item,
+            key: item.id
+          }
+        })
+        setData(data);
         setLoading(false);
       }
     } catch (error) {
@@ -62,7 +68,13 @@ export default function ElderRequirements() {
     try {
       const res = await getElderRequirByAccount({ accounts: [accounts] });
       if (res.code === 200 && res.message == 'success') {
-        setData(res.data);
+        let data = res.data.map(item => {
+          return {
+            ...item,
+            key: item.id
+          }
+        })
+        setData(data);
         setLoading(false);
       }
     } catch (error) {

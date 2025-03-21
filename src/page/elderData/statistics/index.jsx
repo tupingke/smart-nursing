@@ -28,7 +28,13 @@ export default function ElderStatistics() {
     try {
       const res = await getElderData();
       if (res.code == 200 && res.message == 'success') {
-        setData(res.data);
+        let data = res.data.map(item => {
+          return {
+            ...item,
+            key: item.id
+          }
+        })
+        setData(data);
         setLoading(false);
       }
     } catch (error) {

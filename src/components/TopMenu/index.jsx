@@ -30,13 +30,11 @@ export default function TopMenu() {
         messageApi.open({
           type: 'success',
           content: '退出登录',
-          onClose: () => {
-            localStorage.clear();
-            navigate('/login');
-          }
         })
       }
       setTimeout(() => {
+        localStorage.clear();
+        navigate('/login');
         dispatch(setLogout());
       }, 1000);
     } else {

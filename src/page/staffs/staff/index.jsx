@@ -15,10 +15,11 @@ export default function Staff() {
       render: (_, record) => (
         <span>
           <Button type="link" onClick={() => toEdit(record)}>编辑</Button>
+          <Button type="link" onClick={() => resetPsw(record)}>重置密码</Button>
           <Button variant="link" color="danger" onClick={() => delData(record)}>删除</Button>
         </span>
       ),
-      width: 200,
+      width: 240,
     },
   ]
   const [loading, setLoading] = useState(true);
@@ -26,13 +27,17 @@ export default function Staff() {
 
   // 编辑
   const toEdit = (record) => {
-    console.log(record);
     navigate(`/staff/add?id=${record.id}`)
+  }
+
+  // 重置密码
+  const resetPsw=(record)=>{
+    console.log("重置密码",record);
   }
 
   // 删除
   const delData = (record) => {
-    console.log(record);
+    console.log("删除",record);
   }
 
   // 初始化
@@ -45,7 +50,13 @@ export default function Staff() {
     try {
       const res = await getStaffs();
       if (res.code === 200 && res.message == 'success') {
-        setData(res.data);
+        let data = res.data.map(item => {
+          return {
+            ...item,
+            key: item.id
+          }
+        })
+        setData(data);
         setLoading(false);
       }
     } catch (error) {

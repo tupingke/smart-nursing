@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { Button, Form, Input, message, InputNumber, DatePicker, Select, Radio } from 'antd';
 import { LeftCircleTwoTone } from '@ant-design/icons';
 import { getRooms } from '@/api/room/index';
-import { postElderInfo, putElderRequir, getElderInfoByAccount } from '@/api/elder/index';
+import { postElderInfo, putElderInfo, getElderInfoByAccount } from '@/api/elder/index';
 import { putFamily, getStaffFamily } from '@/api/family';
 import { useLocation } from 'react-router-dom';
 import dayjs from 'dayjs';
@@ -65,6 +65,7 @@ export default function AddElder() {
           familyPhone: elderData.familyPhone,
           name: elderData.name,
           room: elderData.room,
+          illness: elderData.illness
         });
       }
     } catch (error) {
@@ -134,10 +135,16 @@ export default function AddElder() {
   const editElder = async (form) => {
     let elderRoom = form.room;
     let familyForm = {
-      ...familyList,
+      id: familyList.id,
+      account: familyList.account,
+      password: familyList.password,
+      associatedOld: form.name,
       elderRoom: elderRoom,
+      memberName: form.familyName,
+      phone: form.familyPhone,
+      address: form.address,
     };
-    const res = await putElderRequir(form);
+    const res = await putElderInfo(form);
     if (res.code == 200 && res.message == 'success') {
       await putFamily(familyForm);
       message.success('修改成功');
@@ -207,7 +214,7 @@ export default function AddElder() {
         >
           <Radio.Group
             name="gender"
-            defaultValue={'男'}
+            // defaultValue={'男'}
             options={[
               {
                 value: '男',

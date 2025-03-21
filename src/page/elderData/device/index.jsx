@@ -17,7 +17,7 @@ export default function Device() {
             render: (_, record) => (
                 <span>
                     <Button type="link" onClick={() => toEditDeivce(record)}>编辑</Button>
-                    <Button variant="link" color="danger" onClick={() => delData(record)}>删除</Button>
+                    {/* <Button variant="link" color="danger" onClick={() => delData(record)}>删除</Button> */}
                 </span>
             ),
             width: 240,
@@ -35,7 +35,13 @@ export default function Device() {
         try {
             const res = await getDeviceInfo();
             if (res.code == 200 && res.message == 'success') {
-                setDeivceInfo(res.data);
+                let data = res.data.map(item => {
+                    return {
+                      ...item,
+                      key: item.id
+                    }
+                  })
+                setDeivceInfo(data);
                 setLoading(false);
             }
         } catch (error) {
@@ -43,10 +49,10 @@ export default function Device() {
         }
     };
 
-    // 删除
-    const delData=(record)=>{
-        console.log(record);
-    }
+    // // 删除
+    // const delData = (record) => {
+    //     console.log(record);
+    // }
 
     useEffect(() => {
         getList();

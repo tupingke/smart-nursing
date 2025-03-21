@@ -6,7 +6,7 @@ const adminColumns = [
     width: 100,
   },
   {
-    title: '年龄',
+    title: '性别',
     dataIndex: 'gender',
     key: 'gender',
     width: 60,
