@@ -64,9 +64,12 @@ export default function ElderRequirements() {
   // 获取需求信息【员工】
   const getStaffElderRequirData = async () => {
     let accounts = JSON.parse(localStorage.getItem('user')).careElder.trim() || "";
+    if (accounts) {
+      accounts = accounts.split(',');
+    }
     setLoading(true);
     try {
-      const res = await getElderRequirByAccount({ accounts: [accounts] });
+      const res = await getElderRequirByAccount({ accounts: accounts });
       if (res.code === 200 && res.message == 'success') {
         let data = res.data.map(item => {
           return {

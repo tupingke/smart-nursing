@@ -102,7 +102,7 @@ export default function AddStaff() {
         ...values,
         enterDate,
         status: 0,
-        careElder: values.careElder.join(',')
+        careElder: values.careElder ? values.careElder.join(',') : ''
       }
       const res = await postStaffInfo(form);
       if (res.code === 200 && res.message == 'success') {

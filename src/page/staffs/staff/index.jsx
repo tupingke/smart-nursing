@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { Table, Button } from 'antd';
+import { Table, Button, Modal, message } from 'antd';
 import { staffColumns } from '../components/columns';
-import { getStaffs } from '@/api/staffs';
+import { getStaffs, putStaffInfo, delStaffInfo } from '@/api/staffs';
+import { getElderInfo } from '@/api/elder/index';
 import { useNavigate } from 'react-router-dom';
 
 export default function Staff() {
@@ -24,25 +25,77 @@ export default function Staff() {
   ]
   const [loading, setLoading] = useState(true);
   const [data, setData] = useState([]);
-
+  const [elderInfo, setElderInfo] = useState([]);
+  // 删除弹窗
+  const [isModalDel, setIsModalDel] = useState(false);
+  // 选择员工
+  const [selectedStaff, setSelectedStaff] = useState(null);
+  // 获取老人数据
+  const getElderInfoData = async () => {
+    try {
+      const res = await getElderInfo();
+      if (res.code === 200 && res.message == 'success') {
+        let elder = res.data.map(item => {
+          return {
+            ...item,
+            key: item.id
+          }
+        })
+        setElderInfo(elder);
+        setLoading(false);
+      }
+    } catch (error) {
+      console.error(error);
+    }
+  }
+  // 重置密码弹窗
+  const [isResetModal, setIsResetModal] = useState(false);
   // 编辑
   const toEdit = (record) => {
     navigate(`/staff/add?id=${record.id}`)
   }
 
   // 重置密码
-  const resetPsw=(record)=>{
-    console.log("重置密码",record);
+  const resetPsw = async (record) => {
+    let phone = String(record.phone);
+    let formdata = {
+      ...record,
+      password: phone.slice(-6),
+    }
+    const res = await putStaffInfo(formdata);
+    if (res.code === 200 && res.message == 'success') {
+      setIsResetModal(true);
+    } else {
+      console.error('重置密码失败');
+    }
   }
 
   // 删除
   const delData = (record) => {
-    console.log("删除",record);
+    setSelectedStaff(record);
+    setIsModalDel(true);
+  }
+  // 确定删除
+  const delStaffData = async () => {
+    console.log("确定删除", selectedStaff);
+    try {
+      const res = await delStaffInfo(selectedStaff.id);
+      if (res.code === 200 && res.message == 'success') {
+        setIsModalDel(false);
+        getStaffsData();
+        setSelectedStaff(null);
+        message.success('删除成功');
+      }
+    } catch (error) {
+      message.error('删除失败');
+      console.error(error);
+    }
   }
 
   // 初始化
   useEffect(() => {
     getStaffsData();
+    getElderInfoData();
   }, []);
 
   // 获取员工信息
@@ -51,9 +104,20 @@ export default function Staff() {
       const res = await getStaffs();
       if (res.code === 200 && res.message == 'success') {
         let data = res.data.map(item => {
+          let careElder = item.careElder.split(',');
+          if (careElder[0] == 'all' || careElder.length == 0) {
+            careElder = '无'
+          } else {
+            careElder = elderInfo.map(item => {
+              if (careElder.includes(item.account)) {
+                return `${item.name}；`
+              }
+            })
+          }
           return {
             ...item,
-            key: item.id
+            key: item.id,
+            careElder
           }
         })
         setData(data);
@@ -78,6 +142,21 @@ export default function Staff() {
           rowKey={(record) => record.key}
         />
       </div>
+      <Modal
+        width={300}
+        title="密码已重置"
+        open={isResetModal}
+        onCancel={() => setIsResetModal(false)}
+        footer={null}
+      >
+        <div
+          className='h-[40px] flex justify-center items-center'>
+          密码已重置为用户电话后六位
+        </div>
+      </Modal>
+      <Modal width={400} title="删除员工信息" open={isModalDel} onOk={delStaffData} onCancel={() => setIsModalDel(false)}>
+        <span>确定删除【{selectedStaff?.name || ''}】的信息？</span>
+      </Modal>
     </div>
   )
 }

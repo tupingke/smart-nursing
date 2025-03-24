@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { Table, Button, message } from 'antd';
+import { Table, Button, message, Modal } from 'antd';
 import { adminColumns, staffColumns } from './components/columns';
 import { getElderInfo, getElderInfoByAccounts, delElder } from '@/api/elder/index';
+import { getStaffs, putStaffInfo } from '@/api/staffs';
+import { getRooms, putRoom } from '@/api/room/index';
 import { useAuthority } from '@/util/authority';
 import { useNavigate } from 'react-router-dom';
 
@@ -10,6 +12,25 @@ export default function ElderInformation() {
   const authority = useAuthority();
   const [loading, setLoading] = useState(true);
   const [elderInfo, setElderInfo] = useState([]);
+  // 删除弹窗
+  const [isModalDel, setIsModalDel] = useState(false);
+  // 选择老人
+  const [selectedElder, setSelectedElder] = useState(null);
+  // 员工列表
+  const [staffList, setStaffList] = useState([]);
+  // 房间列表
+  const [roomRecord, setRoomRecord] = useState([]);
+  // 获取房间列表
+  const getRoomsList = async () => {
+    try {
+      const res = await getRooms();
+      if (res.code === 200 && res.message == 'success') {
+        setRoomRecord(res.data);
+      }
+    } catch (error) {
+      console.error(error);
+    }
+  };
 
   // 表格列
   const adminColumn = [
@@ -29,6 +50,24 @@ export default function ElderInformation() {
     },
   ];
 
+  // 员工列表
+  const getStaffsList = async () => {
+    const res = await getStaffs();
+    if (res.code === 200) {
+      setStaffList(res.data);
+    }
+  };
+
+  // 修改员工
+  const editStaff = async (record) => {
+    try {
+      const res = await putStaffInfo(record);
+    } catch (error) {
+      console.error(error);
+    }
+  }
+
+
   const toEditElder = (record) => {
     navigate(`/elder/add?account=${record.account}&name=${record.name}`);
   }
@@ -40,11 +79,10 @@ export default function ElderInformation() {
 
   // 初始化
   useEffect(() => {
-    if (authority) {
-      getElderInfoData();
-    } else {
-      getStaffElderInfoData();
-    }
+    setLoading(true);
+    getStaffsList();
+    getElderInfoData();
+    getRoomsList();
   }, []);
 
   // 初始化
@@ -60,10 +98,8 @@ export default function ElderInformation() {
     }
   }
 
-
   // 获取老人数据
   const getElderInfoData = async () => {
-    setLoading(true);
     try {
       const res = await getElderInfo();
       if (res.code === 200 && res.message == 'success') {
@@ -84,30 +120,51 @@ export default function ElderInformation() {
   // 获取老人数据【员工】
   const getStaffElderInfoData = async () => {
     let accounts = JSON.parse(localStorage.getItem('user')).careElder.trim() || "";
-    setLoading(true);
-    try {
-      const res = await getElderInfoByAccounts({ accounts: [accounts] });
-      if (res.code === 200 && res.message == 'success') {
-        setElderInfo(res.data);
-        setLoading(false);
-      }
-    } catch (error) {
-      console.error(error);
+    if (accounts) {
+      accounts = accounts.split(',');
+    }
+    const res = await getElderInfoByAccounts({ accounts: accounts });
+    if (res.code === 200 && res.message == 'success') {
+      setElderInfo(res.data);
+      setLoading(false);
     }
   }
 
   // 删除老人信息
   const deleteData = async (record) => {
-    console.log(record);
-    // try {
-    //   const res = await delElder(record.id);
-    //   if (res.code === 200 && res.message == 'success') {
-    //     message.success('删除成功');
-    //     getData();
-    //   }
-    // } catch (error) {
-    //   console.error(error);
-    // }
+    setSelectedElder(record);
+    setIsModalDel(true);
+  }
+  // 确定删除
+  const delElderData = async () => {
+    let staff = staffList.filter(item => item.careElder.includes(selectedElder.account));
+    let careElder = staff[0].careElder?.split(',').filter(item => item != selectedElder.account)
+    let staffRecord = {
+      ...staff[0],
+      careElder: careElder.join(',')
+    }
+    let room = roomRecord.filter((item) => item.room == selectedElder.room);
+    try {
+      const res = await delElder(selectedElder.id);
+      if (res.code === 200 && res.message == 'success') {
+        if (room.length > 0) {
+          let roomRecord1 = {
+            id: room[0].id,
+            room: room[0].room,
+            bedNum: room[0].bedNum,
+            elderNum: room[0]?.elderNum - 1,
+          }
+          await putRoom(roomRecord1);
+        }
+        editStaff(staffRecord)
+        message.success('删除成功');
+        getData();
+        setSelectedElder({});
+        setIsModalDel(false);
+      }
+    } catch (error) {
+      console.error(error);
+    }
   }
 
   return (
@@ -131,6 +188,9 @@ export default function ElderInformation() {
           rowKey={(record) => record.key}
         />
       </div>
+      <Modal width={400} title="删除老人信息" open={isModalDel} onOk={delElderData} onCancel={() => setIsModalDel(false)}>
+        <span>确定删除【{selectedElder?.name || ''}】的信息？</span>
+      </Modal>
     </div>
   )
 }

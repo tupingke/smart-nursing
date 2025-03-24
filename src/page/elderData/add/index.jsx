@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { Button, Form, Input, message, InputNumber, DatePicker, Select, Radio } from 'antd';
 import { LeftCircleTwoTone } from '@ant-design/icons';
-import { getRooms } from '@/api/room/index';
+import { getRooms, putRoom } from '@/api/room/index';
 import { postElderInfo, putElderInfo, getElderInfoByAccount } from '@/api/elder/index';
 import { putFamily, getStaffFamily } from '@/api/family';
 import { useLocation } from 'react-router-dom';
@@ -16,6 +16,8 @@ export default function AddElder() {
   const [subForm, setSubForm] = useState({});
   // 房间列表
   const [roomList, setRoomList] = useState([]);
+  const [roomRecord, setRoomRecord] = useState([]);
+  const [originalRoom, setOriginalRoom] = useState(null)
   // 家属
   const [familyList, setFamilyList] = useState([]);
 
@@ -24,10 +26,12 @@ export default function AddElder() {
     try {
       const res = await getRooms();
       if (res.code === 200 && res.message == 'success') {
+        setRoomRecord(res.data);
         let data = res.data.map((item) => {
           return {
             label: `${item.room} 总床位：${item.bedNum}剩余床位：${item.emptyNum}`,
             value: item.room,
+            disabled: item.emptyNum == 0,
           };
         });
         setRoomList(data);
@@ -55,6 +59,7 @@ export default function AddElder() {
       if (res.code === 200 && res.message == 'success') {
         const elderData = res.data[0];
         setSubForm(elderData);
+        setOriginalRoom(elderData.room);
         getFamilyInfo(elderData.account);
         antdForm.setFieldsValue({
           address: elderData.address,
@@ -117,10 +122,20 @@ export default function AddElder() {
 
   // 新增老人
   const addElder = async (form) => {
+    let room = roomRecord.filter((item) => item.room == form.room);
     try {
       const res = await postElderInfo(form);
       if (res.code == 200 && res.message == 'success') {
         message.success('新增成功');
+        if (room.length > 0) {
+          let roomRecord1 = {
+            id: room[0].id,
+            room: room[0].room,
+            bedNum: room[0].bedNum,
+            elderNum: room[0]?.elderNum + 1,
+          };
+          await putRoom(roomRecord1);
+        }
         getRoomsList();
         setTimeout(() => {
           window.history.back();
@@ -146,6 +161,35 @@ export default function AddElder() {
     };
     const res = await putElderInfo(form);
     if (res.code == 200 && res.message == 'success') {
+      let room = roomRecord.filter((item) => item.room == form.room);
+      let originalRoomRecord = roomRecord.filter((item) => item.room == originalRoom);
+      if (room.length > 0) {
+        if (originalRoom == null) {
+          let roomRecord1 = {
+            id: room[0].id,
+            room: room[0].room,
+            bedNum: room[0].bedNum,
+            elderNum: room[0]?.elderNum + 1,
+          };
+          await putRoom(roomRecord1);
+        }
+        if (room[0].room != originalRoom) {
+          let roomRecord1 = {
+            id: room[0].id,
+            room: room[0].room,
+            bedNum: room[0].bedNum,
+            elderNum: room[0]?.elderNum + 1,
+          };
+          let record = {
+            id: originalRoomRecord[0].id,
+            room: originalRoomRecord[0].room,
+            bedNum: originalRoomRecord[0].bedNum,
+            elderNum: originalRoomRecord[0]?.elderNum - 1,
+          }
+          await putRoom(roomRecord1);
+          await putRoom(record);
+        }
+      }
       await putFamily(familyForm);
       message.success('修改成功');
       setTimeout(() => {
@@ -255,25 +299,30 @@ export default function AddElder() {
         </Form.Item>
         <div>
           <Form.Item
-            label="老人家属"
-            name="familyName"
-            className='w-[350px]'
-          >
-            <Input placeholder='请填写家属姓名' />
-          </Form.Item>
-          <Form.Item
             label="房间"
             name="room"
-            className='w-[350px]'>
+            className='w-[350px]'
+            rules={[
+              subForm.room ? {
+                required: true,
+                message: '请选择老人入住房间',
+              } : null,
+            ]}>
             <Select
               allowClear
               style={{
                 width: 260,
               }}
-              // onChange={handleChange}
               placeholder="请选择老人入住房间"
               options={roomList}
             />
+          </Form.Item>
+          <Form.Item
+            label="老人家属"
+            name="familyName"
+            className='w-[350px]'
+          >
+            <Input placeholder='请填写家属姓名' />
           </Form.Item>
           <Form.Item
             label="家庭住址"

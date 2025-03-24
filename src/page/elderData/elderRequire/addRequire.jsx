@@ -35,8 +35,11 @@ export default function EddRequire() {
     // 获取用户列表
     const getStaffFamilyList = async () => {
         let accounts = JSON.parse(localStorage.getItem('user')).careElder.trim() || "";
+        if (accounts) {
+            accounts = accounts.split(',');
+        }
         try {
-            const res = await getStaffFamily({ accounts: [accounts] });
+            const res = await getStaffFamily({ accounts: accounts });
             if (res.code === 200 && res.message == 'success') {
                 if (res.data.length > 0) {
                     let data = res.data.map((item) => {

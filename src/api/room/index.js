@@ -4,3 +4,8 @@ import { get, post, put, del } from '../../util/http';
 export const getRooms = () => {
     return get(`/sys/room`, null);
 };
+
+// 修改房间
+export const putRoom = (data) => {
+    return put(`/sys/room`, data);
+};
