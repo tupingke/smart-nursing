@@ -48,8 +48,8 @@ const staffColumns = [
     },
     {
         title: '照顾的老人',
-        dataIndex: 'careElder',
-        key: 'careElder',
+        dataIndex: 'careElder1',
+        key: 'careElder1',
         width: 300,
     },
     {

@@ -49,11 +49,6 @@ export default function Device() {
         }
     };
 
-    // // 删除
-    // const delData = (record) => {
-    //     console.log(record);
-    // }
-
     useEffect(() => {
         getList();
     }, []);

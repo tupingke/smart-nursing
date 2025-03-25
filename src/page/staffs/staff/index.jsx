@@ -32,6 +32,7 @@ export default function Staff() {
   const [selectedStaff, setSelectedStaff] = useState(null);
   // 获取老人数据
   const getElderInfoData = async () => {
+    setLoading(true);
     try {
       const res = await getElderInfo();
       if (res.code === 200 && res.message == 'success') {
@@ -42,7 +43,6 @@ export default function Staff() {
           }
         })
         setElderInfo(elder);
-        setLoading(false);
       }
     } catch (error) {
       console.error(error);
@@ -59,8 +59,16 @@ export default function Staff() {
   const resetPsw = async (record) => {
     let phone = String(record.phone);
     let formdata = {
-      ...record,
+      id: record.id,
+      name: record.name,
+      account: record.account,
+      job: record.job,
+      phone: record.phone,
+      enterDate: record.enterDate,
+      authority: record.authority,
+      careElder: record.careElder,
       password: phone.slice(-6),
+      status: record.status,
     }
     const res = await putStaffInfo(formdata);
     if (res.code === 200 && res.message == 'success') {
@@ -77,7 +85,6 @@ export default function Staff() {
   }
   // 确定删除
   const delStaffData = async () => {
-    console.log("确定删除", selectedStaff);
     try {
       const res = await delStaffInfo(selectedStaff.id);
       if (res.code === 200 && res.message == 'success') {
@@ -94,9 +101,12 @@ export default function Staff() {
 
   // 初始化
   useEffect(() => {
-    getStaffsData();
     getElderInfoData();
   }, []);
+
+  useEffect(() => {
+    getStaffsData();
+  }, [elderInfo]);
 
   // 获取员工信息
   const getStaffsData = async () => {
@@ -104,12 +114,12 @@ export default function Staff() {
       const res = await getStaffs();
       if (res.code === 200 && res.message == 'success') {
         let data = res.data.map(item => {
-          let careElder = item.careElder.split(',');
-          if (careElder[0] == 'all' || careElder.length == 0) {
-            careElder = '无'
+          let careElder1 = item.careElder.split(',');
+          if (careElder1[0] == 'all' || careElder1.length == 0) {
+            careElder1 = '无'
           } else {
-            careElder = elderInfo.map(item => {
-              if (careElder.includes(item.account)) {
+            careElder1 = elderInfo.map(item => {
+              if (careElder1.includes(item.account)) {
                 return `${item.name}；`
               }
             })
@@ -117,7 +127,7 @@ export default function Staff() {
           return {
             ...item,
             key: item.id,
-            careElder
+            careElder1: careElder1
           }
         })
         setData(data);

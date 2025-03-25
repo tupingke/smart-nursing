@@ -34,7 +34,6 @@ export default function AddDevice() {
             });
             let elderValues = data1.map(item => item.value);
             let list = data2.filter(item => !elderValues.includes(item.value));
-            console.log('list', list);
             setElderList(list);
         }
     };

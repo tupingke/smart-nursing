@@ -10,7 +10,6 @@ const handleResetPassword = async (record, setIsShowModal) => {
         ...record,
         password: psw,
     }
-    console.log('重置密码的家属信息:', form);
     try {
         const res = await putFamily(form);
         if (res.code === 200 && res.message == 'success') {
