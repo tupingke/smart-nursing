@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "健康监测",
+  "usingComponents": {
+    "u-image": "/uni_modules/vk-uview-ui/components/u-image/u-image",
+    "u-alert-tips": "/uni_modules/vk-uview-ui/components/u-alert-tips/u-alert-tips"
+  }
+}
