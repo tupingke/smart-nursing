@@ -182,6 +182,9 @@ export default function ElderInformation() {
           columns={authority ? adminColumn : staffColumns}
           dataSource={elderInfo}
           loading={loading}
+          pagination={{
+            defaultPageSize: 5,
+          }}
           scroll={{
             x: 900,
           }}

@@ -71,6 +71,9 @@ export default function Device() {
                     columns={column}
                     dataSource={deivceInfo}
                     loading={loading}
+                    pagination={{
+                        defaultPageSize: 5,
+                    }}
                     scroll={{
                         x: 900,
                     }}

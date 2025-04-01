@@ -51,6 +51,9 @@ export default function Family() {
         columns={columns(setIsShowModal)}
         dataSource={data}
         loading={loading}
+        pagination={{
+          defaultPageSize: 5,
+        }}
         scroll={{
           x: 900,
         }}

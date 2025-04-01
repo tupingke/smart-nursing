@@ -96,7 +96,6 @@ export default function DeviceWeb() {
         antdForm.setFieldValue('url', 'iot-06z00johgiehfhl.mqtt.iothub.aliyuncs.com');
         const account = new URLSearchParams(location.search).get('account');
         let elder = JSON.parse(localStorage.getItem('elderDeviceAccount'));
-        console.log(elder);
         antdForm.setFieldValue('elder', elder.elderName);
         setSubForm({
             account: elder.account,

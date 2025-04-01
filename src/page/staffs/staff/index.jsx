@@ -146,6 +146,9 @@ export default function Staff() {
           columns={columns}
           dataSource={data}
           loading={loading}
+          pagination={{
+            defaultPageSize: 5,
+          }}
           scroll={{
             x: 900,
           }}

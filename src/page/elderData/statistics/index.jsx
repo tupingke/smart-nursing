@@ -31,7 +31,7 @@ export default function ElderStatistics() {
         let data = res.data.map(item => {
           return {
             ...item,
-            key: item.id
+            key: item.date
           }
         })
         setData(data);
@@ -69,6 +69,9 @@ export default function ElderStatistics() {
         columns={column}
         dataSource={data}
         loading={loading}
+        pagination={{
+          defaultPageSize: 5,
+        }}
         scroll={{
           x: 900,
         }}

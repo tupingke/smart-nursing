@@ -139,6 +139,9 @@ export default function ElderRequirements() {
           scroll={{
             x: 900,
           }}
+          pagination={{
+            defaultPageSize: 5,
+          }}
           rowKey={(record) => record.key}
         />
       </div>
