@@ -61,22 +61,22 @@ export default function Layout() {
       setUrl(matchs[0].pathname);
     }
 
-    const handleBeforeUnload = (event) => {
-      const message = "确定离开页面吗？你未保存的更改将丢失。";
-      event.returnValue = message;
-      return message;
-    };
+    // const handleBeforeUnload = (event) => {
+    //   const message = "确定离开页面吗？你未保存的更改将丢失。";
+    //   event.returnValue = message;
+    //   return message;
+    // };
 
-    const handleUnload = () => {
-      handLogout();
-    };
-    window.addEventListener('beforeunload', handleBeforeUnload);
-    window.addEventListener('unload', handleUnload);
+    // const handleUnload = () => {
+    //   handLogout();
+    // };
+    // window.addEventListener('beforeunload', handleBeforeUnload);
+    // window.addEventListener('unload', handleUnload);
 
-    return () => {
-      window.removeEventListener('beforeunload', handleBeforeUnload);
-      window.removeEventListener('unload', handleUnload);
-    };
+    // return () => {
+    //   window.removeEventListener('beforeunload', handleBeforeUnload);
+    //   window.removeEventListener('unload', handleUnload);
+    // };
   }, [matchs]);
 
   return (

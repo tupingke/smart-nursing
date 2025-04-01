@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Table, Button, message } from 'antd';
 import { columns } from './components/colmuns';
-import { getDeviceInfo } from '@/api/elder/index';
+import { getDeviceInfo, getWebDeviceInfo } from '@/api/device/index';
 import { useNavigate } from 'react-router-dom';
 
 export default function Device() {
@@ -34,13 +34,18 @@ export default function Device() {
         setLoading(true);
         try {
             const res = await getDeviceInfo();
-            if (res.code == 200 && res.message == 'success') {
+            const res1 = await getWebDeviceInfo();
+            if (res1.message == 'success' && res.message == 'success') {
                 let data = res.data.map(item => {
-                    return {
-                      ...item,
-                      key: item.id
+                    let match = res1.data.find(item1 => item.account === item1.account);
+                    if (match) {
+                        return {
+                            ...item,
+                            deviceName: `${item.deviceName}/${match.deviceName}`,
+                            key: item.account
+                        };
                     }
-                  })
+                }).filter(item => item !== undefined);
                 setDeivceInfo(data);
                 setLoading(false);
             }
