@@ -5,7 +5,7 @@ import com.spring_boot_demo.pojo.dto.StaffsDto;
 
 public interface IStaffsService {
 
-    Staffs add(StaffsDto staffs);
+    Staffs add(Staffs staffs);
 
     Staffs getStaff(Integer id);
 

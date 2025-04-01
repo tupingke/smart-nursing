@@ -17,7 +17,7 @@ public class StaffsService implements IStaffsService {
     StaffsRepository staffsRepository;
 
     @Override
-    public Staffs add(StaffsDto staffs) {
+    public Staffs add(Staffs staffs) {
         Staffs staffsPojo = new Staffs();
         BeanUtils.copyProperties(staffs, staffsPojo);
 

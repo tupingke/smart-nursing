@@ -36,7 +36,7 @@ public class StaffsController {
     }
 
     @PostMapping
-    public ResponseMessage add(@Validated @RequestBody StaffsDto staffs){
+    public ResponseMessage add(@Validated @RequestBody Staffs staffs){
 
        Staffs staffsNew = staffsService.add(staffs);
         return ResponseMessage.success(staffsNew);

@@ -125,7 +125,7 @@ public class Staffs {
 
     @PrePersist
     public void generatePassword() {
-        this.status = 0;
+//        this.status = 0;
         this.account = String.valueOf(System.currentTimeMillis());
         if (password == null || password.isEmpty()) {
             if (phone != null) {
