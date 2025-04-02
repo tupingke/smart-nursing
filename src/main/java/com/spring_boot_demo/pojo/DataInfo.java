@@ -15,14 +15,14 @@ public class DataInfo {
     @Column(name="elder_name")
     private String name;
 
-    @Column(name="max_heart")
-    private String maxHeart;
+    @Column(name="heart")
+    private String heart;
 
-    @Column(name="max_spo2")
-    private String maxSpo;
+    @Column(name="spo2")
+    private String spo2;
 
-    @Column(name="max_tem")
-    private String maxTem;
+    @Column(name="tem")
+    private String tem;
 
     @Column(name="fall_status")
     private Integer fallStatus;
@@ -51,28 +51,28 @@ public class DataInfo {
         this.name = name;
     }
 
-    public String getMaxHeart() {
-        return maxHeart;
+    public String getHeart() {
+        return heart;
     }
 
-    public void setMaxHeart(String maxHeart) {
-        this.maxHeart = maxHeart;
+    public void setHeart(String heart) {
+        this.heart = heart;
     }
 
-    public String getMaxSpo() {
-        return maxSpo;
+    public String getSpo2() {
+        return spo2;
     }
 
-    public void setMaxSpo(String maxSpo) {
-        this.maxSpo = maxSpo;
+    public void setSpo2(String spo2) {
+        this.spo2 = spo2;
     }
 
-    public String getMaxTem() {
-        return maxTem;
+    public String getTem() {
+        return tem;
     }
 
-    public void setMaxTem(String maxTem) {
-        this.maxTem = maxTem;
+    public void setTem(String tem) {
+        this.tem = tem;
     }
 
     public Integer getFallStatus() {
@@ -89,9 +89,9 @@ public class DataInfo {
                 "date='" + date + '\'' +
                 ", account='" + account + '\'' +
                 ", name='" + name + '\'' +
-                ", maxHeart='" + maxHeart + '\'' +
-                ", maxSpo='" + maxSpo + '\'' +
-                ", maxTem='" + maxTem + '\'' +
+                ", heart='" + heart + '\'' +
+                ", spo2='" + spo2 + '\'' +
+                ", tem='" + tem + '\'' +
                 ", fallStatus=" + fallStatus +
                 '}';
     }
