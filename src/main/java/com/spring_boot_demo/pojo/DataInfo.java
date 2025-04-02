@@ -27,15 +27,6 @@ public class DataInfo {
     @Column(name="fall_status")
     private Integer fallStatus;
 
-    @Column(name="min_heart")
-    private String minHeart;
-
-    @Column(name="min_tem")
-    private String minTem;
-
-    @Column(name="min_spo2")
-    private String minSpo;
-
     public String getDate() {
         return date;
     }
@@ -92,30 +83,6 @@ public class DataInfo {
         this.fallStatus = fallStatus;
     }
 
-    public String getMinHeart() {
-        return minHeart;
-    }
-
-    public void setMinHeart(String minHeart) {
-        this.minHeart = minHeart;
-    }
-
-    public String getMinTem() {
-        return minTem;
-    }
-
-    public void setMinTem(String minTem) {
-        this.minTem = minTem;
-    }
-
-    public String getMinSpo() {
-        return minSpo;
-    }
-
-    public void setMinSpo(String minSpo) {
-        this.minSpo = minSpo;
-    }
-
     @Override
     public String toString() {
         return "DataInfo{" +
@@ -126,9 +93,6 @@ public class DataInfo {
                 ", maxSpo='" + maxSpo + '\'' +
                 ", maxTem='" + maxTem + '\'' +
                 ", fallStatus=" + fallStatus +
-                ", minHeart='" + minHeart + '\'' +
-                ", minTem='" + minTem + '\'' +
-                ", minSpo='" + minSpo + '\'' +
                 '}';
     }
 }
