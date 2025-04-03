@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Table, Button, Modal, message } from 'antd';
+import { Table, Button, Modal, message, Input } from 'antd';
 import { columns } from './components/columns';
 import { getElderRequir, getElderRequirByAccount, delElderRequir } from '@/api/elder/index';
 import { useNavigate } from 'react-router-dom';
@@ -7,15 +7,16 @@ import { useAuthority } from '@/util/authority';
 
 
 export default function ElderRequirements() {
+  const { Search } = Input;
+  const [keyword, setKeyword] = useState('');
   const navigate = useNavigate();
   const authority = useAuthority();
   // 删除弹窗
   const [isModalDel, setIsModalDel] = useState(false);
-  // 消息提示
-  const [messageApi, messageApiHolder] = message.useMessage();
   const [delId, setDelId] = useState('');
 
   const [loading, setLoading] = useState(false);
+  const [list, setList] = useState([]);
   const [data, setData] = useState([]);
   const column = [
     ...columns,
@@ -47,13 +48,15 @@ export default function ElderRequirements() {
     try {
       const res = await getElderRequir();
       if (res.code === 200 && res.message == 'success') {
-        let data = res.data.map(item => {
+        let list = res.data.map(item => {
           return {
             ...item,
             key: item.id
           }
         })
-        setData(data);
+        let data1 = list.filter(item => item.elder.includes(keyword));
+        setList(list);
+        setData(data1);
         setLoading(false);
       }
     } catch (error) {
@@ -71,13 +74,15 @@ export default function ElderRequirements() {
     try {
       const res = await getElderRequirByAccount({ accounts: accounts });
       if (res.code === 200 && res.message == 'success') {
-        let data = res.data.map(item => {
+        let list = res.data.map(item => {
           return {
             ...item,
             key: item.id
           }
         })
-        setData(data);
+        let data1 = list.filter(item => item.elder.includes(keyword));
+        setList(list);
+        setData(data1);
         setLoading(false);
       }
     } catch (error) {
@@ -106,18 +111,12 @@ export default function ElderRequirements() {
     try {
       const res = await delElderRequir(delId);
       if (res.code === 200 && res.message == 'success') {
-        messageApi.open({
-          type: 'success',
-          content: '删除成功',
-        });
+        message.success('删除成功');
         await getElderRequirData();
         setIsModalDel(false);
       }
     } catch (error) {
-      messageApi.open({
-        type: 'error',
-        content: '删除失败',
-      });
+      message.error('删除失败');
       console.error(error);
     }
   }
@@ -127,10 +126,20 @@ export default function ElderRequirements() {
     setIsModalDel(false);
   };
 
+  const handleInputSearch = (e) => {
+    setKeyword(e);
+    setData(list.filter(item => item.elder.includes(e)));
+  }
+
   return (
     <div>
-      {messageApiHolder}
       <div className='w-full'>
+        <Search placeholder="请输入..."
+          onSearch={handleInputSearch}
+          enterButton
+          className='w-[200px] mr-6'
+          onClear={() => setKeyword('')}
+          allowClear />
         <Button type="primary" className='mb-4' onClick={toAddMsg}>新增老人需求</Button>
         <Table
           columns={column}

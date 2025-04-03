@@ -1,11 +1,14 @@
 import React, { useState, useEffect } from 'react';
-import { Table, Button, Modal, message } from 'antd';
+import { Table, Button, Modal, message, Input } from 'antd';
 import { staffColumns } from '../components/columns';
 import { getStaffs, putStaffInfo, delStaffInfo } from '@/api/staffs';
 import { getElderInfo } from '@/api/elder/index';
 import { useNavigate } from 'react-router-dom';
 
 export default function Staff() {
+  const { Search } = Input;
+  const [keyword, setKeyword] = useState('');
+  const [list, setList] = useState([]);
   const navigate = useNavigate();
   const columns = [
     ...staffColumns,
@@ -113,7 +116,7 @@ export default function Staff() {
     try {
       const res = await getStaffs();
       if (res.code === 200 && res.message == 'success') {
-        let data = res.data.map(item => {
+        let list = res.data.map(item => {
           let careElder1 = item.careElder.split(',');
           if (careElder1[0] == 'all' || careElder1.length == 0) {
             careElder1 = '无'
@@ -130,6 +133,8 @@ export default function Staff() {
             careElder1: careElder1
           }
         })
+        let data = list.filter(item => item.name.includes(keyword));
+        setList(list);
         setData(data);
         setLoading(false);
       }
@@ -138,9 +143,20 @@ export default function Staff() {
     }
   }
 
+  const handleInputSearch = (e) => {
+    setKeyword(e);
+    setData(list.filter(item => item.name.includes(e)));
+  }
+
   return (
     <div>
       <div className='w-full'>
+        <Search placeholder="请输入..."
+          onSearch={handleInputSearch}
+          enterButton
+          className='w-[200px] mr-6'
+          onClear={() => setKeyword('')}
+          allowClear />
         <Button type="primary" className='mb-4' onClick={() => navigate('/staff/add')}>新增员工</Button>
         <Table
           columns={columns}

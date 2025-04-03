@@ -51,6 +51,11 @@ export const getElderData = () => {
     return get(`/elder/data`, null);
 };
 
+// 获取老人数据信息【员工】
+export const getStaffElderData = (data) => {
+    return post(`/elder/data/find/accounts`, data);
+};
+
 // 删除老人信息
 export const delElder = (id) => {
     return del(`/sys/elder/${id}`);

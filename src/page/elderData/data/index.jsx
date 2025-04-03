@@ -1,9 +1,51 @@
 import React, { useState, useEffect } from 'react';
-import { Form, Button, Input, Select, message } from 'antd';
+import { DatePicker, message } from 'antd';
 import * as echarts from 'echarts';
 import { LeftCircleTwoTone } from '@ant-design/icons';
+import { getStaffElderData } from '@/api/elder';
+import { useLocation } from 'react-router-dom';
+import { timestampToTime } from '@/util/timestampToTime';
+import dayjs from 'dayjs';
 export default function ElderData() {
+  const location = useLocation();
+  const [selectedDate, setSelectedDate] = useState(dayjs().format('YYYY-MM-DD'));
+  const [data, setData] = useState([]);
+  const [list, setList] = useState([]);
+  const [echartsData, setEchartsData] = useState();
 
+  const getData = async (account) => {
+    try {
+      const res = await getStaffElderData({ accounts: [account] });
+      if (res.code == 200 && res.message == 'success') {
+        let list = res.data.map(item => {
+          return {
+            ...item,
+            selectData: timestampToTime(Number(item.date)).split(' ')[0],
+            date: timestampToTime(Number(item.date)).split(' ')[1],
+            key: item.id
+          }
+        });
+        console.log(list);
+        let data1 = list.filter(item => item.selectData == selectedDate);
+        console.log(data1);
+        let dateList = data1.map(item => item.date);
+        let heartList = data1.map(item => item.heart);
+        let spo2List = data1.map(item => item.spo2);
+        let temList = data1.map(item => item.tem);
+        let option = {
+          title: `${new URLSearchParams(location.search).get('name')} 统计数据`,
+          dateList, heartList, spo2List, temList
+        }
+        setEchartsData(option);
+        setList(list);
+        setData(data1);
+        console.log(option);
+      }
+    } catch (error) {
+      console.error(error);
+      message.error('获取数据失败');
+    }
+  };
   const getEcharts = () => {
     var chartDom = document.getElementById('main');
     var myChart = echarts.init(chartDom);
@@ -21,7 +63,7 @@ export default function ElderData() {
         zoomOnMouseWheel: true,
       }],
       title: {
-        text: '统计数据'
+        text: echartsData?.title,
       },
       tooltip: {
         trigger: 'axis'
@@ -43,7 +85,7 @@ export default function ElderData() {
       xAxis: {
         type: 'category',
         boundaryGap: false,
-        data: ['11:55:02', '12:55:02', '13:55:02', '14:55:02', '15:55:02', '16:55:02', '17:55:02', '18:55:02']
+        data: echartsData?.dateList
       },
       yAxis: {
         type: 'value',
@@ -55,17 +97,17 @@ export default function ElderData() {
           name: '心率',
           type: 'line',
           color: '#FF0000',
-          data: [98, 97, 98, 96, 90, 93, 91, 85]
+          data: echartsData?.heartList
         },
         {
           name: '体温',
           type: 'line',
-          data: [37.5, 36.3, 36.7, 37, 36.9, 36.9, 36.9, 36.8]
+          data: echartsData?.temList
         },
         {
           name: '血氧',
           type: 'line',
-          data: [97, 98, 99, 96, 95, 95, 93, 94]
+          data: echartsData?.spo2List
         },
 
       ]
@@ -75,8 +117,29 @@ export default function ElderData() {
   };
 
   useEffect(() => {
+    const account = new URLSearchParams(location.search).get('account');
     getEcharts();
+    getData(account);
   }, []);
+
+  const handleSearch = (e) => {
+    setSelectedDate(dayjs(e).format('YYYY-MM-DD'));
+    let data1 = list.filter(item => item.selectData == dayjs(e).format('YYYY-MM-DD'));
+    let dateList = data1.map(item => item.date);
+    let heartList = data1.map(item => item.heart);
+    let spo2List = data1.map(item => item.spo2);
+    let temList = data1.map(item => item.tem);
+    let option = {
+      title: `${new URLSearchParams(location.search).get('name')} 统计数据`,
+      dateList, heartList, spo2List, temList
+    }
+    setEchartsData(option);
+    setData(data1);
+  }
+
+  useEffect(() => {
+    getEcharts();
+  }, [echartsData]);
 
   return (
     <div className='w-full'>
@@ -87,6 +150,11 @@ export default function ElderData() {
         <span className='text-[#8dbeff] text-[16px] border-b border-[#8dbeff]'>返回</span>
       </div>
       <div className='w-full mt-[20px]'>
+        <DatePicker onChange={handleSearch}
+          className='w-[200px] mb-4'
+          format={'YYYY-MM-DD'}
+          defaultValue={dayjs(selectedDate, 'YYYY-MM-DD')}
+        />
         <div id='main' className='w-full h-[400px]'></div>
       </div>
     </div>

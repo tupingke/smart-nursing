@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Table, Button, message, Modal } from 'antd';
+import { Table, Button, message, Modal, Input } from 'antd';
 import { adminColumns, staffColumns } from './components/columns';
 import { getElderInfo, getElderInfoByAccounts, delElder } from '@/api/elder/index';
 import { getStaffs, putStaffInfo } from '@/api/staffs';
@@ -8,10 +8,13 @@ import { useAuthority } from '@/util/authority';
 import { useNavigate } from 'react-router-dom';
 
 export default function ElderInformation() {
+  const { Search } = Input;
   const navigate = useNavigate();
   const authority = useAuthority();
   const [loading, setLoading] = useState(true);
   const [elderInfo, setElderInfo] = useState([]);
+  const [list, setList] = useState([]);
+  const [keyword, setKeyword] = useState('');
   // 删除弹窗
   const [isModalDel, setIsModalDel] = useState(false);
   // 选择老人
@@ -103,12 +106,14 @@ export default function ElderInformation() {
     try {
       const res = await getElderInfo();
       if (res.code === 200 && res.message == 'success') {
-        let data = res.data.map(item => {
+        let list = res.data.map(item => {
           return {
             ...item,
             key: item.id
           }
         })
+        setList(list);
+        let data = list.filter(item => item.name.includes(keyword));
         setElderInfo(data);
         setLoading(false);
       }
@@ -125,7 +130,15 @@ export default function ElderInformation() {
     }
     const res = await getElderInfoByAccounts({ accounts: accounts });
     if (res.code === 200 && res.message == 'success') {
-      setElderInfo(res.data);
+      let list = res.data.map(item => {
+        return {
+          ...item,
+          key: item.id
+        }
+      })
+      setList(list);
+      let data = list.filter(item => item.name.includes(keyword));
+      setElderInfo(data);
       setLoading(false);
     }
   }
@@ -167,9 +180,20 @@ export default function ElderInformation() {
     }
   }
 
+  const handleInputSearch = (e) => {
+    setKeyword(e);
+    setElderInfo(list.filter(item => item.name.includes(e)));
+  }
+
   return (
     <div>
       <div className='w-full'>
+        <Search placeholder="请输入..."
+          onSearch={handleInputSearch}
+          enterButton
+          className='w-[200px] mr-6'
+          onClear={() => setKeyword('')}
+          allowClear />
         {
           authority && <Button
             type="primary"

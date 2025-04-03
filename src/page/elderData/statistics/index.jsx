@@ -1,12 +1,23 @@
 import React, { useState, useEffect } from 'react';
-import { Table, Button, message } from 'antd';
+import { Table, Button, message, DatePicker, Input } from 'antd';
 import { columns } from './components/columns';
-import { getElderData } from '@/api/elder';
+import { getElderData, getStaffElderData } from '@/api/elder';
+import { timestampToTime } from '@/util/timestampToTime';
+import { useAuthority } from '@/util/authority';
+import dayjs from 'dayjs';
+import { useNavigate } from 'react-router-dom';
 
 export default function ElderStatistics() {
+  const { Search } = Input;
+  const navigate = useNavigate();
   // 数据
   const [data, setData] = useState([]);
+  const [list, setList] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [keyword, setKeyword] = useState('');
+  const authority = useAuthority();
+  const [selectedDate, setSelectedDate] = useState(dayjs().format('YYYY-MM-DD'));
+
   const column = [
     ...columns,
     {
@@ -16,7 +27,7 @@ export default function ElderStatistics() {
       fixed: 'right',
       render: (_, record) => (
         <span>
-          <Button type="link" onClick={toData}>查看统计</Button>
+          <Button type="link" onClick={() => toData(record)}>查看统计</Button>
         </span>
       ),
     }
@@ -28,12 +39,16 @@ export default function ElderStatistics() {
     try {
       const res = await getElderData();
       if (res.code == 200 && res.message == 'success') {
-        let data = res.data.map(item => {
+        let list = res.data.map(item => {
           return {
             ...item,
-            key: item.date
+            selectData: timestampToTime(Number(item.date)).split(' ')[0],
+            date: timestampToTime(Number(item.date)).split(' ')[1],
+            key: item.id
           }
-        })
+        });
+        let data = list.filter(item => item.selectData == selectedDate);
+        setList(list);
         setData(data);
         setLoading(false);
       }
@@ -42,23 +57,80 @@ export default function ElderStatistics() {
     }
   };
 
+  // 获取数据【员工】
+  const getStaffList = async () => {
+    setLoading(true);
+    let accounts = JSON.parse(localStorage.getItem('user')).careElder.trim() || "";
+    if (accounts) {
+      accounts = accounts.split(',');
+    }
+    try {
+      const res = await getStaffElderData({ accounts: accounts });
+      if (res.code == 200 && res.message == 'success') {
+        let list = res.data.map(item => {
+          return {
+            ...item,
+            selectData: timestampToTime(Number(item.date)).split(' ')[0],
+            date: timestampToTime(Number(item.date)).split(' ')[1],
+            key: item.id
+          }
+        });
+        let data = list.filter(item => item.selectData == selectedDate);
+        setList(list);
+        setData(data);
+        setLoading(false);
+      }
+    } catch (error) {
+      message.error('获取数据失败');
+    }
+  };
+
+  const getData = () => {
+    if (authority) {
+      getList();
+    } else {
+      getStaffList();
+    }
+  }
+
+  // 初始化
   useEffect(() => {
-    getList();
-  }, []);
+    getData();
+  }, [authority]);
 
   // 页面跳转
-  const toData = () => {
+  const toData = (record) => {
     console.log("查看统计");
-    // navigate(`/elder/data?account=${record.account}&name=${record.name}`);
+    navigate(`/elder/data?account=${record.account}&name=${record.name}`);
   };
 
   // 刷新获取数据
   const refreshData = () => {
-    console.log('刷新列表');
+    getData();
   };
+
+  const handleSearch = (e) => {
+    setSelectedDate(dayjs(e).format('YYYY-MM-DD'));
+    setData(list.filter(item => item.selectData == dayjs(e).format('YYYY-MM-DD')));
+  }
+
+  const handleInputSearch = (e) => {
+    setData(list.filter(item => item.name.includes(e)));
+    setKeyword(e);
+  }
 
   return (
     <div>
+      <DatePicker onChange={handleSearch}
+        className='w-[200px] mr-6'
+        format={'YYYY-MM-DD'}
+        defaultValue={dayjs(selectedDate, 'YYYY-MM-DD')}
+      />
+      <Search placeholder="请输入..."
+        onSearch={handleInputSearch}
+        enterButton
+        className='w-[200px] mr-6'
+        allowClear />
       <Button
         type="primary"
         className='mb-6'

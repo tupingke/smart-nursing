@@ -1,10 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { Table, Button, message } from 'antd';
+import { Table, Button, message, Input } from 'antd';
 import { columns } from './components/colmuns';
 import { getDeviceInfo, getWebDeviceInfo } from '@/api/device/index';
 import { useNavigate } from 'react-router-dom';
 
 export default function Device() {
+    const { Search } = Input;
+    const [keyword, setKeyword] = useState('');
+    const [list, setList] = useState([]);
     const navigate = useNavigate();
     const [loading, setLoading] = useState(true);
     const [deivceInfo, setDeivceInfo] = useState([]);
@@ -36,7 +39,7 @@ export default function Device() {
             const res = await getDeviceInfo();
             const res1 = await getWebDeviceInfo();
             if (res1.message == 'success' && res.message == 'success') {
-                let data = res.data.map(item => {
+                let list = res.data.map(item => {
                     let match = res1.data.find(item1 => item.account === item1.account);
                     if (match) {
                         return {
@@ -46,6 +49,8 @@ export default function Device() {
                         };
                     }
                 }).filter(item => item !== undefined);
+                let data = list.filter(item => item.elderName.includes(keyword));
+                setList(list);
                 setDeivceInfo(data);
                 setLoading(false);
             }
@@ -58,9 +63,20 @@ export default function Device() {
         getList();
     }, []);
 
+    const handleInputSearch = (e) => {
+        setKeyword(e);
+        setDeivceInfo(list.filter(item => item.elderName.includes(e)));
+      }
+
     return (
         <div>
             <div className='w-full'>
+            <Search placeholder="请输入..."
+        onSearch={handleInputSearch}
+        enterButton
+        className='w-[200px] mr-6 mb-4'
+        onClear={() => setKeyword('')}
+        allowClear />
                 <Button
                     type="primary"
                     className='mb-6'

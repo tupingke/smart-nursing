@@ -1,9 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { Table, Modal } from 'antd';
+import { Table, Modal, Input } from 'antd';
 import { getFamily } from '@/api/family';
 import { columns } from '../components/columns';
 
 export default function Family() {
+  const { Search } = Input;
+  const [keyword, setKeyword] = useState('');
+  const [list, setList] = useState([]);
   const [loading, setLoading] = useState(true);
   const [data, setData] = useState([]);
   const [isShowModal, setIsShowModal] = useState(false);
@@ -18,12 +21,14 @@ export default function Family() {
     try {
       const res = await getFamily();
       if (res.code === 200 && res.message === 'success') {
-        let data = res.data.map(item => {
+        let list = res.data.map(item => {
           return {
             ...item,
             key: item.id
           }
         })
+        let data = list.filter(item => item.associatedOld.includes(keyword));
+        setList(list);
         setData(data);
         setLoading(false);
       }
@@ -31,6 +36,11 @@ export default function Family() {
       console.error(error);
     }
   };
+
+  const handleInputSearch = (e) => {
+    setKeyword(e);
+    setData(list.filter(item => item.associatedOld.includes(e)));
+  }
 
   return (
     <div>
@@ -46,7 +56,12 @@ export default function Family() {
           密码已重置为用户电话后六位
         </div>
       </Modal>
-
+      <Search placeholder="请输入..."
+        onSearch={handleInputSearch}
+        enterButton
+        className='w-[200px] mr-6 mb-4'
+        onClear={() => setKeyword('')}
+        allowClear />
       <Table
         columns={columns(setIsShowModal)}
         dataSource={data}
