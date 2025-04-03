@@ -100,6 +100,9 @@ __webpack_require__.r(__webpack_exports__);
 var components
 try {
   components = {
+    uSearch: function () {
+      return __webpack_require__.e(/*! import() | uni_modules/vk-uview-ui/components/u-search/u-search */ "uni_modules/vk-uview-ui/components/u-search/u-search").then(__webpack_require__.bind(null, /*! @/uni_modules/vk-uview-ui/components/u-search/u-search.vue */ 333))
+    },
     uTable: function () {
       return __webpack_require__.e(/*! import() | uni_modules/vk-uview-ui/components/u-table/u-table */ "uni_modules/vk-uview-ui/components/u-table/u-table").then(__webpack_require__.bind(null, /*! @/uni_modules/vk-uview-ui/components/u-table/u-table.vue */ 224))
     },
@@ -114,6 +117,9 @@ try {
     },
     uEmpty: function () {
       return __webpack_require__.e(/*! import() | uni_modules/vk-uview-ui/components/u-empty/u-empty */ "uni_modules/vk-uview-ui/components/u-empty/u-empty").then(__webpack_require__.bind(null, /*! @/uni_modules/vk-uview-ui/components/u-empty/u-empty.vue */ 210))
+    },
+    uCalendar: function () {
+      return __webpack_require__.e(/*! import() | uni_modules/vk-uview-ui/components/u-calendar/u-calendar */ "uni_modules/vk-uview-ui/components/u-calendar/u-calendar").then(__webpack_require__.bind(null, /*! @/uni_modules/vk-uview-ui/components/u-calendar/u-calendar.vue */ 317))
     },
   }
 } catch (e) {
@@ -139,7 +145,7 @@ var render = function () {
   var _c = _vm._self._c || _h
   var g0 = _vm.state.list.length
   var l0 = g0
-    ? _vm.__map(_vm.state.list, function (item, index) {
+    ? _vm.__map(_vm.state.searchList, function (item, index) {
         var $orig = _vm.__get_orig(item)
         var m0 = Number(item.fallStatus)
         return {
@@ -149,6 +155,14 @@ var render = function () {
       })
     : null
   var g1 = _vm.state.list.length
+  if (!_vm._isMounted) {
+    _vm.e0 = function ($event) {
+      _vm.state.show = true
+    }
+    _vm.e1 = function (e) {
+      return _vm.search(e)
+    }
+  }
   _vm.$mp.data = Object.assign(
     {},
     {
@@ -194,40 +208,28 @@ __webpack_require__.r(__webpack_exports__);
 "use strict";
 /* WEBPACK VAR INJECTION */(function(uni) {
 
+var _interopRequireDefault = __webpack_require__(/*! @babel/runtime/helpers/interopRequireDefault */ 4);
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
 exports.default = void 0;
+var _defineProperty2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/defineProperty */ 11));
 var _request = __webpack_require__(/*! ../../../util/request */ 73);
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
-//
+var _dateUtil = __webpack_require__(/*! ../../../util/dateUtil */ 295);
+function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); enumerableOnly && (symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; })), keys.push.apply(keys, symbols); } return keys; }
+function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = null != arguments[i] ? arguments[i] : {}; i % 2 ? ownKeys(Object(source), !0).forEach(function (key) { (0, _defineProperty2.default)(target, key, source[key]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)) : ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } return target; }
 var _default = {
   data: function data() {
     return {
       state: {
-        list: []
+        list: [],
+        searchList: [],
+        show: false,
+        date: new Date().toLocaleDateString('zh-CN', {
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit'
+        }).replace(/\//g, '-')
       }
     };
   },
@@ -241,7 +243,21 @@ var _default = {
         accounts: [uni.getStorageSync('account')]
       };
       (0, _request.post)('/elder/data/find/accounts', param).then(function (res) {
-        _this.state.list = res.data;
+        _this.state.list = res.data.map(function (item) {
+          return _objectSpread(_objectSpread({}, item), {}, {
+            selectData: (0, _dateUtil.timestampToTime)(Number(item.date)).split(' ')[0],
+            date: (0, _dateUtil.timestampToTime)(Number(item.date)).split(' ')[1]
+          });
+        });
+        _this.state.searchList = _this.state.list.filter(function (item) {
+          return item.selectData == _this.state.date;
+        });
+      });
+    },
+    search: function search(e) {
+      this.state.date = e.result;
+      this.state.searchList = this.state.list.filter(function (item) {
+        return item.selectData == e.result;
       });
     }
   }

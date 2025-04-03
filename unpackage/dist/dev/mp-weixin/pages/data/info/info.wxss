@@ -24,9 +24,26 @@
 /* 垂直间距 */
 /* 透明度 */
 /* 文章场景相关 */
-.my-empty.data-v-3225fdfa {
+.my-info.data-v-3225fdfa {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.my-info .my-empty.data-v-3225fdfa {
   width: 100%;
   height: 100%;
   margin-top: 50%;
+}
+.my-info .my-table.data-v-3225fdfa {
+  width: 100%;
+  height: 100%;
+}
+.my-info .my-search.data-v-3225fdfa {
+  width: 60%;
+  height: 80rpx;
+  margin-top: 30rpx;
+  margin-bottom: 30rpx;
 }
 
