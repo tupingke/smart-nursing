@@ -16,7 +16,7 @@ export default function ElderStatistics() {
       fixed: 'right',
       render: (_, record) => (
         <span>
-          <Button type="link" onClick={() => toData(record)}>查看详情</Button>
+          <Button type="link" onClick={toData}>查看统计</Button>
         </span>
       ),
     }
@@ -47,14 +47,14 @@ export default function ElderStatistics() {
   }, []);
 
   // 页面跳转
-  const toData = (record) => {
-    console.log(record);
+  const toData = () => {
+    console.log("查看统计");
     // navigate(`/elder/data?account=${record.account}&name=${record.name}`);
   };
 
   // 刷新获取数据
   const refreshData = () => {
-    console.log('刷新获取数据');
+    console.log('刷新列表');
   };
 
   return (
@@ -63,7 +63,7 @@ export default function ElderStatistics() {
         type="primary"
         className='mb-6'
         onClick={refreshData}>
-        刷新获取数据
+        刷新列表
       </Button>
       <Table
         columns={column}
