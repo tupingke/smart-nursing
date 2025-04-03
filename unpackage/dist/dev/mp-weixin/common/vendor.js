@@ -15035,6 +15035,7 @@ Object.defineProperty(exports, "__esModule", {
 exports.subscribeData = exports.getLatestData = exports.disconnectMQTT = exports.connectMQTT = void 0;
 var _defineProperty2 = _interopRequireDefault(__webpack_require__(/*! @babel/runtime/helpers/defineProperty */ 11));
 var _mqtt = _interopRequireDefault(__webpack_require__(/*! ./mqtt.js */ 82));
+var _request = __webpack_require__(/*! ./request.js */ 73);
 function ownKeys(object, enumerableOnly) { var keys = Object.keys(object); if (Object.getOwnPropertySymbols) { var symbols = Object.getOwnPropertySymbols(object); enumerableOnly && (symbols = symbols.filter(function (sym) { return Object.getOwnPropertyDescriptor(object, sym).enumerable; })), keys.push.apply(keys, symbols); } return keys; }
 function _objectSpread(target) { for (var i = 1; i < arguments.length; i++) { var source = null != arguments[i] ? arguments[i] : {}; i % 2 ? ownKeys(Object(source), !0).forEach(function (key) { (0, _defineProperty2.default)(target, key, source[key]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)) : ownKeys(Object(source)).forEach(function (key) { Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key)); }); } return target; }
 var aliyunOpt = __webpack_require__(/*! ../util/aliyun/aliyun_connect.js */ 83);
@@ -15045,6 +15046,20 @@ var dataStore = {
   tem: null,
   sp02: null,
   fall_status: null
+};
+var user = uni.getStorageSync("user");
+var sendToDataBase = function sendToDataBase(data) {
+  var date = Date.parse(new Date());
+  var form = {
+    date: date,
+    name: user.associatedOld,
+    account: user.account,
+    heart: data.heart,
+    spo2: data.spo2,
+    tem: data.tem,
+    fallStatus: data.fall_statu
+  };
+  (0, _request.post)('/elder/data', form);
 };
 
 // 触发所有监听回调
@@ -15100,6 +15115,7 @@ var connectMQTT = function connectMQTT() {
       client.subscribe(aliyunInfo.subTopic, function (err) {
         if (!err) {
           console.log("订阅成功:");
+          console.log(aliyunInfo.subTopic);
         } else {
           console.error("订阅失败:", err);
         }
@@ -15109,9 +15125,10 @@ var connectMQTT = function connectMQTT() {
     client.on("message", function (topic, payload) {
       try {
         var data = JSON.parse(payload.toString());
-        // console.log("收到数据:", data);
+        console.log("收到数据:", data);
         uni.setStorageSync("deviceParams", data);
         if (data.params && data.params.fall_statu) {
+          sendToDataBase(data.params);
           console.log("监测到异常");
           uni.showModal({
             title: '检测到跌倒',
@@ -28986,14 +29003,7 @@ function binb2hex(binarray) {
 /* 187 */,
 /* 188 */,
 /* 189 */,
-/* 190 */,
-/* 191 */,
-/* 192 */,
-/* 193 */,
-/* 194 */,
-/* 195 */,
-/* 196 */,
-/* 197 */
+/* 190 */
 /*!**************************************************************************************!*\
   !*** E:/graduationProject/code/myWxApp/uni_modules/vk-uview-ui/libs/util/emitter.js ***!
   \**************************************************************************************/
@@ -29063,7 +29073,7 @@ var _default = {
 exports.default = _default;
 
 /***/ }),
-/* 198 */
+/* 191 */
 /*!**********************************************************************************************!*\
   !*** E:/graduationProject/code/myWxApp/uni_modules/vk-uview-ui/libs/util/async-validator.js ***!
   \**********************************************************************************************/
@@ -30241,10 +30251,10 @@ Schema.warning = warning;
 Schema.messages = messages;
 var _default = Schema;
 exports.default = _default;
-/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./../../../../../../../university software/AThreeRenJiJiaoHu/HBuilderX/HBuilderX/plugins/uniapp-cli/node_modules/node-libs-browser/mock/process.js */ 199)))
+/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./../../../../../../../university software/AThreeRenJiJiaoHu/HBuilderX/HBuilderX/plugins/uniapp-cli/node_modules/node-libs-browser/mock/process.js */ 192)))
 
 /***/ }),
-/* 199 */
+/* 192 */
 /*!********************************************************!*\
   !*** ./node_modules/node-libs-browser/mock/process.js ***!
   \********************************************************/
@@ -30275,7 +30285,7 @@ exports.binding = function (name) {
     var path;
     exports.cwd = function () { return cwd };
     exports.chdir = function (dir) {
-        if (!path) path = __webpack_require__(/*! path */ 200);
+        if (!path) path = __webpack_require__(/*! path */ 193);
         cwd = path.resolve(dir, cwd);
     };
 })();
@@ -30288,7 +30298,7 @@ exports.features = {};
 
 
 /***/ }),
-/* 200 */
+/* 193 */
 /*!***********************************************!*\
   !*** ./node_modules/path-browserify/index.js ***!
   \***********************************************/
@@ -30598,7 +30608,7 @@ var substr = 'ab'.substr(-1) === 'b'
     }
 ;
 
-/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./../node-libs-browser/mock/process.js */ 199)))
+/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./../node-libs-browser/mock/process.js */ 192)))
 
 /***/ })
 ]]);

@@ -1,4 +1,5 @@
-import mqtt from './mqtt.js'
+import mqtt from './mqtt.js';
+import { post } from './request.js';
 const aliyunOpt = require('../util/aliyun/aliyun_connect.js');
 
 let client = null;
@@ -9,6 +10,22 @@ let dataStore = {
     sp02: null,
     fall_status: null
 };
+
+let user = uni.getStorageSync("user");
+
+const sendToDataBase = (data) => {
+    let date = Date.parse(new Date());
+    let form = {
+        date: date,
+        name: user.associatedOld,
+        account: user.account,
+        heart: data.heart,
+        spo2: data.spo2,
+        tem: data.tem,
+        fallStatus: data.fall_statu
+    }
+    post('/elder/data', form)
+}
 
 // 触发所有监听回调
 const notifyListeners = () => {
@@ -65,6 +82,7 @@ export const connectMQTT = () => {
             client.subscribe(aliyunInfo.subTopic, (err) => {
                 if (!err) {
                     console.log("订阅成功:");
+                    console.log(aliyunInfo.subTopic);
                 } else {
                     console.error("订阅失败:", err);
                 }
@@ -75,16 +93,17 @@ export const connectMQTT = () => {
         client.on("message", (topic, payload) => {
             try {
                 let data = JSON.parse(payload.toString());
-                // console.log("收到数据:", data);
+                console.log("收到数据:", data);
                 uni.setStorageSync("deviceParams", data);
                 if (data.params && data.params.fall_statu) {
+                    sendToDataBase(data.params)
                     console.log("监测到异常");
                     uni.showModal({
                         title: '检测到跌倒',
                         content: '检测到异常',
                         showCancel: false,
                         duration: 3000
-                      });
+                    });
                 }
                 dataStore = { ...dataStore, ...data }; // 更新数据
                 notifyListeners();

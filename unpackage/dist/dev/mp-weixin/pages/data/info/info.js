@@ -113,7 +113,7 @@ try {
       return __webpack_require__.e(/*! import() | uni_modules/vk-uview-ui/components/u-td/u-td */ "uni_modules/vk-uview-ui/components/u-td/u-td").then(__webpack_require__.bind(null, /*! @/uni_modules/vk-uview-ui/components/u-td/u-td.vue */ 245))
     },
     uEmpty: function () {
-      return __webpack_require__.e(/*! import() | uni_modules/vk-uview-ui/components/u-empty/u-empty */ "uni_modules/vk-uview-ui/components/u-empty/u-empty").then(__webpack_require__.bind(null, /*! @/uni_modules/vk-uview-ui/components/u-empty/u-empty.vue */ 217))
+      return __webpack_require__.e(/*! import() | uni_modules/vk-uview-ui/components/u-empty/u-empty */ "uni_modules/vk-uview-ui/components/u-empty/u-empty").then(__webpack_require__.bind(null, /*! @/uni_modules/vk-uview-ui/components/u-empty/u-empty.vue */ 210))
     },
   }
 } catch (e) {

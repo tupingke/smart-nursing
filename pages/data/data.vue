@@ -58,9 +58,9 @@ export default {
 	onShow() {
 		this.state.isLogin = uni.getStorageSync("isLogin");
 		let params = uni.getStorageSync("deviceParams");
-		this.state.form.heart.info = params.params.heart || '--';
-		this.state.form.spo2.info = params.params.spo2 || '--';
-		this.state.form.fall.info = params.params.fall_statu ? '异常' : '正常';
+		this.state.form.heart.info = params.params?.heart || '--';
+		this.state.form.spo2.info = params.params?.spo2 || '--';
+		this.state.form.fall.info = params.params?.fall_statu ? '异常' : '正常';
 		if (!this.state.isLogin) {
 			uni.showToast({
 				title: '请先登录',
@@ -79,26 +79,26 @@ export default {
 	created() {
 		this.state.isLogin = uni.getStorageSync("isLogin");
 		let params = uni.getStorageSync("deviceParams");
-		this.state.form.heart.info = params.params.heart || '--';
-		this.state.form.spo2.info = params.params.spo2 || '--';
-		this.state.form.fall.info = params.params.fall_statu ? '异常' : '正常';
+		this.state.form.heart.info = params.params?.heart || '--';
+		this.state.form.spo2.info = params.params?.spo2 || '--';
+		this.state.form.fall.info = params.params?.fall_statu ? '异常' : '正常';
 		// 订阅 MQTT 数据更新
 		subscribeData(() => {
 			const latestData = getLatestData();
 			// console.log("MQTT 数据更新:", latestData);
 			if (latestData) {
-				this.state.form.heart.info = latestData.params.heart || '--';
-				this.state.form.spo2.info = latestData.params.spo2 || '--';
-				this.state.form.fall.info = latestData.params.fall_statu ? '异常' : '正常';
+				this.state.form.heart.info = latestData.params?.heart || '--';
+				this.state.form.spo2.info = latestData.params?.spo2 || '--';
+				this.state.form.fall.info = latestData.params?.fall_statu ? '异常' : '正常';
 			}
 		});
 
 		// 立即获取一次最新数据
 		const latestData = getLatestData();
 		if (latestData) {
-			this.state.form.heart.info = latestData.heart || '--';
-			this.state.form.spo2.info = latestData.sp02 || '--';
-			this.state.form.fall.info = latestData.fall_status ? '异常' : '正常';
+			this.state.form.heart.info = latestData?.heart || '--';
+			this.state.form.spo2.info = latestData?.sp02 || '--';
+			this.state.form.fall.info = latestData?.fall_status ? '异常' : '正常';
 		}
 	},
 	methods: {

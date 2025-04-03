@@ -70,11 +70,12 @@ var _default = {
     };
   },
   onShow: function onShow() {
+    var _params$params, _params$params2, _params$params3;
     this.state.isLogin = uni.getStorageSync("isLogin");
     var params = uni.getStorageSync("deviceParams");
-    this.state.form.heart.info = params.params.heart || '--';
-    this.state.form.spo2.info = params.params.spo2 || '--';
-    this.state.form.fall.info = params.params.fall_statu ? '异常' : '正常';
+    this.state.form.heart.info = ((_params$params = params.params) === null || _params$params === void 0 ? void 0 : _params$params.heart) || '--';
+    this.state.form.spo2.info = ((_params$params2 = params.params) === null || _params$params2 === void 0 ? void 0 : _params$params2.spo2) || '--';
+    this.state.form.fall.info = (_params$params3 = params.params) !== null && _params$params3 !== void 0 && _params$params3.fall_statu ? '异常' : '正常';
     if (!this.state.isLogin) {
       uni.showToast({
         title: '请先登录',
@@ -91,29 +92,33 @@ var _default = {
     }
   },
   created: function created() {
-    var _this = this;
+    var _params$params4,
+      _params$params5,
+      _params$params6,
+      _this = this;
     this.state.isLogin = uni.getStorageSync("isLogin");
     var params = uni.getStorageSync("deviceParams");
-    this.state.form.heart.info = params.params.heart || '--';
-    this.state.form.spo2.info = params.params.spo2 || '--';
-    this.state.form.fall.info = params.params.fall_statu ? '异常' : '正常';
+    this.state.form.heart.info = ((_params$params4 = params.params) === null || _params$params4 === void 0 ? void 0 : _params$params4.heart) || '--';
+    this.state.form.spo2.info = ((_params$params5 = params.params) === null || _params$params5 === void 0 ? void 0 : _params$params5.spo2) || '--';
+    this.state.form.fall.info = (_params$params6 = params.params) !== null && _params$params6 !== void 0 && _params$params6.fall_statu ? '异常' : '正常';
     // 订阅 MQTT 数据更新
     (0, _link.subscribeData)(function () {
       var latestData = (0, _link.getLatestData)();
       // console.log("MQTT 数据更新:", latestData);
       if (latestData) {
-        _this.state.form.heart.info = latestData.params.heart || '--';
-        _this.state.form.spo2.info = latestData.params.spo2 || '--';
-        _this.state.form.fall.info = latestData.params.fall_statu ? '异常' : '正常';
+        var _latestData$params, _latestData$params2, _latestData$params3;
+        _this.state.form.heart.info = ((_latestData$params = latestData.params) === null || _latestData$params === void 0 ? void 0 : _latestData$params.heart) || '--';
+        _this.state.form.spo2.info = ((_latestData$params2 = latestData.params) === null || _latestData$params2 === void 0 ? void 0 : _latestData$params2.spo2) || '--';
+        _this.state.form.fall.info = (_latestData$params3 = latestData.params) !== null && _latestData$params3 !== void 0 && _latestData$params3.fall_statu ? '异常' : '正常';
       }
     });
 
     // 立即获取一次最新数据
     var latestData = (0, _link.getLatestData)();
     if (latestData) {
-      this.state.form.heart.info = latestData.heart || '--';
-      this.state.form.spo2.info = latestData.sp02 || '--';
-      this.state.form.fall.info = latestData.fall_status ? '异常' : '正常';
+      this.state.form.heart.info = (latestData === null || latestData === void 0 ? void 0 : latestData.heart) || '--';
+      this.state.form.spo2.info = (latestData === null || latestData === void 0 ? void 0 : latestData.sp02) || '--';
+      this.state.form.fall.info = latestData !== null && latestData !== void 0 && latestData.fall_status ? '异常' : '正常';
     }
   },
   methods: {

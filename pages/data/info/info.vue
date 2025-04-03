@@ -10,9 +10,9 @@
 			</u-tr>
 			<u-tr v-for="(item, index) in state.list" :key="index">
 				<u-td style="width: 20%;">{{ item.date || '' }}</u-td>
-				<u-td style="width: 20%;">{{ item.minHeart || '' }}/{{ item.maxHeart || '' }}</u-td>
-				<u-td style="width: 20%;">{{ item.minSpo2 || '' }}/{{ item.maxSpo2 || '' }}(%)</u-td>
-				<u-td style="width: 20%;">{{ item.minTem || '' }}/{{ item.maxTem || '' }}(℃)</u-td>
+				<u-td style="width: 20%;">{{ item.heart || '' }}</u-td>
+				<u-td style="width: 20%;">{{ item.spo2 || '' }}(%)</u-td>
+				<u-td style="width: 20%;">{{ item.tem || '' }}(℃)</u-td>
 				<u-td style="width: 20%;">{{ Number(item.fallStatus) ? '摔倒' : '正常' }}</u-td>
 			</u-tr>
 		</u-table>
