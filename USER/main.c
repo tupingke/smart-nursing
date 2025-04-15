@@ -45,8 +45,8 @@ int main(void)
 	MPU6050_Init();
 	
 	printf("AT+RST\r\n");//复位
-	DELAYClass.DelayMs(10000);
-	printf("ATE0\r\n");//关闭回显
+//	DELAYClass.DelayMs(10000);
+//	printf("ATE0\r\n");//关闭回显
 	DELAYClass.DelayMs(10000);
 	printf("AT+CWMODE=1\r\n");//设置双模式
 	DELAYClass.DelayMs(10000);
@@ -54,14 +54,17 @@ int main(void)
 	DELAYClass.DelayMs(30000);
 	printf("AT+MQTTUSERCFG=0,1,\"%s\",\"%s\",\"%s\",0,0,\"\"\r\n",CLIENTID,USERNAME,PASSWORD);//设置MQTT的username和password
 	DELAYClass.DelayMs(10000);
-	printf("AT+MQTTCONN=0,\"%s\",1883,0\r\n",DOMAINNAME);//设置域名
+	printf("AT+MQTTCLIENTID=0,\"%s\"\r\n",CLIENTID);//配置 MQTT 客户端 ID
 	DELAYClass.DelayMs(10000);
-	printf("AT+MQTTSUB=0,\"/sys/%s/%s/thing/service/propert/set\",0\r\n",PRODUCTID,DEVICENAME);//订阅MQTT主题
-	
-	BEEP_On();
+	printf("AT+MQTTCONN=0,\"%s\",1883,1\r\n",DOMAINNAME);//设置域名
 	DELAYClass.DelayMs(10000);
-	BEEP_Off();
-	
+//	printf("AT+MQTTSUB=0,\"/sys/%s/%s/thing/service/propert/set\",0\r\n",PRODUCTID,DEVICENAME);//订阅MQTT主题
+	printf("AT+MQTTSUB=0,\"/sys/%s/%s/user/get\",0\r\n",PRODUCTID,DEVICENAME);
+
+//	BEEP_On();
+//	DELAYClass.DelayMs(10000);
+//	BEEP_Off();
+//	
 	un_min=0x3FFFF;
 	un_max=0;
 	
@@ -92,7 +95,14 @@ int main(void)
 	  fall_status = checkFall(gyro, acce);
 		     if (fall_status == 1) {
             num = 0;
-            BEEP_On();printf("AT+MQTTPUB=0,\"/sys/%s/%s/thing/event/property/post\",\"{\\\"params\\\":{\\\"fall_statu\\\":%d\\}\\,\\\"version\\\":\\\"1.0.0\\\"}\",0,0\r\n",PRODUCTID,DEVICENAME,fall_status);
+            BEEP_On();
+//					 printf("AT+MQTTPUB=0,\"/sys/%s/%s/thing/event/property/post\",\"{\\\"params\\\":{\\\"fall_statu\\\":%d\\}\\,\\\"version\\\":\\\"1.0.0\\\"}\",0,0\r\n",PRODUCTID,DEVICENAME,fall_status);
+					 printf("AT+MQTTPUB=0,\"/k15zeWeY7Cm/mqtt_stm32/user/ESP828266DUAN\",\"{\\\"tem\\\":%.2f\\,\\\"heart\\\":%d\\,\\\"spo2\\\":%d\\,\\\"fall_statu\\\":%d}\",1,0\r\n", tem, dis_hr, dis_spo2, fall_status);
+
+//					printf("AT+MQTTPUB=0,\"/k15zeWeY7Cm/mqtt_stm32/user/ESP828266DUAN\",\"{\\\"params\\\":{\\\"tem\\\":%.2f,\\\"heart\\\":%d,\\\"spo2\\\":%d,\\\"fall_statu\\\":%d},\\\"version\\\":\\\"1.0.0\\\"}\",0,0\r\n", tem, dis_hr, dis_spo2, fall_status);
+
+
+
         } else {
             if (num < 10) {
                 num++;
@@ -154,7 +164,12 @@ int main(void)
 
 //		printf("\r温度:%.2f \n 心率= %d BPM 血氧= %d \r\n",tem,dis_hr,dis_spo2);
 //		printf("摔倒状态：%d \r\n", fall_status);
-		printf("AT+MQTTPUB=0,\"/sys/%s/%s/thing/event/property/post\",\"{\\\"params\\\":{\\\"tem\\\":%.2f\\,\\\"heart\\\":%d\\,\\\"spo2\\\":%d\\}\\,\\\"version\\\":\\\"1.0.0\\\"}\",0,0\r\n",PRODUCTID,DEVICENAME,tem,dis_hr,dis_spo2);
+//		printf("AT+MQTTPUB=0,\"/sys/%s/%s/thing/event/property/post\",\"{\\\"params\\\":{\\\"tem\\\":%.2f\\,\\\"heart\\\":%d\\,\\\"spo2\\\":%d\\}\\,\\\"version\\\":\\\"1.0.0\\\"}\",0,0\r\n",PRODUCTID,DEVICENAME,tem,dis_hr,dis_spo2);
+		printf("AT+MQTTPUB=0,\"/k15zeWeY7Cm/mqtt_stm32/user/ESP828266DUAN\",\"{\\\"tem\\\":%.2f\\,\\\"heart\\\":%d\\,\\\"spo2\\\":%d\\,\\\"fall_statu\\\":%d}\",1,0\r\n", tem, dis_hr, dis_spo2, fall_status);
+
+//		printf("AT+MQTTPUB=0,\"/k15zeWeY7Cm/mqtt_stm32/user/ESP828266DUAN\",\"{\\\"params\\\":{\\\"tem\\\":%.2f,\\\"heart\\\":%d,\\\"spo2\\\":%d,\\\"fall_statu\\\":%d},\\\"version\\\":\\\"1.0.0\\\"}\",1,0\r\n", tem, dis_hr, dis_spo2, fall_status);
+
+
 
 	}
 }

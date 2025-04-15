@@ -691,7 +691,7 @@ I (.\FWLIB\stm32f10x_tim.h)(0x66D18276)
 I (.\FWLIB\stm32f10x_usart.h)(0x66D18276)
 I (.\FWLIB\stm32f10x_wwdg.h)(0x66D18276)
 I (.\FWLIB\misc.h)(0x66D18275)
-F (.\USER\main.c)(0x67C080E7)(-c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I.\CMSIS -I.\FWLIB -I.\STARTUP -I.\APP -I.\APP\beep -I.\USER -I.\System -I.\APP\ds18b20 -I.\APP\MAX30102 -I.\APP\iic -I.\APP\mpu6050-I E:\graduationProject\code\KeilProjectMQTT\RTE-I "D:\Apps\keil software\Keil\STM32F1xx_DFP\2.4.0"-I "D:\Apps\keil software\ARM\CMSIS\Include"-D__UVISION_VERSION="514" -DSTM32F10X_MD -DUSE_STDPERIPH_DRIVER -DSTM32F10X_MD-o .\objects\main.o --omf_browse .\objects\main.crf --depend .\objects\main.d)
+F (.\USER\main.c)(0x67FE6467)(-c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I.\CMSIS -I.\FWLIB -I.\STARTUP -I.\APP -I.\APP\beep -I.\USER -I.\System -I.\APP\ds18b20 -I.\APP\MAX30102 -I.\APP\iic -I.\APP\mpu6050-I E:\graduationProject\code\KeilProjectMQTT\RTE-I "D:\Apps\keil software\Keil\STM32F1xx_DFP\2.4.0"-I "D:\Apps\keil software\ARM\CMSIS\Include"-D__UVISION_VERSION="514" -DSTM32F10X_MD -DUSE_STDPERIPH_DRIVER -DSTM32F10X_MD-o .\objects\main.o --omf_browse .\objects\main.crf --depend .\objects\main.d)
 I (USER\main.h)(0x678149F2)
 I (.\CMSIS\stm32f10x.h)(0x67724EA1)
 I (.\CMSIS\core_cm3.h)(0x66D18275)
@@ -980,7 +980,7 @@ I (.\APP\ds18b20\DS18B20.h)(0x6772813A)
 I (.\APP\MAX30102\max30102.h)(0x677FDE10)
 I (.\APP\mpu6050\MPU6050.h)(0x678B767B)
 I (.\APP\iic\IIC.h)(0x67723EE0)
-F (.\APP\mpu6050\mpu6050.c)(0x678B834C)(-c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I.\CMSIS -I.\FWLIB -I.\STARTUP -I.\APP -I.\APP\beep -I.\USER -I.\System -I.\APP\ds18b20 -I.\APP\MAX30102 -I.\APP\iic -I.\APP\mpu6050-I E:\graduationProject\code\KeilProjectMQTT\RTE-I "D:\Apps\keil software\Keil\STM32F1xx_DFP\2.4.0"-I "D:\Apps\keil software\ARM\CMSIS\Include"-D__UVISION_VERSION="514" -DSTM32F10X_MD -DUSE_STDPERIPH_DRIVER -DSTM32F10X_MD-o .\objects\mpu6050.o --omf_browse .\objects\mpu6050.crf --depend .\objects\mpu6050.d)
+F (.\APP\mpu6050\mpu6050.c)(0x67CED54C)(-c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I.\CMSIS -I.\FWLIB -I.\STARTUP -I.\APP -I.\APP\beep -I.\USER -I.\System -I.\APP\ds18b20 -I.\APP\MAX30102 -I.\APP\iic -I.\APP\mpu6050-I E:\graduationProject\code\KeilProjectMQTT\RTE-I "D:\Apps\keil software\Keil\STM32F1xx_DFP\2.4.0"-I "D:\Apps\keil software\ARM\CMSIS\Include"-D__UVISION_VERSION="514" -DSTM32F10X_MD -DUSE_STDPERIPH_DRIVER -DSTM32F10X_MD-o .\objects\mpu6050.o --omf_browse .\objects\mpu6050.crf --depend .\objects\mpu6050.d)
 I (.\USER\main.h)(0x678149F2)
 I (.\CMSIS\stm32f10x.h)(0x67724EA1)
 I (.\CMSIS\core_cm3.h)(0x66D18275)
