@@ -15089,7 +15089,7 @@ var connectMQTT = function connectMQTT() {
       deviceName: deviceData.deviceName,
       deviceSecret: deviceData.deviceKey,
       regionId: 'cn-shanghai',
-      pubTopic: "/k15zeWeY7Cm/".concat(deviceData.deviceName, "/user/wxDUAN"),
+      // pubTopic: `/k15zeWeY7Cm/${deviceData.deviceName}/user/wxDUAN`,
       subTopic: "/k15zeWeY7Cm/".concat(deviceData.deviceName, "/user/get")
     };
     var clientOpt = aliyunOpt.getAliyunIotMqttClient({
@@ -15123,12 +15123,13 @@ var connectMQTT = function connectMQTT() {
       resolve();
     });
     client.on("message", function (topic, payload) {
+      // console.log("收到消息:", topic, payload);
       try {
         var data = JSON.parse(payload.toString());
         console.log("收到数据:", data);
         uni.setStorageSync("deviceParams", data);
-        if (data.params && data.params.fall_statu) {
-          sendToDataBase(data.params);
+        if (data && data.fall_statu) {
+          sendToDataBase(data);
           console.log("监测到异常");
           uni.showModal({
             title: '检测到跌倒',
@@ -28954,7 +28955,40 @@ function binb2hex(binarray) {
 /* 138 */,
 /* 139 */,
 /* 140 */,
-/* 141 */,
+/* 141 */
+/*!**********************************************************!*\
+  !*** E:/graduationProject/code/myWxApp/util/dateUtil.js ***!
+  \**********************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports.timestampToTime = timestampToTime;
+function timestampToTime(timestamp) {
+  var format = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 'yyyy-MM-dd HH:mm:ss';
+  var date = new Date(timestamp);
+  var year = date.getFullYear(); // 年
+  var month = date.getMonth() + 1; // 月（getMonth() 返回的是从0开始的月份）
+  var day = date.getDate(); // 日
+  var hours = date.getHours(); // 小时
+  var minutes = date.getMinutes(); // 分钟
+  var seconds = date.getSeconds(); // 秒
+
+  // 格式化函数，用于补零
+  function padZero(value) {
+    return value < 10 ? "0".concat(value) : value;
+  }
+
+  // 替换格式字符串中的占位符
+  return format.replace('yyyy', year).replace('MM', padZero(month)).replace('dd', padZero(day)).replace('HH', padZero(hours)).replace('mm', padZero(minutes)).replace('ss', padZero(seconds));
+}
+
+/***/ }),
 /* 142 */,
 /* 143 */,
 /* 144 */,
@@ -29003,7 +29037,8 @@ function binb2hex(binarray) {
 /* 187 */,
 /* 188 */,
 /* 189 */,
-/* 190 */
+/* 190 */,
+/* 191 */
 /*!**************************************************************************************!*\
   !*** E:/graduationProject/code/myWxApp/uni_modules/vk-uview-ui/libs/util/emitter.js ***!
   \**************************************************************************************/
@@ -29073,7 +29108,7 @@ var _default = {
 exports.default = _default;
 
 /***/ }),
-/* 191 */
+/* 192 */
 /*!**********************************************************************************************!*\
   !*** E:/graduationProject/code/myWxApp/uni_modules/vk-uview-ui/libs/util/async-validator.js ***!
   \**********************************************************************************************/
@@ -30251,10 +30286,10 @@ Schema.warning = warning;
 Schema.messages = messages;
 var _default = Schema;
 exports.default = _default;
-/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./../../../../../../../university software/AThreeRenJiJiaoHu/HBuilderX/HBuilderX/plugins/uniapp-cli/node_modules/node-libs-browser/mock/process.js */ 192)))
+/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./../../../../../../../university software/AThreeRenJiJiaoHu/HBuilderX/HBuilderX/plugins/uniapp-cli/node_modules/node-libs-browser/mock/process.js */ 193)))
 
 /***/ }),
-/* 192 */
+/* 193 */
 /*!********************************************************!*\
   !*** ./node_modules/node-libs-browser/mock/process.js ***!
   \********************************************************/
@@ -30285,7 +30320,7 @@ exports.binding = function (name) {
     var path;
     exports.cwd = function () { return cwd };
     exports.chdir = function (dir) {
-        if (!path) path = __webpack_require__(/*! path */ 193);
+        if (!path) path = __webpack_require__(/*! path */ 194);
         cwd = path.resolve(dir, cwd);
     };
 })();
@@ -30298,7 +30333,7 @@ exports.features = {};
 
 
 /***/ }),
-/* 193 */
+/* 194 */
 /*!***********************************************!*\
   !*** ./node_modules/path-browserify/index.js ***!
   \***********************************************/
@@ -30608,142 +30643,7 @@ var substr = 'ab'.substr(-1) === 'b'
     }
 ;
 
-/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./../node-libs-browser/mock/process.js */ 192)))
-
-/***/ }),
-/* 194 */,
-/* 195 */,
-/* 196 */,
-/* 197 */,
-/* 198 */,
-/* 199 */,
-/* 200 */,
-/* 201 */,
-/* 202 */,
-/* 203 */,
-/* 204 */,
-/* 205 */,
-/* 206 */,
-/* 207 */,
-/* 208 */,
-/* 209 */,
-/* 210 */,
-/* 211 */,
-/* 212 */,
-/* 213 */,
-/* 214 */,
-/* 215 */,
-/* 216 */,
-/* 217 */,
-/* 218 */,
-/* 219 */,
-/* 220 */,
-/* 221 */,
-/* 222 */,
-/* 223 */,
-/* 224 */,
-/* 225 */,
-/* 226 */,
-/* 227 */,
-/* 228 */,
-/* 229 */,
-/* 230 */,
-/* 231 */,
-/* 232 */,
-/* 233 */,
-/* 234 */,
-/* 235 */,
-/* 236 */,
-/* 237 */,
-/* 238 */,
-/* 239 */,
-/* 240 */,
-/* 241 */,
-/* 242 */,
-/* 243 */,
-/* 244 */,
-/* 245 */,
-/* 246 */,
-/* 247 */,
-/* 248 */,
-/* 249 */,
-/* 250 */,
-/* 251 */,
-/* 252 */,
-/* 253 */,
-/* 254 */,
-/* 255 */,
-/* 256 */,
-/* 257 */,
-/* 258 */,
-/* 259 */,
-/* 260 */,
-/* 261 */,
-/* 262 */,
-/* 263 */,
-/* 264 */,
-/* 265 */,
-/* 266 */,
-/* 267 */,
-/* 268 */,
-/* 269 */,
-/* 270 */,
-/* 271 */,
-/* 272 */,
-/* 273 */,
-/* 274 */,
-/* 275 */,
-/* 276 */,
-/* 277 */,
-/* 278 */,
-/* 279 */,
-/* 280 */,
-/* 281 */,
-/* 282 */,
-/* 283 */,
-/* 284 */,
-/* 285 */,
-/* 286 */,
-/* 287 */,
-/* 288 */,
-/* 289 */,
-/* 290 */,
-/* 291 */,
-/* 292 */,
-/* 293 */,
-/* 294 */,
-/* 295 */
-/*!**********************************************************!*\
-  !*** E:/graduationProject/code/myWxApp/util/dateUtil.js ***!
-  \**********************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-
-Object.defineProperty(exports, "__esModule", {
-  value: true
-});
-exports.timestampToTime = timestampToTime;
-function timestampToTime(timestamp) {
-  var format = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 'yyyy-MM-dd HH:mm:ss';
-  var date = new Date(timestamp);
-  var year = date.getFullYear(); // 年
-  var month = date.getMonth() + 1; // 月（getMonth() 返回的是从0开始的月份）
-  var day = date.getDate(); // 日
-  var hours = date.getHours(); // 小时
-  var minutes = date.getMinutes(); // 分钟
-  var seconds = date.getSeconds(); // 秒
-
-  // 格式化函数，用于补零
-  function padZero(value) {
-    return value < 10 ? "0".concat(value) : value;
-  }
-
-  // 替换格式字符串中的占位符
-  return format.replace('yyyy', year).replace('MM', padZero(month)).replace('dd', padZero(day)).replace('HH', padZero(hours)).replace('mm', padZero(minutes)).replace('ss', padZero(seconds));
-}
+/* WEBPACK VAR INJECTION */}.call(this, __webpack_require__(/*! ./../node-libs-browser/mock/process.js */ 193)))
 
 /***/ })
 ]]);

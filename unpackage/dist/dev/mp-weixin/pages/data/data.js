@@ -47,6 +47,12 @@ var _default = {
             status: 0,
             info: "房间：" + (uni.getStorageSync("user").elderRoom || '--')
           },
+          tem: {
+            icon: '/static/images/temp.svg',
+            title: '温度',
+            status: 0,
+            info: '--'
+          },
           heart: {
             icon: '/static/images/heart.svg',
             title: '心率',
@@ -70,12 +76,12 @@ var _default = {
     };
   },
   onShow: function onShow() {
-    var _params$params, _params$params2, _params$params3;
     this.state.isLogin = uni.getStorageSync("isLogin");
     var params = uni.getStorageSync("deviceParams");
-    this.state.form.heart.info = ((_params$params = params.params) === null || _params$params === void 0 ? void 0 : _params$params.heart) || '--';
-    this.state.form.spo2.info = ((_params$params2 = params.params) === null || _params$params2 === void 0 ? void 0 : _params$params2.spo2) || '--';
-    this.state.form.fall.info = (_params$params3 = params.params) !== null && _params$params3 !== void 0 && _params$params3.fall_statu ? '异常' : '正常';
+    this.state.form.heart.info = (params === null || params === void 0 ? void 0 : params.heart) || '--';
+    this.state.form.spo2.info = (params === null || params === void 0 ? void 0 : params.spo2) || '--';
+    this.state.form.tem.info = (params === null || params === void 0 ? void 0 : params.tem) || '--';
+    this.state.form.fall.info = params !== null && params !== void 0 && params.fall_statu ? '异常' : '正常';
     if (!this.state.isLogin) {
       uni.showToast({
         title: '请先登录',
@@ -92,32 +98,36 @@ var _default = {
     }
   },
   created: function created() {
-    var _params$params4,
-      _params$params5,
-      _params$params6,
+    var _params$heart,
+      _params$spo,
+      _params$tem,
       _this = this;
     this.state.isLogin = uni.getStorageSync("isLogin");
     var params = uni.getStorageSync("deviceParams");
-    this.state.form.heart.info = ((_params$params4 = params.params) === null || _params$params4 === void 0 ? void 0 : _params$params4.heart) || '--';
-    this.state.form.spo2.info = ((_params$params5 = params.params) === null || _params$params5 === void 0 ? void 0 : _params$params5.spo2) || '--';
-    this.state.form.fall.info = (_params$params6 = params.params) !== null && _params$params6 !== void 0 && _params$params6.fall_statu ? '异常' : '正常';
+    this.state.form.heart.info = (_params$heart = params === null || params === void 0 ? void 0 : params.heart) !== null && _params$heart !== void 0 ? _params$heart : '--';
+    this.state.form.spo2.info = (_params$spo = params === null || params === void 0 ? void 0 : params.spo2) !== null && _params$spo !== void 0 ? _params$spo : '--';
+    this.state.form.tem.info = (_params$tem = params === null || params === void 0 ? void 0 : params.tem) !== null && _params$tem !== void 0 ? _params$tem : '--';
+    this.state.form.fall.info = params !== null && params !== void 0 && params.fall_statu ? '异常' : '正常';
     // 订阅 MQTT 数据更新
     (0, _link.subscribeData)(function () {
       var latestData = (0, _link.getLatestData)();
       // console.log("MQTT 数据更新:", latestData);
       if (latestData) {
-        var _latestData$params, _latestData$params2, _latestData$params3;
-        _this.state.form.heart.info = ((_latestData$params = latestData.params) === null || _latestData$params === void 0 ? void 0 : _latestData$params.heart) || '--';
-        _this.state.form.spo2.info = ((_latestData$params2 = latestData.params) === null || _latestData$params2 === void 0 ? void 0 : _latestData$params2.spo2) || '--';
-        _this.state.form.fall.info = (_latestData$params3 = latestData.params) !== null && _latestData$params3 !== void 0 && _latestData$params3.fall_statu ? '异常' : '正常';
+        var _latestData$heart, _latestData$spo, _latestData$tem;
+        _this.state.form.heart.info = (_latestData$heart = latestData === null || latestData === void 0 ? void 0 : latestData.heart) !== null && _latestData$heart !== void 0 ? _latestData$heart : '--';
+        _this.state.form.spo2.info = (_latestData$spo = latestData === null || latestData === void 0 ? void 0 : latestData.spo2) !== null && _latestData$spo !== void 0 ? _latestData$spo : '--';
+        _this.state.form.tem.info = (_latestData$tem = latestData === null || latestData === void 0 ? void 0 : latestData.tem) !== null && _latestData$tem !== void 0 ? _latestData$tem : '--';
+        _this.state.form.fall.info = latestData !== null && latestData !== void 0 && latestData.fall_statu ? '异常' : '正常';
       }
     });
 
     // 立即获取一次最新数据
     var latestData = (0, _link.getLatestData)();
     if (latestData) {
-      this.state.form.heart.info = (latestData === null || latestData === void 0 ? void 0 : latestData.heart) || '--';
-      this.state.form.spo2.info = (latestData === null || latestData === void 0 ? void 0 : latestData.sp02) || '--';
+      var _latestData$heart2, _latestData$sp, _latestData$tem2;
+      this.state.form.heart.info = (_latestData$heart2 = latestData === null || latestData === void 0 ? void 0 : latestData.heart) !== null && _latestData$heart2 !== void 0 ? _latestData$heart2 : '--';
+      this.state.form.spo2.info = (_latestData$sp = latestData === null || latestData === void 0 ? void 0 : latestData.sp02) !== null && _latestData$sp !== void 0 ? _latestData$sp : '--';
+      this.state.form.tem.info = (_latestData$tem2 = latestData === null || latestData === void 0 ? void 0 : latestData.tem) !== null && _latestData$tem2 !== void 0 ? _latestData$tem2 : '--';
       this.state.form.fall.info = latestData !== null && latestData !== void 0 && latestData.fall_status ? '异常' : '正常';
     }
   },
@@ -269,10 +279,10 @@ var components
 try {
   components = {
     uImage: function () {
-      return __webpack_require__.e(/*! import() | uni_modules/vk-uview-ui/components/u-image/u-image */ "uni_modules/vk-uview-ui/components/u-image/u-image").then(__webpack_require__.bind(null, /*! @/uni_modules/vk-uview-ui/components/u-image/u-image.vue */ 150))
+      return __webpack_require__.e(/*! import() | uni_modules/vk-uview-ui/components/u-image/u-image */ "uni_modules/vk-uview-ui/components/u-image/u-image").then(__webpack_require__.bind(null, /*! @/uni_modules/vk-uview-ui/components/u-image/u-image.vue */ 151))
     },
     uAlertTips: function () {
-      return __webpack_require__.e(/*! import() | uni_modules/vk-uview-ui/components/u-alert-tips/u-alert-tips */ "uni_modules/vk-uview-ui/components/u-alert-tips/u-alert-tips").then(__webpack_require__.bind(null, /*! @/uni_modules/vk-uview-ui/components/u-alert-tips/u-alert-tips.vue */ 171))
+      return __webpack_require__.e(/*! import() | uni_modules/vk-uview-ui/components/u-alert-tips/u-alert-tips */ "uni_modules/vk-uview-ui/components/u-alert-tips/u-alert-tips").then(__webpack_require__.bind(null, /*! @/uni_modules/vk-uview-ui/components/u-alert-tips/u-alert-tips.vue */ 172))
     },
   }
 } catch (e) {

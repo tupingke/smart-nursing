@@ -101,13 +101,13 @@ var components
 try {
   components = {
     uNoticeBar: function () {
-      return __webpack_require__.e(/*! import() | uni_modules/vk-uview-ui/components/u-notice-bar/u-notice-bar */ "uni_modules/vk-uview-ui/components/u-notice-bar/u-notice-bar").then(__webpack_require__.bind(null, /*! @/uni_modules/vk-uview-ui/components/u-notice-bar/u-notice-bar.vue */ 203))
+      return __webpack_require__.e(/*! import() | uni_modules/vk-uview-ui/components/u-notice-bar/u-notice-bar */ "uni_modules/vk-uview-ui/components/u-notice-bar/u-notice-bar").then(__webpack_require__.bind(null, /*! @/uni_modules/vk-uview-ui/components/u-notice-bar/u-notice-bar.vue */ 204))
     },
     uEmpty: function () {
-      return __webpack_require__.e(/*! import() | uni_modules/vk-uview-ui/components/u-empty/u-empty */ "uni_modules/vk-uview-ui/components/u-empty/u-empty").then(__webpack_require__.bind(null, /*! @/uni_modules/vk-uview-ui/components/u-empty/u-empty.vue */ 210))
+      return __webpack_require__.e(/*! import() | uni_modules/vk-uview-ui/components/u-empty/u-empty */ "uni_modules/vk-uview-ui/components/u-empty/u-empty").then(__webpack_require__.bind(null, /*! @/uni_modules/vk-uview-ui/components/u-empty/u-empty.vue */ 211))
     },
     uModal: function () {
-      return __webpack_require__.e(/*! import() | uni_modules/vk-uview-ui/components/u-modal/u-modal */ "uni_modules/vk-uview-ui/components/u-modal/u-modal").then(__webpack_require__.bind(null, /*! @/uni_modules/vk-uview-ui/components/u-modal/u-modal.vue */ 217))
+      return __webpack_require__.e(/*! import() | uni_modules/vk-uview-ui/components/u-modal/u-modal */ "uni_modules/vk-uview-ui/components/u-modal/u-modal").then(__webpack_require__.bind(null, /*! @/uni_modules/vk-uview-ui/components/u-modal/u-modal.vue */ 218))
     },
   }
 } catch (e) {

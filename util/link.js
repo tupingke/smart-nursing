@@ -52,7 +52,7 @@ export const connectMQTT = () => {
             deviceName: deviceData.deviceName,
             deviceSecret: deviceData.deviceKey,
             regionId: 'cn-shanghai',
-            pubTopic: `/k15zeWeY7Cm/${deviceData.deviceName}/user/wxDUAN`,
+            // pubTopic: `/k15zeWeY7Cm/${deviceData.deviceName}/user/wxDUAN`,
             subTopic: `/k15zeWeY7Cm/${deviceData.deviceName}/user/get`,
         };
 
@@ -91,12 +91,13 @@ export const connectMQTT = () => {
         });
 
         client.on("message", (topic, payload) => {
+            // console.log("收到消息:", topic, payload);
             try {
                 let data = JSON.parse(payload.toString());
                 console.log("收到数据:", data);
                 uni.setStorageSync("deviceParams", data);
-                if (data.params && data.params.fall_statu) {
-                    sendToDataBase(data.params)
+                if (data && data.fall_statu) {
+                    sendToDataBase(data)
                     console.log("监测到异常");
                     uni.showModal({
                         title: '检测到跌倒',

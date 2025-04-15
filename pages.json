@@ -3,7 +3,7 @@
 		{
 			"path": "pages/home/home",
 			"style": {
-				"navigationBarTitleText": "智慧养老院"
+				"navigationBarTitleText": "智慧养老院监测系统"
 				// "enablePullDownRefresh": false
 			}
 
