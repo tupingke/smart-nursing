@@ -1,3 +1,4 @@
+import { Tag } from 'antd';
 const columns = [
     {
         title: '日期',
@@ -40,6 +41,15 @@ const columns = [
         dataIndex: 'fallStatus',
         key: 'fallStatus',
         width: 100,
+        render: (fallStatus) => {
+            if (fallStatus == 1) {
+                return <Tag color="red">异常</Tag>
+            } else if (fallStatus == 0) {
+                return <Tag color="green">正常</Tag>
+            } else {
+                return <Tag color="red">无状态</Tag>
+            }
+        },
     },
 ];
 

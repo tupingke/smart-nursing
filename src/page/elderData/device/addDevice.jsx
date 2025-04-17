@@ -9,12 +9,12 @@ export default function addDevice() {
     const items = [
         {
             key: '1',
-            label: '家属设备查看',
+            label: '家属设备权限',
             children: <Device changeKey={onChange} />,
         },
         {
             key: '2',
-            label: '养老院设备查看',
+            label: '养老院设备权限',
             disabled: true,
             children: <DeviceWeb />,
         },
@@ -30,12 +30,13 @@ export default function addDevice() {
 
     return (
         <>
-            <div
-                className='w-[60px] flex justify-start items-center cursor-pointer mb-8'
-                onClick={() => { window.history.back() }}>
-                <LeftCircleTwoTone className='text-[18px] mr-2' />
-                <span className='text-[#8dbeff] text-[16px] border-b border-[#8dbeff]'>返回</span>
-            </div>
+            {activeKey === '2' &&
+                <div
+                    className='w-[60px] flex justify-start items-center cursor-pointer mb-8'
+                    onClick={() => { window.history.back() }}>
+                    <LeftCircleTwoTone className='text-[18px] mr-2' />
+                    <span className='text-[#8dbeff] text-[16px] border-b border-[#8dbeff]'>返回</span>
+                </div>}
             <div>
                 <Tabs activeKey={activeKey} items={items} onChange={changeActiveKey} />
             </div>

@@ -42,7 +42,7 @@ export default function LeftMenu() {
     <div className='mt-[24px]'>
       <div className='flex text-[#175678] text-[20px] justify-center items-center mb-[12px]'>
         <img src={leftIcon} alt="" className='w-[25px] h-[25px]' />
-        <span>智慧养老院</span>
+        <span>智慧养老院监测系统</span>
       </div>
       <Menu
         onClick={toPage}

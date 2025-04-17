@@ -12,7 +12,7 @@ export const adminMenuList = [
     icon: <AppstoreOutlined />,
     children: [
       { key: '/elder', label: '老人基本信息', },
-      { key: '/elder/statistics', label: '老人状态统计', },
+      { key: '/elder/statistics', label: '老人状态数据', },
       { key: '/elder/requirements', label: '老人需求信息', },
       { key: '/elder/device', label: '设备绑定', },
       // { key: '/elder/add', label: '添加老人信息', }
@@ -55,7 +55,7 @@ export const staffMenuList = [
     icon: <AppstoreOutlined />,
     children: [
       { key: '/elder', label: '老人信息', },
-      { key: '/elder/statistics', label: '老人状态统计', },
+      { key: '/elder/statistics', label: '老人状态数据', },
       { key: '/elder/requirements', label: '老人需求信息', },
     ]
   },

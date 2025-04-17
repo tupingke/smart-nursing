@@ -31,12 +31,12 @@ const adminRoutes = [
             },
             {
                 path: '/elder/data',
-                loader: () => ({ title: '老人数据', key: '/elder' }),
+                loader: () => ({ title: '老人状态统计', key: '/elder/data' }),
                 element: <ElderData />
             },
             {
                 path: '/elder/statistics',
-                loader: () => ({ title: '老人状态统计', key: '/elder/statistics' }),
+                loader: () => ({ title: '老人状态数据', key: '/elder/statistics' }),
                 element: <ElderStatistics />
             },
             {

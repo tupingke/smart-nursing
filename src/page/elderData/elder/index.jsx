@@ -53,6 +53,21 @@ export default function ElderInformation() {
     },
   ];
 
+  const staffColumn = [
+    ...staffColumns,
+    {
+      title: '操作',
+      key: 'action',
+      fixed: 'right',
+      render: (_, record) => (
+        <span>
+          <Button type="link" onClick={() => toDataInfo(record)}>查看统计</Button>
+        </span>
+      ),
+      width: 240,
+    },
+  ];
+
   // 员工列表
   const getStaffsList = async () => {
     const res = await getStaffs();
@@ -191,7 +206,7 @@ export default function ElderInformation() {
         <Search placeholder="请输入..."
           onSearch={handleInputSearch}
           enterButton
-          className='w-[200px] mr-6'
+          className='w-[200px] mr-6 mb-6'
           onClear={() => setKeyword('')}
           allowClear />
         {
@@ -203,7 +218,7 @@ export default function ElderInformation() {
           </Button>
         }
         <Table
-          columns={authority ? adminColumn : staffColumns}
+          columns={authority ? adminColumn : staffColumn}
           dataSource={elderInfo}
           loading={loading}
           pagination={{
