@@ -6,6 +6,9 @@ import jakarta.persistence.*;
 @Entity
 public class DataInfo {
     @Id
+    @Column(name="id")
+    private int id;
+
     @Column(name="date")
     private String date;
 
@@ -26,6 +29,14 @@ public class DataInfo {
 
     @Column(name="fall_status")
     private Integer fallStatus;
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
 
     public String getDate() {
         return date;
@@ -86,7 +97,8 @@ public class DataInfo {
     @Override
     public String toString() {
         return "DataInfo{" +
-                "date='" + date + '\'' +
+                "id=" + id +
+                ", date='" + date + '\'' +
                 ", account='" + account + '\'' +
                 ", name='" + name + '\'' +
                 ", heart='" + heart + '\'' +
