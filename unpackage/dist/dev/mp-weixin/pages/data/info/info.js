@@ -143,7 +143,7 @@ var render = function () {
   var _vm = this
   var _h = _vm.$createElement
   var _c = _vm._self._c || _h
-  var g0 = _vm.state.list.length
+  var g0 = _vm.state.searchList.length
   var l0 = g0
     ? _vm.__map(_vm.state.searchList, function (item, index) {
         var $orig = _vm.__get_orig(item)
@@ -154,7 +154,7 @@ var render = function () {
         }
       })
     : null
-  var g1 = _vm.state.list.length
+  var g1 = _vm.state.searchList.length
   if (!_vm._isMounted) {
     _vm.e0 = function ($event) {
       _vm.state.show = true

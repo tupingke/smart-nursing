@@ -242,7 +242,7 @@ var _default = {
   onShow: function onShow() {
     var _this = this;
     var isLogin = uni.getStorageSync("isLogin");
-    var url = 'ws://localhost:8081/ws';
+    var url = 'ws://8.148.71.63:8081/ws';
     if (isLogin) {
       _wsService.default.connectWebSocket(url).then(function (result) {
         console.log('WebSocket连接结果：', result);
@@ -254,7 +254,7 @@ var _default = {
   },
   mounted: function mounted() {
     var isLogin = uni.getStorageSync("isLogin");
-    var url = 'ws://localhost:8081/ws';
+    var url = 'ws://8.148.71.63:8081/ws';
     if (isLogin) {
       var account = uni.getStorageSync("account");
       this.getDevice(account);

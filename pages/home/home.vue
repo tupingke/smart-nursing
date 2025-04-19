@@ -91,7 +91,7 @@ export default {
 	},
 	onShow() {
 		let isLogin = uni.getStorageSync("isLogin");
-		const url = 'ws://localhost:8081/ws';
+		const url = 'ws://8.148.71.63:8081/ws';
 		if (isLogin) {
 		wsService.connectWebSocket(url)
 			.then((result) => {
@@ -105,7 +105,7 @@ export default {
 	},
 	mounted() {
 		let isLogin = uni.getStorageSync("isLogin");
-		const url = 'ws://localhost:8081/ws';
+		const url = 'ws://8.148.71.63:8081/ws';
 		if (isLogin) {
 			let account = uni.getStorageSync("account");
 			this.getDevice(account);

@@ -1,4 +1,4 @@
-const BASE_URL = 'http://localhost:8081';
+const BASE_URL = 'http://8.148.71.63:8081';
 
 const request = (url, method, data) => {
     return new Promise((resolve, reject) => {

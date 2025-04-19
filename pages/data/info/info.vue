@@ -4,7 +4,7 @@
 			<u-search placeholder="请选择日期" v-model="state.date" @focus="state.show = true"
 				:show-action="false"></u-search>
 		</view>
-		<u-table v-if="state.list.length" class="my-table">
+		<u-table v-if="state.searchList.length" class="my-table">
 			<u-tr>
 				<u-th style="width: 20%;">日期</u-th>
 				<u-th style="width: 20%;">心率</u-th>
@@ -21,7 +21,7 @@
 			</u-tr>
 		</u-table>
 		<view class="my-empty">
-			<u-empty v-if="state.list.length == 0" mode="list" text="暂无数据"></u-empty>
+			<u-empty v-if="state.searchList.length == 0" mode="list" text="暂无数据"></u-empty>
 		</view>
 		<u-calendar v-model="state.show" mode="date" @change="e => search(e)"></u-calendar>
 	</view>

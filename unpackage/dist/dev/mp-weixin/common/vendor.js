@@ -12219,7 +12219,7 @@ Object.defineProperty(exports, "__esModule", {
   value: true
 });
 exports.put = exports.post = exports.get = exports.del = void 0;
-var BASE_URL = 'http://localhost:8081';
+var BASE_URL = 'http://8.148.71.63:8081';
 var request = function request(url, method, data) {
   return new Promise(function (resolve, reject) {
     uni.request({
