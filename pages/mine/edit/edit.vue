@@ -25,12 +25,13 @@
 </template>
 
 <script>
-import { put } from '../../../util/request';
+import { put, post } from '../../../util/request';
 
 export default {
 	data() {
 		return {
 			user: {},
+			elderData: {},
 			rules: {
 				phone: [{
 					required: true,
@@ -47,11 +48,24 @@ export default {
 	},
 	mounted() {
 		this.user = uni.getStorageSync("user") || {};
+		this.getElder(this.user.account)
 		this.$nextTick(() => {
 			this.$refs.form1.setRules(this.rules);
 		});
 	},
 	methods: {
+		getElder(account) {
+			post('/sys/elder/find/account', { account }).then(res => {
+				if (res.code == 200) {
+					console.log("获取老人信息", res.data);
+					this.elderData = res.data[0];
+				}
+			})
+		},
+		putElder(form) {
+			put('/sys/elder', form).then(res => {
+			});
+		},
 		submit() {
 			put('/sys/family', this.user)
 				.then(res => {
@@ -61,6 +75,13 @@ export default {
 							icon: 'success',
 							duration: 2000
 						});
+						let form = {
+							...this.elderData,
+							address: this.user.address,
+							familyName: this.user.associatedOld,
+							familyPhone: this.user.phone,
+						}
+						this.putElder(form);
 						uni.setStorageSync('user', res.data);
 					} else {
 						uni.showToast({

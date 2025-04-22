@@ -55,7 +55,7 @@ export default {
                 icon: 'success',
                 duration: 2000
               });
-              const url = 'ws://localhost:8081/ws';
+              const url = 'ws://8.148.71.63:8081/ws';
               uni.switchTab({ url: '/pages/home/home' });
               uni.setStorageSync('user', res.data);
               uni.setStorageSync('account', res.data.account);
