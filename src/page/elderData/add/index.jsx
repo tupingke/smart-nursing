@@ -120,12 +120,32 @@ export default function AddElder() {
     }
   };
 
+  const addFamily = async (form) => {
+    let phone = String(form.familyPhone);
+    let psw = phone.slice(-6);
+    let familyForm = {
+      account: form.account,
+      password: psw,
+      associatedOld: form.name,
+      elderRoom: form.room,
+      memberName: form.familyName,
+      phone: form.familyPhone,
+      address: form.address,
+    };
+    try {
+      const res = await putFamily(familyForm);
+    } catch (error) {
+      console.error(error);
+    }
+  }
+
   // 新增老人
   const addElder = async (form) => {
     let room = roomRecord.filter((item) => item.room == form.room);
     try {
       const res = await postElderInfo(form);
       if (res.code == 200 && res.message == 'success') {
+        addFamily(res.data);
         message.success('新增成功');
         if (room.length > 0) {
           let roomRecord1 = {

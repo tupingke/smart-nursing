@@ -26,12 +26,12 @@ export const getWebDeviceInfo = () => {
     return get(`/sys/device_web`, null);
 };
 
-// 获取设备信息【数组】
+// 获取设备信息
 export const getDeviceDetail = (data) => {
     return post(`/sys/device/find-by-account`, data);
 };
 
-// 获取设备信息【数组】
+// 获取设备信息
 export const getWebDeviceDetail = (data) => {
     return post(`/sys/device_web/find-by-account`, data);
 };

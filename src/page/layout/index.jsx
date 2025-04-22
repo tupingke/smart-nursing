@@ -5,27 +5,55 @@ import TopMenu from '@/components/TopMenu';
 import Content from '@/components/Content';
 import { useMatches } from 'react-router-dom';
 import Home from '@/page/home';
-import { Alert } from 'antd';
+import { Alert, Modal } from 'antd';
 import { logout } from '@/api/login';
+import { getWebDeviceInfo, getWebDeviceDetail } from '@/api/device';
 
 export default function Layout() {
 
   const [url, setUrl] = useState('/young');
   const matchs = useMatches();
-  const [message, setMessage] = useState('');  // 用来存储 WebSocket 消息
+  const [message1, setMessage] = useState('');  // 用来存储 WebSocket 消息
   const [isAlertVisible, setAlertVisible] = useState(false);  // 控制 Alert 显示
   const [status, setStatus] = useState(1);
+  const [deviceList, setDeviceList] = useState([])
+
+  // const getDevice = async () => {
+  //   let account = JSON.parse(localStorage.getItem('user')).careElder;
+  //   const res = await getWebDeviceInfo();
+  //   if (res.code == 200 && res.message == 'success') {
+  //     let data = res.data;
+  //     if (account == 'all') {
+  //       setDeviceList(data);
+  //       console.log(data);
+  //     } else {
+  //       data.map(item => {
+  //         if (account.includes(item.account)) {
+  //           return item;
+  //         }
+  //       })
+  //     }
+  //   }
+  // }
+
 
   // 连接 WebSocket
   useEffect(() => {
-    const ws = new WebSocket('ws://localhost:8081/ws');  // 请替换为你的 WebSocket 地址
+    // getDevice();
+    const ws = new WebSocket('ws://8.148.71.63:8081/ws');
 
     ws.onopen = () => {
       console.log('WebSocket 连接成功');
     };
 
     ws.onmessage = (event) => {
-      console.log('收到服务器消息:', event.data);
+      if (event.data.includes('异常')) {
+        let data = JSON.parse(event.data).account;
+        Modal.warning({
+          title: '异常情况',
+          content: data,
+        });
+      }
       setMessage(event.data);
       if (event.data.includes('New Message')) {
         setAlertVisible(true);

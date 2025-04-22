@@ -20,7 +20,7 @@ export default function Device() {
             render: (_, record) => (
                 <span>
                     <Button type="link" onClick={() => toEditDeivce(record)}>编辑</Button>
-                    {/* <Button variant="link" color="danger" onClick={() => delData(record)}>删除</Button> */}
+                    <Button variant="link" color="danger" onClick={() => delData(record)}>删除</Button>
                 </span>
             ),
             width: 240,
@@ -32,6 +32,11 @@ export default function Device() {
         navigate(`/elder/addDevice?account=${record.account}&name=${record.elderName}`);
     };
 
+    // 删除
+    const delData = (record) => {
+        console.log(record);
+    };
+
     // 获取设备数据列表
     const getList = async () => {
         setLoading(true);
@@ -40,15 +45,17 @@ export default function Device() {
             const res1 = await getWebDeviceInfo();
             if (res1.message == 'success' && res.message == 'success') {
                 let list = res.data.map(item => {
-                    let match = res1.data.find(item1 => item.account === item1.account);
-                    if (match) {
-                        return {
-                            ...item,
-                            deviceName: `${item.deviceName}/${match.deviceName}`,
-                            key: item.account
-                        };
-                    }
-                }).filter(item => item !== undefined);
+                    // let match = res1.data.find(item1 => item.account === item1.account);
+                    // if (match) {
+                    return {
+                        ...item,
+                        deviceName: item.deviceName,
+                        // deviceName: `${item.deviceName}/${match.deviceName}`,
+                        key: item.account
+                    };
+                    // }
+                });
+                // }).filter(item => item !== undefined);
                 let data = list.filter(item => item.elderName.includes(keyword));
                 setList(list);
                 setDeivceInfo(data);
@@ -66,17 +73,17 @@ export default function Device() {
     const handleInputSearch = (e) => {
         setKeyword(e);
         setDeivceInfo(list.filter(item => item.elderName.includes(e)));
-      }
+    }
 
     return (
         <div>
             <div className='w-full'>
-            <Search placeholder="请输入..."
-        onSearch={handleInputSearch}
-        enterButton
-        className='w-[200px] mr-6 mb-4'
-        onClear={() => setKeyword('')}
-        allowClear />
+                <Search placeholder="请输入..."
+                    onSearch={handleInputSearch}
+                    enterButton
+                    className='w-[200px] mr-6 mb-4'
+                    onClear={() => setKeyword('')}
+                    allowClear />
                 <Button
                     type="primary"
                     className='mb-6'

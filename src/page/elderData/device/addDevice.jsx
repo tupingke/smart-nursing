@@ -5,19 +5,19 @@ import Device from './components/Device';
 import DeviceWeb from './components/DeviceWeb';
 
 export default function addDevice() {
-    const [activeKey, setActiveKey] = useState('1');
+    const [activeKey, setActiveKey] = useState('2');
     const items = [
         {
-            key: '1',
-            label: '家属设备权限',
+            key: '2',
+            label: '设备权限',
             children: <Device changeKey={onChange} />,
         },
-        {
-            key: '2',
-            label: '养老院设备权限',
-            disabled: true,
-            children: <DeviceWeb />,
-        },
+        // {
+        //     key: '2',
+        //     label: '养老院设备权限',
+        //     disabled: true,
+        //     children: <DeviceWeb />,
+        // },
     ];
 
     function onChange(key) {

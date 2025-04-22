@@ -3,6 +3,7 @@ import { Table, Button, message, Modal, Input } from 'antd';
 import { adminColumns, staffColumns } from './components/columns';
 import { getElderInfo, getElderInfoByAccounts, delElder } from '@/api/elder/index';
 import { getStaffs, putStaffInfo } from '@/api/staffs';
+import { getStaffFamily, delFamily } from '@/api/family';
 import { getRooms, putRoom } from '@/api/room/index';
 import { useAuthority } from '@/util/authority';
 import { useNavigate } from 'react-router-dom';
@@ -23,6 +24,7 @@ export default function ElderInformation() {
   const [staffList, setStaffList] = useState([]);
   // 房间列表
   const [roomRecord, setRoomRecord] = useState([]);
+  const [familyId, setFamilyId] = useState(null);
   // 获取房间列表
   const getRoomsList = async () => {
     try {
@@ -158,6 +160,17 @@ export default function ElderInformation() {
     }
   }
 
+  const delFamilyByid = async (id) => {
+    try {
+      const res = await delFamily(id);
+      if (res.code === 200 && res.message == 'success') {
+        message.success('删除成功');
+      }
+    } catch (error) {
+      console.error(error);
+    }
+  }
+
   // 删除老人信息
   const deleteData = async (record) => {
     setSelectedElder(record);
@@ -166,12 +179,18 @@ export default function ElderInformation() {
   // 确定删除
   const delElderData = async () => {
     let staff = staffList.filter(item => item.careElder.includes(selectedElder.account));
-    let careElder = staff[0].careElder?.split(',').filter(item => item != selectedElder.account)
-    let staffRecord = {
-      ...staff[0],
-      careElder: careElder.join(',')
+
+    let careElder;
+    let staffRecord;
+    if (staff.length > 0) {
+      careElder = staff[0].careElder?.split(',').filter(item => item != selectedElder.account);
+      staffRecord = {
+        ...staff[0],
+        careElder: careElder.join(',')
+      }
     }
     let room = roomRecord.filter((item) => item.room == selectedElder.room);
+
     try {
       const res = await delElder(selectedElder.id);
       if (res.code === 200 && res.message == 'success') {
@@ -182,9 +201,14 @@ export default function ElderInformation() {
             bedNum: room[0].bedNum,
             elderNum: room[0]?.elderNum - 1,
           }
+          delFamilyByid(familyId);
           await putRoom(roomRecord1);
+          let res1 = await getStaffFamily({ accounts: [selectedElder.account] });
+          delFamilyByid(res1.data[0].id);
         }
-        editStaff(staffRecord)
+        if (careElder) {
+          editStaff(staffRecord)
+        }
         message.success('删除成功');
         getData();
         setSelectedElder({});

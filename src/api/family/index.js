@@ -13,3 +13,8 @@ export const getStaffFamily = (data) => {
 export const putFamily = (data) => {
     return put(`/sys/family`, data);
 };
+
+// 删除家属
+export const delFamily = (id) => {
+    return del(`/sys/family/${id}`);
+};

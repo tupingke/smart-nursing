@@ -96,7 +96,7 @@ export default function Device({ changeKey }) {
             }
             const res = await putDevice(newForm);
             if (res.code == 200 && res.message == 'success') {
-                message.success('修改成功,请修改微信设备');
+                message.success('修改成功');
                 localStorage.setItem('elderDeviceAccount', JSON.stringify(subForm));
                 changeKey('2');
             }

@@ -5,7 +5,7 @@ export default function Error() {
   return (
     <>
       <div className="errorPage">
-        <div className='errorPageNum'>404</div>
+        <div className='errorPageNum'>403</div>
         <div className='errorPageInfo'>PAGE NOT FOUND</div>
         <br />
         <button onClick={() => window.history.back()}>返回</button>

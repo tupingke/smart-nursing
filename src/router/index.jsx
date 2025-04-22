@@ -36,7 +36,7 @@ const adminRoutes = [
             },
             {
                 path: '/elder/statistics',
-                loader: () => ({ title: '老人状态数据', key: '/elder/statistics' }),
+                loader: () => ({ title: '老人异常数据', key: '/elder/statistics' }),
                 element: <ElderStatistics />
             },
             {
