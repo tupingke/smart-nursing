@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Table, Button, message, Input } from 'antd';
+import { Table, Button, message, Input, Modal } from 'antd';
 import { columns } from './components/colmuns';
-import { getDeviceInfo, getWebDeviceInfo } from '@/api/device/index';
+import { getDeviceInfo, getWebDeviceInfo, delDevice } from '@/api/device/index';
 import { useNavigate } from 'react-router-dom';
 
 export default function Device() {
@@ -11,6 +11,10 @@ export default function Device() {
     const navigate = useNavigate();
     const [loading, setLoading] = useState(true);
     const [deivceInfo, setDeivceInfo] = useState([]);
+    // 删除弹窗
+    const [isModalDel, setIsModalDel] = useState(false);
+    // 选择老人
+    const [selected, setSelected] = useState(null);
     const column = [
         ...columns,
         {
@@ -34,7 +38,8 @@ export default function Device() {
 
     // 删除
     const delData = (record) => {
-        console.log(record);
+        setSelected(record);
+        setIsModalDel(true);
     };
 
     // 获取设备数据列表
@@ -75,6 +80,20 @@ export default function Device() {
         setDeivceInfo(list.filter(item => item.elderName.includes(e)));
     }
 
+    const delDeviceData = async () => {
+        console.log(selected.id);
+        try {
+            const res = await delDevice(selected.id);
+            if (res.code === 200) {
+                message.success('删除成功');
+                getList();
+                setIsModalDel(false);
+            }
+        } catch (error) {
+            console.error(error);
+        }
+    }
+
     return (
         <div>
             <div className='w-full'>
@@ -103,6 +122,9 @@ export default function Device() {
                     rowKey={(record) => record.key}
                 />
             </div>
+            <Modal width={400} title="删除老人设备" open={isModalDel} onOk={delDeviceData} onCancel={() => setIsModalDel(false)}>
+                <span>确定删除设备【{selected?.deviceName || ''}】？</span>
+            </Modal>
         </div>
     )
 }

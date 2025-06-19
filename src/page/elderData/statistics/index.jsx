@@ -110,14 +110,20 @@ export default function ElderStatistics() {
   };
 
   const handleSearch = (e) => {
-    setSelectedDate(dayjs(e).format('YYYY-MM-DD'));
-    setData(list.filter(item => item.selectData == dayjs(e).format('YYYY-MM-DD')));
+    const selectedDateFormatted = dayjs(e).format('YYYY-MM-DD');
+    setSelectedDate(selectedDateFormatted);
+    setData(list.filter(item => item.selectData == selectedDateFormatted));
   }
-
+  
   const handleInputSearch = (e) => {
-    setData(list.filter(item => item.name.includes(e)));
     setKeyword(e);
+    setData(list.filter(item => 
+      item.name.includes(e) && 
+      (selectedDate ? item.selectData == selectedDate : true)
+    ));
   }
+  
+  
 
   return (
     <div>

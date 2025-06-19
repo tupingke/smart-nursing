@@ -160,17 +160,6 @@ export default function ElderInformation() {
     }
   }
 
-  const delFamilyByid = async (id) => {
-    try {
-      const res = await delFamily(id);
-      if (res.code === 200 && res.message == 'success') {
-        message.success('删除成功');
-      }
-    } catch (error) {
-      console.error(error);
-    }
-  }
-
   // 删除老人信息
   const deleteData = async (record) => {
     setSelectedElder(record);
@@ -194,6 +183,8 @@ export default function ElderInformation() {
     try {
       const res = await delElder(selectedElder.id);
       if (res.code === 200 && res.message == 'success') {
+        let res1 = await getStaffFamily({ accounts: [selectedElder.account] });
+        await delFamily(res1.data[0].id);
         if (room.length > 0) {
           let roomRecord1 = {
             id: room[0].id,
@@ -201,10 +192,7 @@ export default function ElderInformation() {
             bedNum: room[0].bedNum,
             elderNum: room[0]?.elderNum - 1,
           }
-          delFamilyByid(familyId);
           await putRoom(roomRecord1);
-          let res1 = await getStaffFamily({ accounts: [selectedElder.account] });
-          delFamilyByid(res1.data[0].id);
         }
         if (careElder) {
           editStaff(staffRecord)

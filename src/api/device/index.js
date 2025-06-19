@@ -35,3 +35,8 @@ export const getDeviceDetail = (data) => {
 export const getWebDeviceDetail = (data) => {
     return post(`/sys/device_web/find-by-account`, data);
 };
+
+// 删除设备信息
+export const delDevice = (id) => {
+    return del(`/sys/device/${id}`);
+};

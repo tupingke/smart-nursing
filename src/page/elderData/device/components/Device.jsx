@@ -85,7 +85,7 @@ export default function Device({ changeKey }) {
         if (data.length === 0) {
             const res = await bindDevice(form);
             if (res.code === 200 && res.message == 'success') {
-                message.success('添加成功,请添加微信设备');
+                message.success('添加成功');
                 localStorage.setItem('elderDeviceAccount', JSON.stringify(subForm));
                 changeKey('2');
             }

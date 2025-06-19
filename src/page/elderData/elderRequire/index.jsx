@@ -10,6 +10,7 @@ export default function ElderRequirements() {
   const { Search } = Input;
   const [keyword, setKeyword] = useState('');
   const navigate = useNavigate();
+  const [isAdmin, setIsAdmin] = useState(false);
   const authority = useAuthority();
   // 删除弹窗
   const [isModalDel, setIsModalDel] = useState(false);
@@ -33,14 +34,25 @@ export default function ElderRequirements() {
     },
   ];
 
+
   // 初始化
   useEffect(() => {
+    console.log('authority', authority);
     if (authority) {
+      setIsAdmin(true);
+    } else {
+      setIsAdmin(false);
+    }
+  }, [authority]);
+
+  useEffect(() => {
+    console.log('isAdmin', isAdmin);
+    if (isAdmin) {
       getElderRequirData();
     } else {
       getStaffElderRequirData();
     }
-  }, [authority]);
+  }, [isAdmin]);
 
   // 获取需求信息【管理员】
   const getElderRequirData = async () => {
@@ -112,7 +124,11 @@ export default function ElderRequirements() {
       const res = await delElderRequir(delId);
       if (res.code === 200 && res.message == 'success') {
         message.success('删除成功');
-        await getElderRequirData();
+        if (isAdmin) {
+          getElderRequirData();
+        } else {
+          getStaffElderRequirData();
+        }
         setIsModalDel(false);
       }
     } catch (error) {
